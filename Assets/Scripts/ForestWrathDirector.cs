@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -5,46 +6,43 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Forest-level authority for timer, resource loss, Demeter's Wrath,
-/// victory, and defeat. Do not leave a LevelVictory component active
-/// in the Forest scene alongside this director.
-/// </summary>
 public class ForestWrathDirector : MonoBehaviour
 {
     [Header("Clock")]
     [Min(1f)] public float levelSeconds = 360f;
     [Min(0f)] public float wrathAtSecondsRemaining = 60f;
-    [Tooltip("When checked, reaching the nature/earth threshold jumps the clock into its last-minute phase.")]
     public bool earlyWrathStartsFinalMinute = true;
 
-    [Header("Environmental Balance")]
-    [Min(1)] public int natureOrEarthDepletionThreshold = 3;
-    [Tooltip("If checked, ALL finite elemental sources must be depleted to cause resource defeat, regardless of Counts For Wrath.")]
+    [Header("Demeter's Wrath")]
+    public DemeterWrathSpawner wrathSpawner;
+
+    [Min(1)]
+    public int natureOrEarthDepletionThreshold = 3;
+
+    [Min(0f)]
+    public float approachingWrathTimeLead = 30f;
+
     public bool lossWhenAllSourcesDepleted = true;
 
-    [Header("HUD and End Panels")]
+    [Header("HUD")]
     public TMP_Text timerText;
     public TMP_Text warningText;
     public TMP_Text remainingEnemiesText;
     public TMP_Text remainingSourcesText;
-    public TMP_Text wrathProgressText;
     public TMP_Text resultText;
+
     public GameObject gameOverPanel;
     public GameObject victoryPanel;
     public bool pauseOnFinish = true;
 
-    [Header("Demeter Flower Hazards")]
-    public GameObject flowerHazardPrefab;
-    public Transform[] hazardSpawnPoints;
-    [Min(0.4f)] public float flowerSpawnEvery = 6f;
-    [Min(0f)] public float firstFlowerDelay = 1.5f;
-    public bool removeActiveFlowersOnFinish = true;
+    [Header("Debug")]
+    public bool logWrathEvents = true;
 
     public bool WrathActive { get; private set; }
     public bool Finished { get; private set; }
     public float SecondsRemaining { get; private set; }
     public int NatureEarthDepleted { get; private set; }
+
     public int TotalSources => sources.Count;
     public int RemainingSources => CountRemainingSources();
     public int RemainingEnemies { get; private set; }
@@ -53,37 +51,53 @@ public class ForestWrathDirector : MonoBehaviour
     public event Action<string> GameLost;
     public event Action GameWon;
 
-    private readonly List<ElementSource> sources = new List<ElementSource>();
-    private readonly HashSet<ElementSource> countedDepletions = new HashSet<ElementSource>();
-    private readonly List<GameObject> spawnedFlowers = new List<GameObject>();
-    private readonly List<PlayerDurability> players = new List<PlayerDurability>();
+    private readonly List<ElementSource> sources =
+        new List<ElementSource>();
 
-    private Coroutine spawning;
-    private Coroutine warningRoutine;
+    private readonly HashSet<ElementSource> countedDepletions =
+        new HashSet<ElementSource>();
+
+    private readonly List<PlayerDurability> players =
+        new List<PlayerDurability>();
+
+    private Coroutine clockWarningRoutine;
     private float nextEnemyCheck;
     private bool foundEnemiesAtStart;
     private bool warnedTwoMinutes;
     private bool warnedThirtySeconds;
-    private bool warnedFinalMinute;
+    private bool warnedApproachingWrath;
 
     private void Start()
     {
         Time.timeScale = 1f;
         SecondsRemaining = levelSeconds;
-        if (gameOverPanel != null) gameOverPanel.SetActive(false);
-        if (victoryPanel != null) victoryPanel.SetActive(false);
-        if (warningText != null) warningText.text = "";
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+
+        if (victoryPanel != null)
+            victoryPanel.SetActive(false);
+
+        if (warningText != null)
+            warningText.text = "";
+
+        if (wrathSpawner == null)
+        {
+            wrathSpawner =
+                FindFirstObjectByType<DemeterWrathSpawner>();
+        }
 
         foreach (ElementSource source in
-                 FindObjectsByType<ElementSource>(FindObjectsSortMode.None))
+            FindObjectsByType<ElementSource>(
+                FindObjectsSortMode.None))
         {
             sources.Add(source);
             source.Depleted += OnSourceDepleted;
-            if (source.IsDepleted) RegisterDepletion(source);
         }
 
         foreach (PlayerDurability player in
-                 FindObjectsByType<PlayerDurability>(FindObjectsSortMode.None))
+            FindObjectsByType<PlayerDurability>(
+                FindObjectsSortMode.None))
         {
             players.Add(player);
             player.PlayerDefeated += OnPlayerDefeated;
@@ -91,45 +105,85 @@ public class ForestWrathDirector : MonoBehaviour
 
         RemainingEnemies = CountAliveEnemies();
         foundEnemiesAtStart = RemainingEnemies > 0;
+
         if (!foundEnemiesAtStart)
-            Debug.LogWarning("ForestWrathDirector found no active EnemyLayers at Start. Victory won't trigger until at least one Void has been present.", this);
+        {
+            Debug.LogWarning(
+                "ForestWrathDirector: No active Void enemies found.",
+                this);
+        }
+
         if (sources.Count == 0)
-            Debug.LogWarning("ForestWrathDirector found no ElementSource objects. Resource-loss condition is disabled until sources are set up.", this);
+        {
+            Debug.LogWarning(
+                "ForestWrathDirector: No elemental sources found.",
+                this);
+        }
+
+        foreach (ElementSource source in sources)
+        {
+            if (source != null && source.IsDepleted)
+                RegisterDepletion(source);
+        }
 
         RefreshHud();
     }
 
     private void Update()
     {
-        if (Finished) return;
+        if (Finished)
+            return;
 
-        SecondsRemaining = Mathf.Max(0f, SecondsRemaining - Time.deltaTime);
+        SecondsRemaining = Mathf.Max(
+            0f,
+            SecondsRemaining - Time.deltaTime
+        );
 
-        // Events handle normal source depletion immediately. This secondary
-        // scan catches pre-depleted sources and unexpected state changes.
         foreach (ElementSource source in sources)
+        {
             if (source != null && source.IsDepleted)
                 RegisterDepletion(source);
-
-        // One-time clock warnings. Avoid overwriting the Wrath announcement.
-        if (!warnedTwoMinutes && SecondsRemaining <= 120f &&
-            levelSeconds > 120f)
-        {
-            warnedTwoMinutes = true;
-            if (!WrathActive) ShowWarning("TWO MINUTES REMAIN!", 2f);
         }
 
-        if (!WrathActive && SecondsRemaining <= wrathAtSecondsRemaining)
+        // Two-minute countdown announcement.
+        if (!warnedTwoMinutes &&
+            levelSeconds > 120f &&
+            SecondsRemaining <= 120f)
         {
-            warnedFinalMinute = true;
+            warnedTwoMinutes = true;
+
+            if (!WrathActive)
+                ShowClockWarning("TWO MINUTES REMAIN!", 2f);
+        }
+
+        // Early warning before time-based Wrath.
+        if (!WrathActive &&
+            !warnedApproachingWrath &&
+            SecondsRemaining <=
+                wrathAtSecondsRemaining + approachingWrathTimeLead &&
+            SecondsRemaining > wrathAtSecondsRemaining)
+        {
+            WarnApproachingWrath();
+        }
+
+        // Activate Wrath when time runs low.
+        if (!WrathActive &&
+            SecondsRemaining <= wrathAtSecondsRemaining)
+        {
             BeginWrath();
         }
 
-        if (!warnedThirtySeconds && SecondsRemaining <= 30f)
+        if (!warnedThirtySeconds &&
+            SecondsRemaining <= 30f)
         {
             warnedThirtySeconds = true;
-            if (WrathActive) ShowWarning("30 SECONDS! SURVIVE DEMETER'S WRATH!", 3f);
-            else ShowWarning("30 SECONDS REMAIN!", 3f);
+
+            if (!WrathActive)
+            {
+                ShowClockWarning(
+                    "30 SECONDS REMAIN!",
+                    3f);
+            }
         }
 
         if (SecondsRemaining <= 0f)
@@ -138,7 +192,9 @@ public class ForestWrathDirector : MonoBehaviour
             return;
         }
 
-        if (lossWhenAllSourcesDepleted && sources.Count > 0 && RemainingSources == 0)
+        if (lossWhenAllSourcesDepleted &&
+            sources.Count > 0 &&
+            RemainingSources == 0)
         {
             Lose("ALL ELEMENT SOURCES EXHAUSTED");
             return;
@@ -148,8 +204,12 @@ public class ForestWrathDirector : MonoBehaviour
         {
             nextEnemyCheck = Time.time + 0.25f;
             RemainingEnemies = CountAliveEnemies();
-            if (RemainingEnemies > 0) foundEnemiesAtStart = true;
-            if (foundEnemiesAtStart && RemainingEnemies == 0)
+
+            if (RemainingEnemies > 0)
+                foundEnemiesAtStart = true;
+
+            if (foundEnemiesAtStart &&
+                RemainingEnemies == 0)
             {
                 Win();
                 return;
@@ -161,92 +221,206 @@ public class ForestWrathDirector : MonoBehaviour
 
     private int CountAliveEnemies()
     {
-        return FindObjectsByType<EnemyLayers>(FindObjectsSortMode.None).Length;
+        return FindObjectsByType<EnemyLayers>(
+            FindObjectsSortMode.None
+        ).Length;
     }
 
     private int CountRemainingSources()
     {
-        int count = 0;
+        int remaining = 0;
+
         foreach (ElementSource source in sources)
-            if (source != null && !source.IsDepleted) count++;
-        return count;
+        {
+            if (source != null && !source.IsDepleted)
+                remaining++;
+        }
+
+        return remaining;
     }
 
     private void OnSourceDepleted(ElementSource source)
     {
         RegisterDepletion(source);
-        if (!Finished && lossWhenAllSourcesDepleted && sources.Count > 0 && RemainingSources == 0)
+
+        if (!Finished &&
+            lossWhenAllSourcesDepleted &&
+            sources.Count > 0 &&
+            RemainingSources == 0)
+        {
             Lose("ALL ELEMENT SOURCES EXHAUSTED");
+        }
     }
 
     private void RegisterDepletion(ElementSource source)
     {
-        if (Finished || source == null || !source.IsDepleted || !countedDepletions.Add(source))
+        if (Finished ||
+            source == null ||
+            !source.IsDepleted ||
+            !countedDepletions.Add(source))
+        {
+            return;
+        }
+
+        // Count the original element so weather
+        // transformations don't break the Wrath trigger.
+        ElementData element =
+            source.DefaultElement != null
+                ? source.DefaultElement
+                : source.grantsElement;
+
+        if (element == null || !source.countsForWrath)
             return;
 
-        // Counts For Wrath affects the EARLY wrath trigger only.
-        // All sources still contribute to the total-resource-loss rule.
-        if (source.countsForWrath && (source.DefaultElement ?? source.grantsElement) != null &&
-            ((source.DefaultElement ?? source.grantsElement).primaryFamily == ElementFamily.Nature ||
-             (source.DefaultElement ?? source.grantsElement).primaryFamily == ElementFamily.Earth))
+        bool countsForDemeter =
+            element.primaryFamily == ElementFamily.Nature ||
+            element.primaryFamily == ElementFamily.Earth;
+
+        if (!countsForDemeter)
+            return;
+
+        NatureEarthDepleted++;
+
+        if (logWrathEvents)
         {
-            NatureEarthDepleted++;
-            if (!WrathActive && NatureEarthDepleted >= natureOrEarthDepletionThreshold)
+            Debug.Log(
+                "Demeter: depleted " +
+                NatureEarthDepleted + "/" +
+                natureOrEarthDepletionThreshold +
+                " Nature/Earth sources.",
+                this);
+        }
+
+        // Required number of sources depleted:
+        // immediately activate Wrath.
+        if (!WrathActive &&
+            NatureEarthDepleted >=
+                natureOrEarthDepletionThreshold)
+        {
+            if (earlyWrathStartsFinalMinute)
             {
-                if (earlyWrathStartsFinalMinute)
-                    SecondsRemaining = Mathf.Min(SecondsRemaining, wrathAtSecondsRemaining);
-                BeginWrath();
+                SecondsRemaining = Mathf.Min(
+                    SecondsRemaining,
+                    wrathAtSecondsRemaining);
             }
+
+            BeginWrath();
+        }
+
+        // One depleted source away from Wrath:
+        // show the early anger warning.
+        else if (!WrathActive &&
+            !warnedApproachingWrath &&
+            NatureEarthDepleted >=
+                natureOrEarthDepletionThreshold - 1 &&
+            NatureEarthDepleted > 0)
+        {
+            WarnApproachingWrath();
         }
 
         RefreshHud();
     }
 
-    private void BeginWrath()
+    private void WarnApproachingWrath()
     {
-        if (Finished || WrathActive) return;
-        WrathActive = true;
-        WrathBegan?.Invoke();
-        ShowWarning("DEMETER'S WRATH!\nAvoid explosive flowers!", 4f);
-
-        if (flowerHazardPrefab != null && hazardSpawnPoints != null && hazardSpawnPoints.Length > 0)
-            spawning = StartCoroutine(SpawnFlowers());
-        else
-            Debug.LogWarning("Demeter's Wrath started, but the flower prefab or hazard spawn points are missing.", this);
-    }
-
-    private IEnumerator SpawnFlowers()
-    {
-        yield return new WaitForSeconds(firstFlowerDelay);
-        while (!Finished && WrathActive)
+        if (warnedApproachingWrath ||
+            WrathActive ||
+            Finished)
         {
-            List<Transform> validPoints = new List<Transform>();
-            foreach (Transform point in hazardSpawnPoints)
-                if (point != null) validPoints.Add(point);
+            return;
+        }
 
-            if (validPoints.Count > 0)
-            {
-                Transform point = validPoints[UnityEngine.Random.Range(0, validPoints.Count)];
-                GameObject flower = Instantiate(flowerHazardPrefab, point.position, point.rotation);
-                spawnedFlowers.Add(flower);
-            }
-            yield return new WaitForSeconds(Mathf.Max(0.4f, flowerSpawnEvery));
+        warnedApproachingWrath = true;
+
+        if (wrathSpawner != null)
+        {
+            wrathSpawner.ShowApproachingWarning();
+        }
+        else
+        {
+            ShowClockWarning(
+                "Demeter's getting angry...",
+                3f);
+        }
+
+        if (logWrathEvents)
+        {
+            Debug.Log(
+                "Demeter is getting angry.",
+                this);
         }
     }
 
-    private void ShowWarning(string message, float seconds)
+    private void BeginWrath()
     {
-        if (warningText == null) return;
-        warningText.text = message;
-        if (warningRoutine != null) StopCoroutine(warningRoutine);
-        warningRoutine = StartCoroutine(ClearWarningAfter(seconds));
+        if (Finished || WrathActive)
+            return;
+
+        WrathActive = true;
+
+        if (clockWarningRoutine != null)
+        {
+            StopCoroutine(clockWarningRoutine);
+            clockWarningRoutine = null;
+        }
+
+        if (warningText != null)
+            warningText.text = "";
+
+        WrathBegan?.Invoke();
+
+        if (logWrathEvents)
+        {
+            Debug.Log(
+                "DEMETER'S WRATH ACTIVE!",
+                this);
+        }
+
+        if (wrathSpawner != null)
+        {
+            wrathSpawner.BeginWrath();
+        }
+        else
+        {
+            Debug.LogError(
+                "ForestWrathDirector: " +
+                "Wrath Spawner is unassigned. " +
+                "Flowers cannot spawn.",
+                this);
+
+            ShowClockWarning(
+                "Demeter's furies are rising...",
+                3.5f);
+        }
     }
 
-    private IEnumerator ClearWarningAfter(float seconds)
+    private void ShowClockWarning(
+        string message,
+        float duration)
     {
-        yield return new WaitForSeconds(seconds);
-        if (!Finished && warningText != null) warningText.text = "";
-        warningRoutine = null;
+        if (warningText == null)
+            return;
+
+        warningText.gameObject.SetActive(true);
+        warningText.text = message;
+
+        if (clockWarningRoutine != null)
+            StopCoroutine(clockWarningRoutine);
+
+        clockWarningRoutine = StartCoroutine(
+            ClearClockWarningAfter(duration));
+    }
+
+    private IEnumerator ClearClockWarningAfter(
+        float duration)
+    {
+        yield return new WaitForSeconds(
+            Mathf.Max(0f, duration));
+
+        if (!Finished && warningText != null)
+            warningText.text = "";
+
+        clockWarningRoutine = null;
     }
 
     private void RefreshHud()
@@ -254,67 +428,100 @@ public class ForestWrathDirector : MonoBehaviour
         if (timerText != null)
         {
             int t = Mathf.CeilToInt(SecondsRemaining);
-            timerText.text = string.Format("{0:00}:{1:00}", t / 60, t % 60);
+
+            timerText.text = string.Format(
+                "{0:00}:{1:00}",
+                t / 60,
+                t % 60);
         }
+
         if (remainingEnemiesText != null)
-            remainingEnemiesText.text = "VOIDS: " + RemainingEnemies;
+        {
+            remainingEnemiesText.text =
+                "VOIDS: " + RemainingEnemies;
+        }
+
         if (remainingSourcesText != null)
-            remainingSourcesText.text = "SOURCES: " + RemainingSources + "/" + TotalSources;
-        if (wrathProgressText != null)
-            wrathProgressText.text = WrathActive
-                ? "DEMETER'S WRATH ACTIVE"
-                : "NATURE / EARTH LOST: " + NatureEarthDepleted + "/" + natureOrEarthDepletionThreshold;
+        {
+            remainingSourcesText.text =
+                "SOURCES: " +
+                RemainingSources + "/" + TotalSources;
+        }
     }
 
-    private void OnPlayerDefeated() { Lose("ELEMENTAL CONNECTION LOST"); }
+    private void OnPlayerDefeated()
+    {
+        Lose("ELEMENTAL CONNECTION LOST");
+    }
 
     public void Lose(string reason)
     {
-        if (Finished) return;
+        if (Finished)
+            return;
+
         Finished = true;
-        StopHazards();
-        if (resultText != null) resultText.text = reason;
-        if (warningText != null) warningText.text = reason;
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        StopWrathAndWarnings();
+
+        if (resultText != null)
+            resultText.text = reason;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+
         EndPlayerControl();
         GameLost?.Invoke(reason);
     }
 
     public void Win()
     {
-        if (Finished) return;
+        if (Finished)
+            return;
+
         Finished = true;
         RemainingEnemies = 0;
-        StopHazards();
-        if (resultText != null) resultText.text = "FOREST RESTORED!";
-        if (warningText != null) warningText.text = "FOREST RESTORED!";
-        if (victoryPanel != null) victoryPanel.SetActive(true);
+
+        StopWrathAndWarnings();
+
+        if (resultText != null)
+            resultText.text = "FOREST RESTORED!";
+
+        if (victoryPanel != null)
+            victoryPanel.SetActive(true);
+
         EndPlayerControl();
         GameWon?.Invoke();
+    }
+
+    private void StopWrathAndWarnings()
+    {
+        if (wrathSpawner != null)
+            wrathSpawner.StopWrath();
+
+        if (clockWarningRoutine != null)
+        {
+            StopCoroutine(clockWarningRoutine);
+            clockWarningRoutine = null;
+        }
+
+        if (warningText != null)
+            warningText.text = "";
     }
 
     private void EndPlayerControl()
     {
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        if (pauseOnFinish) Time.timeScale = 0f;
+
+        if (pauseOnFinish)
+            Time.timeScale = 0f;
     }
 
-    private void StopHazards()
-    {
-        if (spawning != null) { StopCoroutine(spawning); spawning = null; }
-        if (warningRoutine != null) { StopCoroutine(warningRoutine); warningRoutine = null; }
-        if (!removeActiveFlowersOnFinish) return;
-        foreach (GameObject flower in spawnedFlowers)
-            if (flower != null) Destroy(flower);
-        spawnedFlowers.Clear();
-    }
-
-    // Assign to UI Buttons via On Click(), no additional menu script needed.
     public void RestartLevel()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex);
     }
 
     public void LoadLevel(string sceneName)
@@ -326,10 +533,18 @@ public class ForestWrathDirector : MonoBehaviour
     private void OnDestroy()
     {
         foreach (ElementSource source in sources)
-            if (source != null) source.Depleted -= OnSourceDepleted;
+        {
+            if (source != null)
+                source.Depleted -= OnSourceDepleted;
+        }
+
         foreach (PlayerDurability player in players)
-            if (player != null) player.PlayerDefeated -= OnPlayerDefeated;
-        // Important if changing scenes after a frozen victory/defeat.
-        if (Finished && pauseOnFinish) Time.timeScale = 1f;
+        {
+            if (player != null)
+                player.PlayerDefeated -= OnPlayerDefeated;
+        }
+
+        if (Finished && pauseOnFinish)
+            Time.timeScale = 1f;
     }
 }
