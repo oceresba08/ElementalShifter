@@ -8765,7 +8765,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.49056602, b: 0.3400514, a: 0.8980392}
+  m_Color: {r: 0.27245748, g: 0.70440245, b: 0.5730912, a: 0.8980392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13959,13 +13959,13 @@ MonoBehaviour:
   natureOrEarthDepletionThreshold: 2
   approachingWrathTimeLead: 30
   lossWhenAllSourcesDepleted: 1
-  timerText: {fileID: 65692899}
-  warningText: {fileID: 360560242}
+  timerText: {fileID: 895586115}
+  warningText: {fileID: 1040146121}
   remainingEnemiesText: {fileID: 1262666613}
-  remainingSourcesText: {fileID: 71050245}
+  remainingSourcesText: {fileID: 1224135078}
   resultText: {fileID: 1758748588}
-  gameOverPanel: {fileID: 1172483667}
-  victoryPanel: {fileID: 340364622}
+  gameOverPanel: {fileID: 698867961}
+  victoryPanel: {fileID: 160367422}
   pauseOnFinish: 1
   logWrathEvents: 0
 --- !u!1 &596166050
@@ -14098,7 +14098,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.49056602, b: 0.3400514, a: 0.8980392}
+  m_Color: {r: 0.08532954, g: 0, b: 0.49019608, a: 0.8980392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -16854,7 +16854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.49056602, b: 0.3400514, a: 0.8980392}
+  m_Color: {r: 0.49019608, g: 0.32559887, b: 0, a: 0.8980392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -16965,7 +16965,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.49056602, b: 0.3400514, a: 0.8980392}
+  m_Color: {r: 0, g: 0.22012573, b: 0.012763035, a: 0.8980392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -33505,6 +33505,7 @@ GameObject:
   - component: {fileID: 1782765914}
   - component: {fileID: 1782765913}
   - component: {fileID: 1782765912}
+  - component: {fileID: 1782765916}
   m_Layer: 5
   m_Name: GHUD
   m_TagString: Untagged
@@ -33602,6 +33603,36 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1782765916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782765911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efc91723e65deef46bd680cec369f958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestHUDV2
+  director: {fileID: 592309416}
+  sourcesBarFill: {fileID: 809734657}
+  sourcesCountText: {fileID: 1224135078}
+  emotionBarFill: {fileID: 636628315}
+  demeterMoodText: {fileID: 2100890286}
+  demeterPercentText: {fileID: 1055963777}
+  demeterDescriptionText: {fileID: 1226141236}
+  sourcesDepletedPanel: {fileID: 701364020}
+  voidDeathPanel: {fileID: 603284520}
+  godWrathPanel: {fileID: 698867961}
+  victoryPanel: {fileID: 160367422}
+  sourcesDefeatText: {fileID: 1008568847}
+  voidDefeatText: {fileID: 17117986}
+  wrathDefeatText: {fileID: 848842243}
+  calmColor: {r: 0.55, g: 0.85, b: 0.65, a: 1}
+  uneasyColor: {r: 0.95, g: 0.8, b: 0.35, a: 1}
+  angryColor: {r: 0.95, g: 0.5, b: 0.3, a: 1}
+  wrathColor: {r: 0.9, g: 0.25, b: 0.4, a: 1}
 --- !u!1 &1784040560
 GameObject:
   m_ObjectHideFlags: 0
@@ -39848,7 +39879,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1952386207
 RectTransform:
   m_ObjectHideFlags: 0
