@@ -12921,6 +12921,7 @@ GameObject:
   - component: {fileID: 362561987}
   - component: {fileID: 362561989}
   - component: {fileID: 362561988}
+  - component: {fileID: 362561990}
   m_Layer: 5
   m_Name: BottomLeftPanel
   m_TagString: Untagged
@@ -12993,6 +12994,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362561986}
   m_CullTransparentMesh: 1
+--- !u!114 &362561990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362561986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 927d31c718f73884db5c40aee8acf201, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementalChargeHUD
+  playerElements: {fileID: 1714861626}
+  chargeCountText: {fileID: 1748993537}
+  chargeBarFill: {fileID: 596166052}
+  showLabel: 0
+  debugValues: 0
 --- !u!1 &419510775
 GameObject:
   m_ObjectHideFlags: 0
@@ -23901,7 +23919,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 79.4
+  field of view: 62
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -23955,7 +23973,7 @@ MonoBehaviour:
   pitch: 16
   yaw: 0
   cameraIntensity: 0.4
-  baseFOV: 80
+  baseFOV: 62
   attackFOV: 72
   impactShake: 0.1
   collisionRadius: 0.22
@@ -32190,6 +32208,8 @@ MonoBehaviour:
   effectsAnchor: {fileID: 1291455507}
   shiftingEnabledAtStart: 1
   transformationBurstLifetime: 3
+  maxElementalCharge: 6
+  startingElementalCharge: 0
 --- !u!54 &1714861627
 Rigidbody:
   m_ObjectHideFlags: 0
