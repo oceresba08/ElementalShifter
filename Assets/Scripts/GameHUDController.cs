@@ -10,8 +10,8 @@ public class GameHUDController : MonoBehaviour
 {
     [Header("PLAYER REFERENCES")]
     public PlayerElements playerElements;
-    public Component playerHealth;
-    public Component forestDirector;
+    public PlayerDurability playerHealth;
+    public ForestWrathDirector forestDirector;
 
     [Header("PLAYER UI")]
     public TMP_Text currentElementText;
