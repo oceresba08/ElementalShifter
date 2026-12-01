@@ -25,10 +25,12 @@ public class VoidWorldUI : MonoBehaviour
     [SerializeField] private Image totalChargeFill;
     [SerializeField] private Image currentAbsorptionFill;
     [SerializeField] private GameObject absorptionProgressGroup;
+    [Header("GHUD UI")]
+    [SerializeField] private TMP_Text currentVoidElement;
 
     private Camera cam;
     private float absorptionProgress;
-    private bool activelyAbsorbing;
+    public bool activelyAbsorbing;
 
     private void Awake()
     {
