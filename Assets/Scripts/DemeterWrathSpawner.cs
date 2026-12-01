@@ -27,23 +27,30 @@ public class DemeterWrathSpawner : MonoBehaviour
     public GameObject flowerPrefab;
 
     [Min(0.1f)]
-    public float spawnInterval = 4f;
+    public float spawnInterval = 3f;
 
     [Min(1)]
-    public int maxActiveFlowers = 8;
+    public int maxActiveFlowers = 30;
 
     public bool removeFlowersWhenStopped = true;
+
+    [Header("Flower Waves")]
+    [Min(1)]
+    public int flowersPerWave = 6;
+
+    [Min(0f)]
+    public float delayBetweenFlowers = 0.12f;
 
     [Header("Spawn Rectangle")]
     public Transform arenaCenter;
 
-    public Vector2 arenaSize = new Vector2(80f, 80f);
+    public Vector2 arenaSize = new Vector2(40f, 40f);
 
     [Min(0f)]
     public float edgePadding = 5f;
 
     [Header("Ground Detection")]
-    [Tooltip("Choose the ForestTerrain or floor layer.")]
+    [Tooltip("Choose the layer used by ForestTerrain or your floor.")]
     public LayerMask groundMask;
 
     [Min(1f)]
@@ -53,27 +60,28 @@ public class DemeterWrathSpawner : MonoBehaviour
     public float minimumGroundNormalY = 0.75f;
 
     [Header("Obstacle Avoidance")]
-    [Tooltip("Include Player, Enemy, Source and Obstacles. Exclude Ground.")]
+    [Tooltip("Include Player, Enemy, Source, and Obstacles. Exclude Ground.")]
     public LayerMask blockedLayers;
 
     [Min(0.1f)]
-    public float clearRadius = 1.5f;
+    public float clearRadius = 1f;
 
     [Min(0f)]
-    public float flowerSpacing = 3.5f;
+    public float flowerSpacing = 2f;
 
     [Min(1)]
-    public int spawnAttempts = 50;
+    public int spawnAttempts = 80;
 
     public Transform player;
 
     [Min(0f)]
-    public float playerSafeDistance = 5f;
+    public float playerSafeDistance = 3.5f;
 
     [Header("Debug")]
     public bool logSpawnFailures = true;
 
     private bool wrathActive;
+
     private Coroutine warningRoutine;
     private Coroutine spawnRoutine;
 
@@ -173,8 +181,7 @@ public class DemeterWrathSpawner : MonoBehaviour
                 this);
         }
 
-        spawnRoutine = StartCoroutine(
-            WrathSequence());
+        spawnRoutine = StartCoroutine(WrathSequence());
     }
 
     private IEnumerator WrathSequence()
@@ -198,14 +205,23 @@ public class DemeterWrathSpawner : MonoBehaviour
 
         while (wrathActive)
         {
+            // Remove references to flowers that have already exploded.
             activeFlowers.RemoveAll(
                 flower => flower == null);
 
-            if (flowerPrefab != null &&
-                activeFlowers.Count < maxActiveFlowers)
+            int availableSlots = Mathf.Max(
+                0,
+                maxActiveFlowers - activeFlowers.Count);
+
+            int amountToSpawn = Mathf.Min(
+                Mathf.Max(1, flowersPerWave),
+                availableSlots);
+
+            // Spawn several flowers in quick succession.
+            for (int i = 0; i < amountToSpawn && wrathActive; i++)
             {
-                if (TryFindSpawnPosition(
-                    out Vector3 position))
+                if (flowerPrefab != null &&
+                    TryFindSpawnPosition(out Vector3 position))
                 {
                     GameObject flower = Instantiate(
                         flowerPrefab,
@@ -217,13 +233,16 @@ public class DemeterWrathSpawner : MonoBehaviour
                     if (logSpawnFailures)
                     {
                         Debug.Log(
-                            "Demeter flower spawned at " +
-                            position,
+                            "Demeter flower spawned at " + position,
                             flower);
                     }
                 }
+
+                yield return new WaitForSeconds(
+                    Mathf.Max(0.02f, delayBetweenFlowers));
             }
 
+            // Brief pause before another flower wave.
             yield return new WaitForSeconds(
                 Mathf.Max(0.1f, spawnInterval));
         }
@@ -288,8 +307,7 @@ public class DemeterWrathSpawner : MonoBehaviour
                 continue;
             }
 
-            if (hit.normal.y <
-                minimumGroundNormalY)
+            if (hit.normal.y < minimumGroundNormalY)
             {
                 steep++;
                 continue;
@@ -301,6 +319,7 @@ public class DemeterWrathSpawner : MonoBehaviour
                 groundPoint.x,
                 groundPoint.z);
 
+            // Prevent flowers appearing directly on the player.
             if (player != null)
             {
                 Vector2 playerXZ = new Vector2(
@@ -316,7 +335,8 @@ public class DemeterWrathSpawner : MonoBehaviour
                 }
             }
 
-            // Ground must not be in blockedLayers.
+            // Avoid enemy, source, player, and obstacle colliders.
+            // Ground must NOT be in blockedLayers.
             Vector3 overlapCenter =
                 groundPoint +
                 Vector3.up * (clearRadius + 0.06f);
@@ -331,6 +351,7 @@ public class DemeterWrathSpawner : MonoBehaviour
                 continue;
             }
 
+            // Keep flowers from appearing on top of each other.
             bool tooCloseToFlower = false;
 
             foreach (GameObject flower in activeFlowers)
@@ -357,6 +378,7 @@ public class DemeterWrathSpawner : MonoBehaviour
                 continue;
             }
 
+            // Slight upward offset prevents clipping into terrain.
             location =
                 groundPoint + Vector3.up * 0.05f;
 

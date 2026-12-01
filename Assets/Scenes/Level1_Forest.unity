@@ -19077,11 +19077,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1226272289 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7437201860916469094, guid: 6220f340a76c8e745abfb90ff6eccadf, type: 3}
-  m_PrefabInstance: {fileID: 7105044591327225605}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1236750107
 GameObject:
   m_ObjectHideFlags: 0
@@ -19130,11 +19125,13 @@ MonoBehaviour:
   approachingMessage: Demeter's getting angry...
   approachingWarningDuration: 3
   wrathMessage: Demeter's furies are rising...
-  wrathWarningDuration: 3.5
-  flowerPrefab: {fileID: 1226272289}
-  spawnInterval: 4
-  maxActiveFlowers: 8
+  wrathWarningDuration: 2.5
+  flowerPrefab: {fileID: 7437201860916469094, guid: 6220f340a76c8e745abfb90ff6eccadf, type: 3}
+  spawnInterval: 3
+  maxActiveFlowers: 50
   removeFlowersWhenStopped: 1
+  flowersPerWave: 6
+  delayBetweenFlowers: 0.12
   arenaCenter: {fileID: 30681741}
   arenaSize: {x: 40, y: 40}
   edgePadding: 5
@@ -19146,11 +19143,11 @@ MonoBehaviour:
   blockedLayers:
     serializedVersion: 2
     m_Bits: 64
-  clearRadius: 2
-  flowerSpacing: 4
-  spawnAttempts: 50
+  clearRadius: 1
+  flowerSpacing: 2
+  spawnAttempts: 80
   player: {fileID: 1714861631}
-  playerSafeDistance: 6
+  playerSafeDistance: 3.5
   logSpawnFailures: 1
 --- !u!1 &1256644265
 GameObject:
@@ -31916,6 +31913,120 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &415988047130562797
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2475077364290699489, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575770749919395029, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+      propertyPath: m_Name
+      value: DemeterFlowerWarning
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 55b9100dba9be4441aef828c52399ef9, type: 3}
+--- !u!1001 &5419032491131552493
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6614678413415054639, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_Name
+      value: DemeterFlowerBurst
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 20.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.02469
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.79112
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420673713523688565, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4cacc9e945e11bf48b528594c336f7f8, type: 3}
 --- !u!1001 &5996121614464962242
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32228,3 +32339,5 @@ SceneRoots:
   - {fileID: 119436599}
   - {fileID: 1332902935}
   - {fileID: 1610382028}
+  - {fileID: 415988047130562797}
+  - {fileID: 5419032491131552493}
