@@ -18,6 +18,17 @@ public class GameHUDController : MonoBehaviour
     public TMP_Text healthText;
     public Image healthFill;
 
+    [Header("ULTIMATE UI")]
+    public PlayerCombat playerCombat;
+    public TMP_Text ultimateNameText;
+    public TMP_Text ultimateChargeText;
+    public Image ultimateFill;
+    public ElementalAbilityController abilities;
+
+    [Header("ELEMENTAL CHARGE UI")]
+    public TMP_Text elementalChargeCountText;
+    public Image elementalChargeFill;
+
     [Header("LEVEL UI")]
     public TMP_Text weatherText;
     public TMP_Text timerText;
@@ -72,6 +83,7 @@ public class GameHUDController : MonoBehaviour
         UpdateLevelTimer();
         UpdateSourceCount();
         UpdateVoidCount();
+        UpdateUltimateUI();
         CheckDemeterWrath();
     }
 
@@ -106,6 +118,97 @@ public class GameHUDController : MonoBehaviour
             "FORM: " +
             playerElements.Current.id.ToString()
                 .ToUpperInvariant();
+    }
+
+    private void UpdateElementalChargeUI(
+    float currentCharge,
+    float maxCharge)
+    {
+        if (elementalChargeCountText != null)
+        {
+            elementalChargeCountText.text =
+                Mathf.CeilToInt(currentCharge) + "/" +
+                Mathf.CeilToInt(maxCharge);
+        }
+
+        if (elementalChargeFill != null)
+        {
+            elementalChargeFill.fillAmount =
+                Mathf.Clamp01(
+                    currentCharge / Mathf.Max(1f, maxCharge)
+                );
+        }
+    }
+
+
+    private void RefreshElementalCharge()
+    {
+        if (playerElements == null)
+            return;
+
+        float current;
+        float maximum;
+
+        bool hasCurrent = ReadNumber(
+            playerElements,
+            out current,
+            "CurrentCharge",
+            "CurrentElementalCharge",
+            "ElementalCharge",
+            "currentCharge",
+            "elementalCharge",
+            "TotalCharges"
+        );
+
+        bool hasMaximum = ReadNumber(
+            playerElements,
+            out maximum,
+            "MaxCharge",
+            "MaxElementalCharge",
+            "MaximumCharge",
+            "maxCharge",
+            "maxElementalCharge",
+            "MaxCharges"
+        );
+
+        if (hasCurrent && hasMaximum)
+        {
+            UpdateElementalChargeUI(
+                current,
+                maximum
+            );
+        }
+        else
+        {
+            if (elementalChargeCountText != null)
+                elementalChargeCountText.text = "--/--";
+
+            if (elementalChargeFill != null)
+                elementalChargeFill.fillAmount = 0f;
+        }
+    }
+
+    private void UpdateUltimateUI()
+    {
+        if (playerCombat == null)
+            return;
+
+        float charge = Mathf.Clamp(
+            playerCombat.UltimateCharge, 0f, 100f
+        );
+
+        if (ultimateChargeText != null)
+        {
+            ultimateChargeText.text = charge >= 100f
+                ? "READY 100%"
+                : Mathf.RoundToInt(charge) + "%";
+        }
+
+        if (ultimateFill != null)
+            ultimateFill.fillAmount = charge / 100f;
+
+        if (ultimateNameText != null && abilities != null)
+            ultimateNameText.text = abilities.UltimateLabel;
     }
 
     private void UpdateHealth()
@@ -306,6 +409,12 @@ public class GameHUDController : MonoBehaviour
 
         warningRoutine =
             StartCoroutine(DemeterWarningRoutine());
+    }
+
+    public void ShowDemeterWarning(string message)
+    {
+        demeterWarningMessage = message;
+        ShowDemeterWarning();
     }
 
     private IEnumerator DemeterWarningRoutine()
