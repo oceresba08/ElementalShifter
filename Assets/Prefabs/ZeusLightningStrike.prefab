@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4287628008095418614
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 870632828093817381}
+  - component: {fileID: 9104690534740471880}
+  m_Layer: 0
+  m_Name: ZeusLightningStrike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &870632828093817381
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4287628008095418614}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9104690534740471880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4287628008095418614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e62f208d7381c745aee0084f77fd883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZeusLightningStrike
+  warningDuration: 1.5
+  boltVisibleTime: 0.25
+  damage: 15
+  damageRadius: 2.5
+  knockbackForce: 37.5
+  boltHeight: 27.5
+  boltSegments: 23
+  boltJaggedness: 3.1
+  boltWidth: 0.49
+  warningColor: {r: 1, g: 0.8, b: 0.15, a: 1}
+  boltColor: {r: 1, g: 1, b: 1, a: 1}
+  lightningMaterial: {fileID: 2100000, guid: fcf512c9806562040a21529760bc8b02, type: 2}
+  warningVFX: {fileID: 3119905368383410075, guid: 36969a665ae1e9349b4805c62b33fd31, type: 3}
+  impactVFX: {fileID: 0}
+  logHits: 0

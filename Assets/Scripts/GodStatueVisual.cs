@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class GodStatueVisual : MonoBehaviour
@@ -7,119 +8,306 @@ public class GodStatueVisual : MonoBehaviour
     public GameObject crackedVisual;
     public GameObject ruinedVisual;
 
-    [Header("Tinted Renderers (optional)")]
-    public Renderer[] tintRenderers;
+    [Header("Statue Colors")]
+    public Color calmColor =
+        new Color(0.88f, 0.85f, 0.79f);
 
-    [Header("Coloring")]
-    public Color calmColor = new Color(0.85f, 0.85f, 0.8f);
-    public Color uneasyColor = new Color(0.65f, 0.6f, 0.55f);
-    public Color wrathColor = new Color(0.25f, 0.22f, 0.22f);
+    public Color uneasyColor =
+        new Color(0.42f, 0.37f, 0.38f);
 
-    [Header("Optional FX")]
+    public Color wrathColor =
+        new Color(0.08f, 0.06f, 0.09f);
+
+    [Header("Stage Thresholds")]
+    [Range(0f, 1f)]
+    public float crackedThreshold = 0.35f;
+
+    [Range(0f, 1f)]
+    public float ruinedThreshold = 0.75f;
+
+    [Header("Wrath Shake")]
+    public bool shakeWhenWrathActive = true;
+
+    [Min(0f)]
+    public float shakeAmount = 0.05f;
+
+    [Min(0f)]
+    public float shakeSpeed = 8f;
+
+    [Header("Optional Effects")]
     public ParticleSystem dustFX;
     public Light wrathLight;
 
-    [Header("Thresholds")]
-    [Range(0f, 1f)] public float crackedThreshold = 0.35f;
-    [Range(0f, 1f)] public float ruinedThreshold = 0.75f;
+    [Header("Debug")]
+    public bool logStageChanges = false;
 
-    [Header("Optional small shake")]
-    public bool shakeWhenWrathActive = true;
-    public float shakeAmount = 0.05f;
-    public float shakeSpeed = 8f;
-
-    private Vector3 startLocalPosition;
     private float currentAnger;
     private bool wrathActive;
+    private Vector3 originalLocalPosition;
+    private int lastStage = -1;
 
-    void Awake()
+    private MaterialPropertyBlock propertyBlock;
+
+    private void Awake()
     {
-        startLocalPosition = transform.localPosition;
-        ApplyVisuals(0f, false);
+        originalLocalPosition = transform.localPosition;
+        propertyBlock = new MaterialPropertyBlock();
     }
 
-    void Update()
+    private void Start()
     {
-        if (shakeWhenWrathActive && wrathActive)
-        {
-            float x = Mathf.Sin(Time.time * shakeSpeed) * shakeAmount;
-            float z = Mathf.Cos(Time.time * shakeSpeed * 0.8f) * shakeAmount;
-            transform.localPosition = startLocalPosition + new Vector3(x, 0f, z);
-        }
-        else
-        {
-            transform.localPosition = startLocalPosition;
-        }
+        ApplyVisuals();
     }
 
-    public void SetAnger(float anger01, bool isWrathActive)
+    private void Update()
+    {
+        UpdateShake();
+    }
+
+    public void SetAnger(
+        float anger01,
+        bool isWrathActive)
     {
         currentAnger = Mathf.Clamp01(anger01);
         wrathActive = isWrathActive;
-        ApplyVisuals(currentAnger, wrathActive);
+
+        ApplyVisuals();
     }
 
-    void ApplyVisuals(float anger01, bool isWrathActive)
+    private void ApplyVisuals()
     {
-        // Stage switching
-        bool showIntact = anger01 < crackedThreshold;
-        bool showCracked = anger01 >= crackedThreshold && anger01 < ruinedThreshold && !isWrathActive;
-        bool showRuined = anger01 >= ruinedThreshold || isWrathActive;
+        // Stage 0: Calm
+        // Stage 1: Angry
+        // Stage 2: Wrath
 
-        if (intactVisual != null) intactVisual.SetActive(showIntact);
-        if (crackedVisual != null) crackedVisual.SetActive(showCracked);
-        if (ruinedVisual != null) ruinedVisual.SetActive(showRuined);
+        int stage = 0;
 
-        // Color tint
-        Color targetColor;
-        if (isWrathActive) targetColor = wrathColor;
-        else if (anger01 >= crackedThreshold) targetColor = Color.Lerp(uneasyColor, wrathColor, Mathf.InverseLerp(crackedThreshold, 1f, anger01));
-        else targetColor = Color.Lerp(calmColor, uneasyColor, Mathf.InverseLerp(0f, crackedThreshold, anger01));
-
-        if (tintRenderers != null)
+        if (wrathActive ||
+            currentAnger >= ruinedThreshold)
         {
-            foreach (Renderer r in tintRenderers)
+            stage = 2;
+        }
+        else if (currentAnger >= crackedThreshold)
+        {
+            stage = 1;
+        }
+
+        if (intactVisual != null)
+            intactVisual.SetActive(stage == 0);
+
+        if (crackedVisual != null)
+            crackedVisual.SetActive(stage == 1);
+
+        if (ruinedVisual != null)
+            ruinedVisual.SetActive(stage == 2);
+
+        // Recolor all three stage meshes.
+        // This works even when the material assets
+        // originally have the same color.
+        ApplyColor(intactVisual, calmColor);
+
+        ApplyColor(crackedVisual, uneasyColor);
+
+        ApplyColor(ruinedVisual, wrathColor);
+
+        // Apply progressive darkness within
+        // the currently active stage.
+        if (stage == 0)
+        {
+            float t = Mathf.InverseLerp(
+                0f,
+                Mathf.Max(0.01f, crackedThreshold),
+                currentAnger
+            );
+
+            ApplyColor(
+                intactVisual,
+                Color.Lerp(
+                    calmColor,
+                    uneasyColor,
+                    t * 0.5f
+                )
+            );
+        }
+        else if (stage == 1)
+        {
+            float t = Mathf.InverseLerp(
+                crackedThreshold,
+                Mathf.Max(
+                    crackedThreshold + 0.01f,
+                    ruinedThreshold
+                ),
+                currentAnger
+            );
+
+            ApplyColor(
+                crackedVisual,
+                Color.Lerp(
+                    uneasyColor,
+                    wrathColor,
+                    t * 0.6f
+                )
+            );
+        }
+
+        UpdateEffects(stage);
+
+        if (logStageChanges && stage != lastStage)
+        {
+            Debug.Log(
+                "God statue stage changed to " +
+                stage +
+                " | Anger: " +
+                currentAnger +
+                " | Wrath: " +
+                wrathActive,
+                this
+            );
+        }
+
+        lastStage = stage;
+    }
+
+    private void ApplyColor(
+        GameObject visual,
+        Color color)
+    {
+        if (visual == null)
+            return;
+
+        Renderer[] renderers =
+            visual.GetComponentsInChildren<Renderer>(true);
+
+        foreach (Renderer renderer in renderers)
+        {
+            if (renderer == null ||
+                renderer is ParticleSystemRenderer)
             {
-                if (r == null) continue;
+                continue;
+            }
 
-                foreach (Material mat in r.materials)
+            // Use property blocks so shared material
+            // assets are not permanently modified.
+            int materialCount =
+                renderer.sharedMaterials.Length;
+
+            for (int i = 0; i < materialCount; i++)
+            {
+                Material material =
+                    renderer.sharedMaterials[i];
+
+                if (material == null)
+                    continue;
+
+                renderer.GetPropertyBlock(
+                    propertyBlock,
+                    i
+                );
+
+                if (material.HasProperty("_BaseColor"))
                 {
-                    if (mat.HasProperty("_BaseColor"))
-                        mat.SetColor("_BaseColor", targetColor);
-                    else if (mat.HasProperty("_Color"))
-                        mat.SetColor("_Color", targetColor);
-
-                    if (mat.HasProperty("_EmissionColor"))
-                    {
-                        Color emission = Color.Lerp(Color.black, new Color(0.25f, 0.1f, 0.1f), anger01);
-                        if (isWrathActive) emission = new Color(0.45f, 0.15f, 0.15f);
-                        mat.SetColor("_EmissionColor", emission);
-                    }
+                    propertyBlock.SetColor(
+                        "_BaseColor",
+                        color
+                    );
                 }
+
+                if (material.HasProperty("_Color"))
+                {
+                    propertyBlock.SetColor(
+                        "_Color",
+                        color
+                    );
+                }
+
+                renderer.SetPropertyBlock(
+                    propertyBlock,
+                    i
+                );
+            }
+        }
+    }
+
+    private void UpdateShake()
+    {
+        if (!shakeWhenWrathActive ||
+            !wrathActive)
+        {
+            transform.localPosition =
+                originalLocalPosition;
+
+            return;
+        }
+
+        float x =
+            Mathf.Sin(Time.time * shakeSpeed) *
+            shakeAmount;
+
+        float z =
+            Mathf.Cos(
+                Time.time * shakeSpeed * 1.3f
+            ) * shakeAmount;
+
+        transform.localPosition =
+            originalLocalPosition +
+            new Vector3(x, 0f, z);
+    }
+
+    private void UpdateEffects(int stage)
+    {
+        if (dustFX != null)
+        {
+            if (stage >= 1)
+            {
+                if (!dustFX.isPlaying)
+                    dustFX.Play();
+            }
+            else if (dustFX.isPlaying)
+            {
+                dustFX.Stop();
             }
         }
 
-        // Dust / crumble FX
-        if (dustFX != null)
-        {
-            var emission = dustFX.emission;
-            emission.enabled = anger01 >= crackedThreshold;
-
-            float rate = Mathf.Lerp(0f, 25f, anger01);
-            if (isWrathActive) rate = 40f;
-            emission.rateOverTime = rate;
-
-            if (!dustFX.isPlaying && anger01 >= crackedThreshold)
-                dustFX.Play();
-            else if (dustFX.isPlaying && anger01 < crackedThreshold)
-                dustFX.Stop();
-        }
-
-        // Optional light
         if (wrathLight != null)
         {
-            wrathLight.intensity = Mathf.Lerp(0f, 3f, anger01);
-            wrathLight.color = isWrathActive ? new Color(1f, 0.35f, 0.35f) : new Color(1f, 0.75f, 0.45f);
+            wrathLight.intensity =
+                wrathActive ? 3f :
+                Mathf.Lerp(
+                    0f,
+                    1.5f,
+                    currentAnger
+                );
+
+            wrathLight.color =
+                new Color(
+                    1f,
+                    0.65f,
+                    0.2f
+                );
         }
+    }
+
+    [ContextMenu("TEST: Calm Statue")]
+    public void TestCalm()
+    {
+        SetAnger(0f, false);
+    }
+
+    [ContextMenu("TEST: Angry Statue")]
+    public void TestAngry()
+    {
+        SetAnger(0.5f, false);
+    }
+
+    [ContextMenu("TEST: Zeus Wrath Statue")]
+    public void TestWrath()
+    {
+        SetAnger(1f, true);
+    }
+
+    private void OnDisable()
+    {
+        transform.localPosition =
+            originalLocalPosition;
     }
 }
