@@ -374,8 +374,7 @@ public class MountainWrathDirector : MonoBehaviour
 
         if (remainingSourcesText != null)
         {
-            remainingSourcesText.text =
-                "SOURCES: " +
+            remainingSourcesText.text = ""+
                 RemainingSources + "/" + TotalSources;
         }
     }
