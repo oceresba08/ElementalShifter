@@ -479,10 +479,22 @@ public class ForestWrathDirector : MonoBehaviour
         }
     }
 
+
     private void OnPlayerDefeated()
     {
-        Lose("ELEMENTAL CONNECTION LOST");
+        PlayerDeathCauseTracker tracker =
+            FindFirstObjectByType<PlayerDeathCauseTracker>();
+
+        if (tracker != null && tracker.WasJustDamagedByGod())
+        {
+            Lose(tracker.GetGodDefeatReason());
+        }
+        else
+        {
+            Lose("ELEMENTAL CONNECTION LOST");
+        }
     }
+
 
     public void Lose(string reason)
     {
