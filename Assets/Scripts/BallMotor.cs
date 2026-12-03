@@ -1,404 +1,195 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Universal movement for every level: camera-relative WASD rolling + double jump.
 [RequireComponent(typeof(Rigidbody))]
 public class BallMotor : MonoBehaviour
 {
-    [Header("Rolling Movement")]
+    [Header("Rolling (original values retained)")]
     [Min(0f)] public float acceleration = 23f;
     [Min(1f)] public float topSpeed = 8f;
     [Min(0f)] public float rollingTorque = 7f;
-
     public PlayerElements elements;
 
-    [Header("Universal Jump")]
+    [Header("Universal Double Jump")]
     public bool jumpEnabled = true;
-
-    [Range(1, 3)]
-    public int maxJumps = 2;
-
-    [Min(0.1f)]
-    public float jumpStrength = 9f;
-
-    [Range(0.1f, 2f)]
-    public float doubleJumpStrengthMultiplier = 0.95f;
-
-    [Tooltip("Use Space instead of J.")]
+    [Range(1, 3)] public int maxJumps = 2;
+    [Min(0.1f)] public float jumpStrength = 9f;
+    [Range(0.1f, 2f)] public float airJumpStrengthMultiplier = 0.95f;
+    [Tooltip("Unchecked = J. Checked = Space. Check for combat key conflicts first.")]
     public bool jumpWithSpace = false;
-
-    [Header("Jump Forgiveness")]
-    [Min(0f)]
-    public float jumpCooldown = 0.18f;
-
-    [Min(0f)]
-    public float coyoteTime = 0.12f;
-
-    [Min(0f)]
-    public float jumpBufferTime = 0.15f;
+    [Min(0f)] public float jumpCooldown = 0.16f;
+    [Min(0f)] public float coyoteTime = 0.12f;
+    [Min(0f)] public float jumpBufferTime = 0.15f;
 
     [Header("Ground Detection")]
     public LayerMask jumpGroundMask = ~0;
-
-    [Min(0f)]
-    public float groundCheckExtraDistance = 0.18f;
-
-    [Range(0f, 1f)]
-    public float minimumGroundNormalY = 0.55f;
-
-    [Tooltip("Prevents the ground check from resetting jumps immediately after takeoff.")]
-    [Min(0f)]
-    public float groundResetDelay = 0.18f;
+    [Min(0.01f)] public float extraGroundDistance = 0.18f;
+    [Range(0f, 1f)] public float minimumGroundNormalY = 0.55f;
+    [Min(0f)] public float takeoffGroundIgnoreSeconds = 0.17f;
 
     [Header("Debug")]
     public bool showGroundCheck = false;
     public bool logJumps = false;
 
     public bool IsGrounded { get; private set; }
-
     public int JumpsUsed { get; private set; }
-
-    public int JumpsRemaining =>
-        Mathf.Max(0, maxJumps - JumpsUsed);
+    public int JumpsRemaining => Mathf.Max(0, maxJumps - JumpsUsed);
 
     private Rigidbody rb;
     private Collider bodyCollider;
-
-    private Vector2 movementInput;
-
-    private float lastGroundedTime = -1000f;
-    private float lastJumpPressedTime = -1000f;
-    private float nextAllowedJumpTime;
-    private float groundResetAllowedTime;
+    private Vector2 input;
+    private float lastGroundTime = -999f;
+    private float lastJumpPressed = -999f;
+    private float nextJumpAllowed;
+    private float ignoreGroundUntil;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-
-        if (elements == null)
-            elements = GetComponent<PlayerElements>();
-
+        if (elements == null) elements = GetComponent<PlayerElements>();
         bodyCollider = GetComponent<Collider>();
-
-        if (bodyCollider == null)
-            bodyCollider = GetComponentInChildren<Collider>();
+        if (bodyCollider == null) bodyCollider = GetComponentInChildren<Collider>();
     }
-
-    // =====================================
-    // INPUT
-    // =====================================
 
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
-
         if (keyboard == null)
         {
-            movementInput = Vector2.zero;
+            input = Vector2.zero;
             return;
         }
 
-        Vector2 input = Vector2.zero;
+        Vector2 movement = Vector2.zero;
+        if (keyboard.wKey.isPressed) movement.y++;
+        if (keyboard.sKey.isPressed) movement.y--;
+        if (keyboard.dKey.isPressed) movement.x++;
+        if (keyboard.aKey.isPressed) movement.x--;
+        input = Vector2.ClampMagnitude(movement, 1f);
 
-        if (keyboard.wKey.isPressed)
-            input.y += 1f;
-
-        if (keyboard.sKey.isPressed)
-            input.y -= 1f;
-
-        if (keyboard.dKey.isPressed)
-            input.x += 1f;
-
-        if (keyboard.aKey.isPressed)
-            input.x -= 1f;
-
-        movementInput =
-            Vector2.ClampMagnitude(input, 1f);
-
-        if (!jumpEnabled)
-            return;
-
-        bool jumpPressed = jumpWithSpace
-            ? keyboard.spaceKey.wasPressedThisFrame
-            : keyboard.jKey.wasPressedThisFrame;
-
-        if (jumpPressed)
-            lastJumpPressedTime = Time.time;
+        if (!jumpEnabled) return;
+        bool pressed = jumpWithSpace ? keyboard.spaceKey.wasPressedThisFrame :
+            keyboard.jKey.wasPressedThisFrame;
+        if (pressed) lastJumpPressed = Time.time;
     }
 
     private void FixedUpdate()
     {
-        if (rb == null || rb.isKinematic)
-            return;
-
+        if (rb == null || rb.isKinematic) return;
         UpdateGroundedState();
         ApplyRollingMovement();
-        ApplyJump();
+        TryJump();
     }
-
-    // =====================================
-    // ORIGINAL ROLLING MOVEMENT
-    // =====================================
 
     private void ApplyRollingMovement()
     {
-        Transform cam =
-            Camera.main != null
-                ? Camera.main.transform
-                : null;
-
-        Vector3 forward =
-            cam != null
-                ? cam.forward
-                : Vector3.forward;
-
-        Vector3 right =
-            cam != null
-                ? cam.right
-                : Vector3.right;
-
+        Transform cam = Camera.main != null ? Camera.main.transform : null;
+        Vector3 forward = cam != null ? cam.forward : Vector3.forward;
+        Vector3 right = cam != null ? cam.right : Vector3.right;
         forward.y = 0f;
         right.y = 0f;
-
         forward.Normalize();
         right.Normalize();
 
-        Vector3 direction =
-            (forward * movementInput.y +
-             right * movementInput.x).normalized;
+        Vector3 direction = (forward * input.y + right * input.x).normalized;
+        float multiplier = elements != null && elements.Current != null
+            ? elements.Current.speedMultiplier : 1f;
 
-        float multiplier =
-            elements != null &&
-            elements.Current != null
-                ? elements.Current.speedMultiplier
-                : 1f;
-
-        rb.AddForce(
-            direction * acceleration * multiplier,
-            ForceMode.Acceleration
-        );
-
+        rb.AddForce(direction * acceleration * multiplier, ForceMode.Acceleration);
         if (direction.sqrMagnitude > 0.01f)
+            rb.AddTorque(Vector3.Cross(Vector3.up, direction) * rollingTorque,
+                ForceMode.Acceleration);
+
+        Vector3 horizontal = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        float max = topSpeed * multiplier;
+        if (horizontal.magnitude > max)
         {
-            rb.AddTorque(
-                Vector3.Cross(
-                    Vector3.up,
-                    direction
-                ) * rollingTorque,
-                ForceMode.Acceleration
-            );
-        }
-
-        Vector3 horizontal = new Vector3(
-            rb.linearVelocity.x,
-            0f,
-            rb.linearVelocity.z
-        );
-
-        float limit = topSpeed * multiplier;
-
-        if (horizontal.magnitude > limit)
-        {
-            horizontal =
-                horizontal.normalized * limit;
-
-            rb.linearVelocity = new Vector3(
-                horizontal.x,
-                rb.linearVelocity.y,
-                horizontal.z
-            );
+            horizontal = horizontal.normalized * max;
+            rb.linearVelocity = new Vector3(horizontal.x, rb.linearVelocity.y, horizontal.z);
         }
     }
-
-    // =====================================
-    // GROUND DETECTION
-    // =====================================
 
     private void UpdateGroundedState()
     {
-        IsGrounded = CheckForGround();
+        IsGrounded = CheckGround();
+        if (!IsGrounded || Time.time < ignoreGroundUntil ||
+            rb.linearVelocity.y > 0.35f) return;
 
-        if (!IsGrounded)
-            return;
-
-        // Don't reset jumps immediately after
-        // leaving the floor.
-        if (Time.time < groundResetAllowedTime)
-            return;
-
-        // Only reset when resting or landing,
-        // never while traveling upward.
-        if (rb.linearVelocity.y > 0.25f)
-            return;
-
-        lastGroundedTime = Time.time;
-
+        lastGroundTime = Time.time;
         if (JumpsUsed > 0)
         {
             JumpsUsed = 0;
-
-            if (logJumps)
-                Debug.Log("Jumps restored!", this);
+            if (logJumps) Debug.Log("Ball landed: double jump restored.", this);
         }
     }
 
-    private bool CheckForGround()
+    private bool CheckGround()
     {
-        if (bodyCollider == null)
-            return false;
+        if (bodyCollider == null) return false;
+        Bounds b = bodyCollider.bounds;
+        float radius = Mathf.Clamp(Mathf.Min(b.extents.x, b.extents.z) * 0.55f,
+            0.08f, 0.45f);
+        Vector3 origin = b.center + Vector3.up * 0.04f;
+        float castDistance = Mathf.Max(0.08f,
+            b.extents.y - radius + extraGroundDistance + 0.04f);
 
-        Bounds bounds = bodyCollider.bounds;
-
-        float radius = Mathf.Clamp(
-            Mathf.Min(
-                bounds.extents.x,
-                bounds.extents.z
-            ) * 0.6f,
-            0.08f,
-            0.45f
-        );
-
-        Vector3 origin =
-            bounds.center + Vector3.up * 0.05f;
-
-        float distance = Mathf.Max(
-            0.05f,
-            bounds.extents.y - radius +
-            groundCheckExtraDistance + 0.05f
-        );
-
-        if (Physics.SphereCast(
-            origin,
-            radius,
-            Vector3.down,
-            out RaycastHit hit,
-            distance,
-            jumpGroundMask,
-            QueryTriggerInteraction.Ignore))
+        // SphereCastAll lets us filter out the ball's own colliders.
+        RaycastHit[] hits = Physics.SphereCastAll(origin, radius, Vector3.down,
+            castDistance, jumpGroundMask, QueryTriggerInteraction.Ignore);
+        foreach (RaycastHit hit in hits)
         {
-            // A near-vertical wall is not
-            // a valid landing surface.
-            return hit.normal.y >=
-                minimumGroundNormalY;
+            if (hit.collider == null) continue;
+            if (hit.collider.transform == transform ||
+                hit.collider.transform.IsChildOf(transform)) continue;
+            if (hit.normal.y >= minimumGroundNormalY) return true;
         }
-
         return false;
     }
 
-    // =====================================
-    // DOUBLE JUMP
-    // =====================================
-
-    private void ApplyJump()
+    private void TryJump()
     {
-        if (!jumpEnabled)
-            return;
+        if (!jumpEnabled) return;
+        if (Time.time - lastJumpPressed > jumpBufferTime) return;
+        if (Time.time < nextJumpAllowed) return;
 
-        bool bufferedInput =
-            Time.time - lastJumpPressedTime <=
-            jumpBufferTime;
+        bool canFirstJump = JumpsUsed == 0 &&
+            Time.time - lastGroundTime <= coyoteTime;
+        bool canExtraJump = JumpsUsed > 0 && JumpsUsed < Mathf.Max(1, maxJumps);
+        if (!canFirstJump && !canExtraJump) return;
 
-        if (!bufferedInput)
-            return;
-
-        if (Time.time < nextAllowedJumpTime)
-            return;
-
-        bool canGroundJump =
-            JumpsUsed == 0 &&
-            Time.time - lastGroundedTime <=
-                coyoteTime;
-
-        bool canAirJump =
-            JumpsUsed > 0 &&
-            JumpsUsed < Mathf.Max(1, maxJumps);
-
-        if (!canGroundJump && !canAirJump)
-            return;
-
-        bool isDoubleJump =
-            JumpsUsed >= 1;
-
-        float strength = jumpStrength;
-
-        if (isDoubleJump)
-        {
-            strength *=
-                doubleJumpStrengthMultiplier;
-        }
-
-        // Replace vertical velocity only.
-        // Keep all horizontal rolling momentum.
-        Vector3 velocity = rb.linearVelocity;
-
-        velocity.y = strength;
-
-        rb.linearVelocity = velocity;
+        bool airJump = JumpsUsed > 0;
+        float strength = jumpStrength * (airJump ? airJumpStrengthMultiplier : 1f);
+        Vector3 v = rb.linearVelocity;
+        v.y = strength;  // Keep horizontal motion from rolling.
+        rb.linearVelocity = v;
 
         JumpsUsed++;
-
-        lastJumpPressedTime = -1000f;
-        lastGroundedTime = -1000f;
-
-        nextAllowedJumpTime =
-            Time.time + jumpCooldown;
-
-        groundResetAllowedTime =
-            Time.time + groundResetDelay;
-
         IsGrounded = false;
-
-        if (logJumps)
-        {
-            Debug.Log(
-                isDoubleJump
-                    ? "DOUBLE JUMP!"
-                    : "FIRST JUMP!",
-                this
-            );
-        }
+        lastGroundTime = -999f;
+        lastJumpPressed = -999f;
+        nextJumpAllowed = Time.time + jumpCooldown;
+        ignoreGroundUntil = Time.time + takeoffGroundIgnoreSeconds;
+        if (logJumps) Debug.Log(airJump ? "DOUBLE JUMP!" : "FIRST JUMP!", this);
     }
 
     private void OnDisable()
     {
-        movementInput = Vector2.zero;
-        lastJumpPressedTime = -1000f;
+        input = Vector2.zero;
+        lastJumpPressed = -999f;
     }
 
     private void OnDrawGizmosSelected()
     {
-        if (!showGroundCheck)
-            return;
-
+        if (!showGroundCheck) return;
         Collider col = GetComponent<Collider>();
-
-        if (col == null)
-            return;
-
-        Bounds bounds = col.bounds;
-
-        float radius = Mathf.Clamp(
-            Mathf.Min(
-                bounds.extents.x,
-                bounds.extents.z
-            ) * 0.6f,
-            0.08f,
-            0.45f
-        );
-
-        float distance = Mathf.Max(
-            0.05f,
-            bounds.extents.y - radius +
-            groundCheckExtraDistance + 0.05f
-        );
-
-        Gizmos.color =
-            IsGrounded ? Color.green : Color.red;
-
-        Gizmos.DrawWireSphere(
-            bounds.center +
-            Vector3.up * (0.05f - distance),
-            radius
-        );
+        if (col == null) return;
+        Bounds b = col.bounds;
+        float radius = Mathf.Clamp(Mathf.Min(b.extents.x, b.extents.z) * 0.55f,
+            0.08f, 0.45f);
+        float distance = Mathf.Max(0.08f,
+            b.extents.y - radius + extraGroundDistance + 0.04f);
+        Gizmos.color = IsGrounded ? Color.green : Color.red;
+        Gizmos.DrawWireSphere(b.center + Vector3.up * (0.04f - distance), radius);
     }
 }

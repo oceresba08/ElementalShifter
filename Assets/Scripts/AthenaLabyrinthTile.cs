@@ -1,146 +1,132 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Attach to a floor tile or to a generated solid wall block.
+// Every visual and collider must be below the SAME kinematic Rigidbody root.
 [RequireComponent(typeof(Rigidbody))]
-[RequireComponent(typeof(BoxCollider))]
 public class AthenaLabyrinthTile : MonoBehaviour
 {
-    [Header("Manager")]
+    public enum SurfaceType { Floor, Wall, Ceiling }
+    public enum MotionAxis { WorldUp, CustomWorldDirection, LocalUp }
+
+    [Header("Identity")]
+    public SurfaceType surfaceType = SurfaceType.Floor;
     public AthenaTileManager manager;
 
-    [Header("Tile Behavior")]
+    [Header("Movement")]
     public bool canMove = true;
     public bool useCustomMovement = false;
-
-    [Header("Custom Movement")]
+    public MotionAxis motionAxis = MotionAxis.WorldUp;
+    public Vector3 customWorldDirection = Vector3.up;
     [Min(0f)] public float riseHeight = 2f;
-    [Min(0.1f)] public float movementSpeed = 1.5f;
+    [Min(0.05f)] public float movementSpeed = 1.5f;
     [Min(0f)] public float pauseAtTop = 1f;
     [Min(0f)] public float pauseAtBottom = 1f;
     [Min(0f)] public float startDelay = 0f;
+    [Tooltip("Random delay added after EACH movement, preventing synchronized cycles.")]
+    [Min(0f)] public float cyclePauseJitter = 0f;
     public bool startRaised = false;
 
-    [Header("Spike Eligibility")]
+    [Header("Permanent Spikes (all surface types)")]
     public bool canBecomeSpiked = true;
-
-    [Tooltip("Protect this tile from Athena's Wrath.")]
     public bool permanentlySafe = false;
-
-    [Tooltip("Stop tile movement when spikes activate.")]
     public bool stopMovingWhenSpiked = true;
-
-    [Header("Spike Visual")]
     public Transform spikeVisual;
-
-    [Min(0f)]
-    public float spikeHiddenDepth = 1.5f;
-
-    [Min(0.1f)]
-    public float spikeRiseDuration = 0.6f;
-
-    [Header("Spike Damage")]
+    [Tooltip("Direction in WORLD SPACE from the hazardous face toward the room.")]
+    public Vector3 spikeFaceNormal = Vector3.up;
+    [Min(0f)] public float spikeHiddenDepth = 1.5f;
+    [Min(0.01f)] public float spikeRiseDuration = 0.6f;
     [Min(0f)] public float spikeDamage = 20f;
-
-    [Min(0.1f)]
-    public float damageInterval = 1f;
-
-    [Tooltip("Which layers can be damaged by spikes.")]
+    [Min(0.05f)] public float damageInterval = 1f;
     public LayerMask playerLayers = ~0;
 
-    [Header("Warning Visual")]
+    [Header("Visuals")]
     public Renderer tileRenderer;
-
-    public Color warningColor =
-        new Color(1f, 0.7f, 0.15f);
-
-    public Color spikeColor =
-        new Color(0.8f, 0.3f, 0.12f);
-
-    [Header("Debug")]
+    public Color warningColor = new Color(1f, 0.7f, 0.15f);
+    public Color spikeColor = new Color(0.8f, 0.3f, 0.12f);
     public bool logEvents = false;
 
     public bool IsSpiked { get; private set; }
     public bool IsWarning { get; private set; }
-
-    public bool IsMoving =>
-        movementEnabled && !movementStopped;
+    public bool IsMoving => canMove && !movementStopped &&
+        !(IsSpiked && stopMovingWhenSpiked);
 
     private Rigidbody body;
-    private BoxCollider tileCollider;
-
-    private Vector3 bottomPosition;
-    private Vector3 topPosition;
-
+    private Collider tileCollider;
+    private Vector3 restingPosition;
+    private Vector3 extendedPosition;
     private Vector3 spikeRestLocalPosition;
-
-    private bool movementEnabled;
+    private Vector3 spikeLocalDirection;
+    private bool hasIndividualSpikeHitboxes;
+    private Vector3 axis;
+    private bool movingTowardExtended;
     private bool movementStopped;
-
-    private bool movingUp;
-    private float waitTimer;
-    private bool isPaused;
-
-    private MaterialPropertyBlock colorBlock;
-
-    private readonly Dictionary<PlayerDurability, float>
-        lastDamageTimes =
-            new Dictionary<PlayerDurability, float>();
+    private bool movementInitialized;
+    private float nextMovementTime;
+    private Coroutine spikeRoutine;
+    private Color originalColor;
+    private bool hasOriginalColor;
+    private readonly Dictionary<PlayerDurability, float> nextDamageTime =
+        new Dictionary<PlayerDurability, float>();
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
-        tileCollider = GetComponent<BoxCollider>();
-
         body.isKinematic = true;
         body.useGravity = false;
-        body.interpolation =
-            RigidbodyInterpolation.Interpolate;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        body.constraints |= RigidbodyConstraints.FreezeRotation;
 
-        bottomPosition = transform.position;
+        tileCollider = GetComponent<Collider>();
+        if (tileCollider == null) tileCollider = GetComponentInChildren<Collider>();
 
-        topPosition = bottomPosition + transform.up * riseHeight;
+        if (manager == null) manager = GetComponentInParent<AthenaTileManager>();
+        if (tileRenderer == null) tileRenderer = GetComponentInChildren<Renderer>();
 
-        movementEnabled = canMove;
-        movementStopped = false;
-
-        movingUp = !startRaised;
-        waitTimer = startDelay;
-        isPaused = true;
-
-        if (tileRenderer == null)
-            tileRenderer = GetComponentInChildren<Renderer>();
-
-        colorBlock = new MaterialPropertyBlock();
+        if (tileRenderer != null && tileRenderer.sharedMaterial != null)
+        {
+            Material mat = tileRenderer.sharedMaterial;
+            if (mat.HasProperty("_BaseColor"))
+            {
+                originalColor = mat.GetColor("_BaseColor");
+                hasOriginalColor = true;
+            }
+            else if (mat.HasProperty("_Color"))
+            {
+                originalColor = mat.GetColor("_Color");
+                hasOriginalColor = true;
+            }
+        }
 
         if (spikeVisual != null)
         {
-            spikeRestLocalPosition =
-                spikeVisual.localPosition;
-
-            spikeVisual.localPosition =
-                spikeRestLocalPosition +
-                Vector3.down * spikeHiddenDepth;
-
+            spikeRestLocalPosition = spikeVisual.localPosition;
+            Vector3 normal = spikeFaceNormal.sqrMagnitude > 0.0001f
+                ? spikeFaceNormal.normalized : Vector3.up;
+            spikeLocalDirection = transform.InverseTransformDirection(normal).normalized;
+            spikeVisual.localPosition = spikeRestLocalPosition -
+                spikeLocalDirection * spikeHiddenDepth;
             spikeVisual.gameObject.SetActive(false);
+            hasIndividualSpikeHitboxes =
+                spikeVisual.GetComponentInChildren<AthenaSpikeHitbox>(true) != null;
         }
     }
 
     private void Start()
     {
-        // Works even if the manager is not assigned.
-        if (manager == null)
-            manager =
-                GetComponentInParent<AthenaTileManager>();
-
+        if (manager == null) manager = GetComponentInParent<AthenaTileManager>();
         ConfigureMovement();
     }
 
+    // Kept public to preserve compatibility with existing manager calls.
     public void ConfigureMovement()
     {
-        if (manager != null &&
-            !useCustomMovement)
+        if (movementInitialized) return;
+        movementInitialized = true;
+        if (body == null) body = GetComponent<Rigidbody>();
+
+        if (manager != null && !useCustomMovement)
         {
             riseHeight = manager.globalRiseHeight;
             movementSpeed = manager.globalMovementSpeed;
@@ -148,329 +134,181 @@ public class AthenaLabyrinthTile : MonoBehaviour
             pauseAtBottom = manager.globalPauseAtBottom;
         }
 
-        topPosition = bottomPosition + transform.up * riseHeight;
+        axis = motionAxis == MotionAxis.LocalUp
+            ? transform.up
+            : (motionAxis == MotionAxis.CustomWorldDirection
+                ? customWorldDirection
+                : Vector3.up);
+        if (axis.sqrMagnitude < 0.0001f) axis = Vector3.up;
+        axis.Normalize();
 
-        movementEnabled = canMove;
+        restingPosition = body.position;
+        extendedPosition = restingPosition + axis * Mathf.Max(0f, riseHeight);
 
-        if (!IsSpiked)
-            movementStopped = false;
-
-        movingUp = !startRaised;
-
-        if (startRaised)
+        if (canMove && startRaised)
         {
-            body.position = topPosition;
-            transform.position = topPosition;
+            transform.position = extendedPosition;
+            body.position = extendedPosition;
+            movingTowardExtended = false;
         }
         else
         {
-            body.position = bottomPosition;
-            transform.position = bottomPosition;
+            movingTowardExtended = true;
         }
 
-        float randomDelay = 0f;
-
-        if (manager != null &&
-            manager.randomizeTileTiming &&
-            canMove)
-        {
-            randomDelay = Random.Range(
-                0f,
-                manager.maximumRandomStartDelay
-            );
-        }
-
-        waitTimer = startDelay + randomDelay;
-        isPaused = true;
+        float randomDelay = manager != null && manager.randomizeTileTiming
+            ? Random.Range(0f, manager.maximumRandomStartDelay)
+            : 0f;
+        nextMovementTime = Time.time + startDelay + randomDelay;
     }
 
     private void FixedUpdate()
     {
-        UpdateMovement();
+        if (!movementInitialized) return;
 
-        if (IsSpiked)
+        if (canMove && !movementStopped && !IsWarning &&
+            !(IsSpiked && stopMovingWhenSpiked) &&
+            Time.time >= nextMovementTime)
+        {
+            Vector3 goal = movingTowardExtended ? extendedPosition : restingPosition;
+            Vector3 next = Vector3.MoveTowards(body.position, goal,
+                Mathf.Max(0.05f, movementSpeed) * Time.fixedDeltaTime);
+            body.MovePosition(next);
+
+            if (Vector3.SqrMagnitude(next - goal) < 0.00001f)
+            {
+                bool reachedExtended = movingTowardExtended;
+                movingTowardExtended = !movingTowardExtended;
+                float pause = reachedExtended ? pauseAtTop : pauseAtBottom;
+                if (cyclePauseJitter > 0f)
+                    pause += Random.Range(-cyclePauseJitter, cyclePauseJitter);
+                nextMovementTime = Time.time + Mathf.Max(0.1f, pause);
+            }
+        }
+
+        // Legacy prefab spikes without individual hitbox triggers retain their
+        // original floor-area damage. Generated spikes use precise trigger hits.
+        if (IsSpiked && surfaceType == SurfaceType.Floor &&
+            !hasIndividualSpikeHitboxes && spikeDamage > 0f)
             CheckSpikeDamage();
     }
 
-    private void UpdateMovement()
-    {
-        if (!movementEnabled ||
-            movementStopped ||
-            IsWarning)
-        {
-            return;
-        }
-
-        if (isPaused)
-        {
-            waitTimer -= Time.fixedDeltaTime;
-
-            if (waitTimer > 0f)
-                return;
-
-            isPaused = false;
-        }
-
-        Vector3 destination =
-            movingUp ? topPosition : bottomPosition;
-
-        Vector3 next =
-            Vector3.MoveTowards(
-                body.position,
-                destination,
-                movementSpeed * Time.fixedDeltaTime
-            );
-
-        body.MovePosition(next);
-
-        if ((next - destination).sqrMagnitude <= 0.0001f)
-        {
-            movingUp = !movingUp;
-
-            waitTimer = movingUp
-                ? pauseAtBottom
-                : pauseAtTop;
-
-            isPaused = true;
-        }
-    }
-
-    // ======================================
-    // SPIKE ACTIVATION
-    // ======================================
+    public void StopMoving() => movementStopped = true;
+    public void ResumeMoving() => movementStopped = false;
 
     public bool CanActivateSpikes()
     {
-        return canBecomeSpiked &&
-               !permanentlySafe &&
-               !IsSpiked &&
-               !IsWarning &&
-               spikeVisual != null;
+        return canBecomeSpiked && !permanentlySafe && spikeVisual != null &&
+            !IsSpiked && !IsWarning && isActiveAndEnabled;
     }
 
-    public void BeginSpikeWarning(float duration)
+    public void BeginSpikeWarning(float warningSeconds)
     {
-        if (!CanActivateSpikes())
-            return;
-
-        StartCoroutine(
-            SpikeSequence(duration)
-        );
+        if (!CanActivateSpikes()) return;
+        if (spikeRoutine != null) StopCoroutine(spikeRoutine);
+        spikeRoutine = StartCoroutine(SpikeSequence(Mathf.Max(0f, warningSeconds)));
     }
 
-    private IEnumerator SpikeSequence(float duration)
+    private IEnumerator SpikeSequence(float warningSeconds)
     {
         IsWarning = true;
-
-        // Freeze movement during warning.
-        if (stopMovingWhenSpiked)
-            movementStopped = true;
-
         SetTileColor(warningColor);
-
-        yield return new WaitForSeconds(
-            Mathf.Max(0f, duration)
-        );
-
+        yield return new WaitForSeconds(warningSeconds);
         IsWarning = false;
-        IsSpiked = true;
-
-        if (stopMovingWhenSpiked)
-            movementStopped = true;
-
-        SetTileColor(spikeColor);
-
-        // Raise spikes from underneath the tile.
-        Vector3 hidden =
-            spikeRestLocalPosition +
-            Vector3.down * spikeHiddenDepth;
-
-        Vector3 emerged =
-            spikeRestLocalPosition;
-
-        spikeVisual.localPosition = hidden;
-        spikeVisual.gameObject.SetActive(true);
-
-        float elapsed = 0f;
-
-        while (elapsed < spikeRiseDuration)
-        {
-            elapsed += Time.deltaTime;
-
-            float t = Mathf.SmoothStep(
-                0f,
-                1f,
-                Mathf.Clamp01(
-                    elapsed / spikeRiseDuration
-                )
-            );
-
-            spikeVisual.localPosition =
-                Vector3.Lerp(
-                    hidden,
-                    emerged,
-                    t
-                );
-
-            yield return null;
-        }
-
-        spikeVisual.localPosition = emerged;
-
-        if (logEvents)
-        {
-            Debug.Log(
-                name + ": Permanent spikes activated.",
-                this
-            );
-        }
+        MarkSpiked();
+        spikeRoutine = null;
     }
 
-    // ======================================
-    // DAMAGE
-    // ======================================
+    // Kept public for existing test buttons and other scripts.
+    public void MarkSpiked()
+    {
+        if (IsSpiked) return;
+        IsWarning = false;
+        IsSpiked = true;
+        if (stopMovingWhenSpiked) movementStopped = true;
+        SetTileColor(spikeColor);
+        if (spikeVisual != null)
+            StartCoroutine(RaiseSpikes());
+        if (logEvents) Debug.Log($"Athena spikes activated on {name}", this);
+    }
+
+    private IEnumerator RaiseSpikes()
+    {
+        spikeVisual.gameObject.SetActive(true);
+        Vector3 from = spikeRestLocalPosition -
+            spikeLocalDirection * spikeHiddenDepth;
+        Vector3 to = spikeRestLocalPosition;
+        float duration = Mathf.Max(0.01f, spikeRiseDuration);
+        float elapsed = 0f;
+        while (elapsed < duration && spikeVisual != null)
+        {
+            elapsed += Time.deltaTime;
+            spikeVisual.localPosition = Vector3.Lerp(from, to, Mathf.Clamp01(elapsed / duration));
+            yield return null;
+        }
+        if (spikeVisual != null) spikeVisual.localPosition = to;
+    }
+
+    // Called by child spike trigger colliders on floor, wall, and ceiling.
+    public void TryDealSpikeDamage(Collider other)
+    {
+        if (!IsSpiked || spikeDamage <= 0f || other == null) return;
+        PlayerDurability player = other.GetComponentInParent<PlayerDurability>();
+        if (player == null) return;
+        // The ball may have a child Collider on Default and a player root
+        // on another layer. Accept either rather than silently missing hits.
+        int colliderLayer = 1 << other.gameObject.layer;
+        int playerLayer = 1 << player.gameObject.layer;
+        if ((playerLayers.value & (colliderLayer | playerLayer)) == 0) return;
+        if (nextDamageTime.TryGetValue(player, out float nextTime) &&
+            Time.time < nextTime) return;
+        nextDamageTime[player] = Time.time + Mathf.Max(0.05f, damageInterval);
+        player.TakeDamage(spikeDamage, Vector3.zero);
+        if (logEvents) Debug.Log($"Athena spike on {name} hit {player.name} for {spikeDamage} damage", this);
+    }
 
     private void CheckSpikeDamage()
     {
-        if (tileCollider == null ||
-            spikeVisual == null ||
-            !spikeVisual.gameObject.activeInHierarchy)
-        {
-            return;
-        }
-
+        if (tileCollider == null) return;
         Bounds bounds = tileCollider.bounds;
-
-        Vector3 center = new Vector3(
-            bounds.center.x,
-            bounds.max.y + 0.4f,
-            bounds.center.z
-        );
-
+        Vector3 center = new Vector3(bounds.center.x, bounds.max.y + 0.35f, bounds.center.z);
         Vector3 halfExtents = new Vector3(
-            bounds.extents.x * 0.85f,
-            0.65f,
-            bounds.extents.z * 0.85f
-        );
-
-        Collider[] hits = Physics.OverlapBox(
-            center,
-            halfExtents,
-            Quaternion.identity,
-            playerLayers,
-            QueryTriggerInteraction.Collide
-        );
-
-        HashSet<PlayerDurability> hitPlayers =
-            new HashSet<PlayerDurability>();
-
-        foreach (Collider hit in hits)
+            Mathf.Max(0.05f, bounds.extents.x - 0.05f),
+            0.5f,
+            Mathf.Max(0.05f, bounds.extents.z - 0.05f));
+        Collider[] overlaps = Physics.OverlapBox(center, halfExtents,
+            Quaternion.identity, playerLayers, QueryTriggerInteraction.Ignore);
+        foreach (Collider hit in overlaps)
         {
-            PlayerDurability player =
-                hit.GetComponentInParent<
-                    PlayerDurability>();
-
-            if (player == null ||
-                !hitPlayers.Add(player))
+            PlayerDurability player = hit.GetComponentInParent<PlayerDurability>();
+            if (player == null) continue;
+            if (nextDamageTime.TryGetValue(player, out float nextTime) && Time.time < nextTime)
                 continue;
-
-            if (lastDamageTimes.TryGetValue(
-                player,
-                out float previousTime))
-            {
-                if (Time.time - previousTime <
-                    damageInterval)
-                {
-                    continue;
-                }
-            }
-
-            lastDamageTimes[player] = Time.time;
-
-            player.TakeDamage(
-                spikeDamage,
-                Vector3.zero
-            );
+            nextDamageTime[player] = Time.time + Mathf.Max(0.05f, damageInterval);
+            player.TakeDamage(spikeDamage, Vector3.zero);
         }
     }
-
-    // ======================================
-    // COLOR
-    // ======================================
 
     private void SetTileColor(Color color)
     {
-        if (tileRenderer == null)
-            return;
-
-        tileRenderer.GetPropertyBlock(colorBlock);
-
-        colorBlock.SetColor(
-            "_BaseColor",
-            color
-        );
-
-        colorBlock.SetColor(
-            "_Color",
-            color
-        );
-
-        tileRenderer.SetPropertyBlock(colorBlock);
-    }
-
-    // ======================================
-    // MANUAL CONTROLS
-    // ======================================
-
-    public void StopMoving()
-    {
-        movementStopped = true;
-    }
-
-    public void ResumeMoving()
-    {
-        if (IsSpiked || IsWarning)
-            return;
-
-        movementStopped = false;
-    }
-
-    // Compatibility with the earlier script.
-    public void MarkSpiked()
-    {
-        BeginSpikeWarning(0f);
-    }
-
-    [ContextMenu("TEST: Activate Spikes")]
-    public void TestSpikes()
-    {
-        if (Application.isPlaying)
-            BeginSpikeWarning(1f);
-    }
-
-    [ContextMenu("TEST: Stop Moving")]
-    public void TestStopMoving()
-    {
-        StopMoving();
-    }
-
-    [ContextMenu("TEST: Resume Moving")]
-    public void TestResumeMoving()
-    {
-        ResumeMoving();
+        if (tileRenderer == null) return;
+        Material mat = tileRenderer.sharedMaterial;
+        if (mat == null) return;
+        string prop = mat.HasProperty("_BaseColor") ? "_BaseColor" :
+            (mat.HasProperty("_Color") ? "_Color" : null);
+        if (prop == null) return;
+        var block = new MaterialPropertyBlock();
+        tileRenderer.GetPropertyBlock(block);
+        block.SetColor(prop, color);
+        tileRenderer.SetPropertyBlock(block);
     }
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color =
-            canBecomeSpiked && !permanentlySafe
-                ? Color.red
-                : Color.green;
-
-        Gizmos.DrawWireCube(
-            transform.position +
-            Vector3.up * 0.5f,
-            new Vector3(3f, 1f, 3f)
-        );
+        Vector3 direction = motionAxis == MotionAxis.LocalUp ? transform.up :
+            (motionAxis == MotionAxis.CustomWorldDirection ? customWorldDirection : Vector3.up);
+        if (direction.sqrMagnitude < 0.001f) direction = Vector3.up;
+        Gizmos.color = surfaceType == SurfaceType.Wall ? Color.cyan : Color.yellow;
+        Gizmos.DrawLine(transform.position, transform.position + direction.normalized * riseHeight);
     }
 }
