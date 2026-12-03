@@ -393,37 +393,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 18361443}
   m_CullTransparentMesh: 1
---- !u!1 &30681740
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 30681741}
-  m_Layer: 0
-  m_Name: FlowerArenaCenter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &30681741
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 30681740}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.15, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 431615394}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &40933553
 GameObject:
   m_ObjectHideFlags: 0
@@ -12476,7 +12445,6 @@ Transform:
   - {fileID: 592309415}
   - {fileID: 446887975}
   - {fileID: 1099010991}
-  - {fileID: 30681741}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &435047120
@@ -12822,6 +12790,55 @@ Transform:
   - {fileID: 621979928}
   - {fileID: 1256644266}
   m_Father: {fileID: 119436599}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &545527650
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 545527652}
+  - component: {fileID: 545527651}
+  m_Layer: 9
+  m_Name: ApolloPostProcessing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &545527651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545527650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 0cc37729eb1d574479135bc12bd6c92a, type: 2}
+--- !u!4 &545527652
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545527650}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &579165423
 GameObject:
@@ -21177,10 +21194,10 @@ MonoBehaviour:
   m_RendererIndex: -1
   m_VolumeLayerMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 513
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -29825,7 +29842,7 @@ MonoBehaviour:
   forestDirector: {fileID: 0}
   godWrathController: {fileID: 1891282665}
   levelDisplayName: REALM OF HADES
-  godName: HADES
+  godName: APOLLO
   useDirectorLevelName: 1
   useControllerGodName: 1
   levelTitleText: {fileID: 2110471035}
@@ -29847,7 +29864,7 @@ MonoBehaviour:
   voidsText: {fileID: 94017420}
   demeterWarningGroup: {fileID: 1304198930}
   demeterWarningText: {fileID: 1040146121}
-  demeterWarningMessage: ARTEMIS'S WRATH HAS AWAKENED!
+  demeterWarningMessage: APOLLO'S WRATH HAS AWAKENED!
   warningDuration: 4
   autoFindPlayer: 1
   detectWrathFromDirector: 0
@@ -37570,3 +37587,4 @@ SceneRoots:
   - {fileID: 1332902935}
   - {fileID: 1610382028}
   - {fileID: 274304067}
+  - {fileID: 545527652}
