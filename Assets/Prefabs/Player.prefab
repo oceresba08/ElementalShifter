@@ -1,0 +1,663 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &718015073700297481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3348253099484596288}
+  - component: {fileID: 8799576163242259420}
+  m_Layer: 6
+  m_Name: SpinTrailAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3348253099484596288
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718015073700297481}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.45, y: -0.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8228465106406001650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!96 &8799576163242259420
+TrailRenderer:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718015073700297481}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 62ff50427efbf41459a542655134e6cc, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Time: 0.28
+  m_PreviewTimeScale: 1
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 1
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_MinVertexDistance: 0.06
+  m_Autodestruct: 0
+  m_Emitting: 0
+  m_ApplyActiveColorSpace: 1
+--- !u!1 &2640166575674621471
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3827951333294612201}
+  m_Layer: 6
+  m_Name: VisualMount
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3827951333294612201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2640166575674621471}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8228465106406001650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3798925057931836833
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8228465106406001650}
+  - component: {fileID: 8446584985069781305}
+  - component: {fileID: 4177258443261190138}
+  - component: {fileID: 4213355077556417569}
+  - component: {fileID: 6593394640354500536}
+  - component: {fileID: 472826041521113995}
+  - component: {fileID: 5564210269299555138}
+  - component: {fileID: 1576215650142069035}
+  - component: {fileID: 5857590430969004598}
+  - component: {fileID: 2785614759613245530}
+  - component: {fileID: 8081481593808338865}
+  - component: {fileID: 5543484467221565439}
+  - component: {fileID: 6865745477141011277}
+  m_Layer: 6
+  m_Name: Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8228465106406001650
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.46, y: 23.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3827951333294612201}
+  - {fileID: 1769540301088987945}
+  - {fileID: 3348253099484596288}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &8446584985069781305
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &4177258443261190138
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 4d7c095237c5570429766c4aecfc8d21, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &4213355077556417569
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &6593394640354500536
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 1
+  m_AngularDamping: 0.2
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 1
+--- !u!114 &472826041521113995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26716b9be2a5112429b276d03fdf3d3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerElements
+  database: {fileID: 11400000, guid: 05600144fe25cc24094e43df0988c131, type: 2}
+  startingElement: {fileID: 0}
+  visualRenderers:
+  - {fileID: 4177258443261190138}
+  visualMount: {fileID: 3827951333294612201}
+  effectsAnchor: {fileID: 1769540301088987945}
+  shiftingEnabledAtStart: 1
+  transformationBurstLifetime: 3
+  maxElementalCharge: 6
+  startingElementalCharge: 0
+--- !u!114 &5564210269299555138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08609579437a1544993ad3d67c7fe9db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallMotor
+  acceleration: 23
+  topSpeed: 8
+  rollingTorque: 7
+  elements: {fileID: 472826041521113995}
+--- !u!114 &1576215650142069035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cd92be7ab6beb94b9a7d8bd7a40a078, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
+  elements: {fileID: 472826041521113995}
+  elementalAbilities: {fileID: 2785614759613245530}
+  combatCamera: {fileID: 0}
+  hitDamage: 17
+  spinDamage: 12
+  slamDamage: 26
+  hitStaggerSeconds: 1.5
+  spinStaggerSeconds: 2.5
+  slamStaggerSeconds: 4
+  skillDamage: 25
+  ultimateDamage: 58
+  skillCooldown: 5
+  hitCooldown: 0.35
+  spinCooldown: 1.3
+  slamCooldown: 2.5
+  lockOnRange: 9
+  lungeSpeed: 17
+  lungeDuration: 0.23
+  collisionDamageRadius: 1.7
+  hitKnockback: 5
+  spinRange: 8
+  spinDuration: 0.68
+  spinSideOffset: 2.8
+  spinExitDistance: 2.7
+  spinTurnSpeed: 24
+  spinHitRadius: 1.65
+  spinTrail: {fileID: 8799576163242259420}
+  windProjectilePrefab: {fileID: 3986335386052775401, guid: d3d094a46a9677e4b988715cf28db232, type: 3}
+  projectileSpeed: 18
+  earthWindupSeconds: 0.4
+  windCastVFX: {fileID: 0}
+  earthImpactVFX: {fileID: 0}
+  naturePulseVFX: {fileID: 0}
+  natureHealPerSecond: 1.4
+  sanctuaryDuration: 6
+  sanctuaryHealPerSecond: 7
+  slamJumpVelocity: 10.5
+  slamFallVelocity: 17
+  apexSlowMotion: 0.42
+  apexHoldRealSeconds: 0.18
+  slamGroundCheckDistance: 0.8
+  slamImpactVFX: {fileID: 1766367132594941409, guid: 2b0829e145a581d4aa075965d05f9ef3, type: 3}
+--- !u!114 &5857590430969004598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 079de0e6b17a091439d3befdda845fee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDurability
+  elements: {fileID: 472826041521113995}
+  maxHealth: 100
+  invulnerabilitySeconds: 0.8
+--- !u!114 &2785614759613245530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deea0f6ab8487ca468ce99827ad606db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementalAbilityController
+  balanceOverrides:
+  - element: 0
+    skillDamageMultiplier: 2
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 1
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 2
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 3
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 4
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 5
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 6
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 7
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 8
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 9
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  - element: 10
+    skillDamageMultiplier: 1
+    ultimateDamageMultiplier: 1
+    skillCooldownOverride: 0
+    skillHealMultiplier: 1
+    ultimateHealMultiplier: 1
+    passiveHealMultiplier: 1
+    skillHealHPOverride: -1
+    ultimateHealHPOverride: -1
+    passiveHealHPPerSecondOverride: -1
+  elements: {fileID: 472826041521113995}
+  combat: {fileID: 1576215650142069035}
+  effectsAnchor: {fileID: 1769540301088987945}
+  projectilePrefab: {fileID: 3986335386052775401, guid: d3d094a46a9677e4b988715cf28db232, type: 3}
+  effects:
+  - element: 0
+    skillEffect: {fileID: 9174021880318085337, guid: 6315d4eaa1a58714f86105fcbdcd75c1, type: 3}
+    ultimateEffect: {fileID: 4831021074652751443, guid: 7f26431d4c025f84fbec7a98ced869e9, type: 3}
+  effectLifetime: 4
+  skillBaseDamage: 25
+  ultimateBaseDamage: 58
+  projectileSpeed: 17
+  skillStagger: 1.2
+  ultimateStagger: 2.6
+  requireMatchingWeatherForLightningAndIce: 1
+  natureHealPerSecond: 1.2
+  waterHealPerSecondInRain: 0.7
+  paperMovementBonus: 1.1
+  windMovementBonus: 1.16
+  fireMovementBonus: 1.08
+  mudMovementMultiplier: 0.91
+--- !u!114 &8081481593808338865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3230465ebd34dc747a7787ede2a94df5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerElementVisuals
+  visualRoot: {fileID: 3827951333294612201}
+  neutralPrefab: {fileID: 3798925057931836833}
+--- !u!114 &5543484467221565439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c120982ff12b3954c84be2a1dd7b8735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineChargeAbility
+  patron: 0
+  elements: {fileID: 472826041521113995}
+  durability: {fileID: 5857590430969004598}
+  ballRigidbody: {fileID: 6593394640354500536}
+  activationCost: 3
+  blessingDuration: 10
+  demeterInstantHeal: 20
+  demeterHealPerSecond: 2
+  zeusAcceleration: 9
+  zeusMaxHorizontalSpeed: 16
+  poseidonInstantHeal: 10
+  poseidonHealPerSecond: 3
+  effectsAnchor: {fileID: 1769540301088987945}
+  activationBurstPrefab: {fileID: 0}
+  blessingAuraPrefab: {fileID: 0}
+  burstLifetime: 3
+  blessingStatusText: {fileID: 0}
+--- !u!114 &6865745477141011277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0459c2503367db940b15dab321c016b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathCauseTracker
+--- !u!1 &8401308303408462056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1769540301088987945}
+  m_Layer: 6
+  m_Name: ElementFXAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1769540301088987945
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8401308303408462056}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8228465106406001650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

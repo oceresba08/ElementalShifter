@@ -8,7 +8,8 @@ public class PlayerDeathCauseTracker : MonoBehaviour
         None,
         Demeter,
         Zeus,
-        Poseidon
+        Poseidon,
+        Hades
     }
 
     public God LastGod { get; private set; } = God.None;

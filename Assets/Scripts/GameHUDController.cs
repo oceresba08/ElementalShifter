@@ -4,6 +4,7 @@ using System.Collections;
 using System.Reflection;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameHUDController : MonoBehaviour
@@ -11,9 +12,29 @@ public class GameHUDController : MonoBehaviour
     [Header("PLAYER REFERENCES")]
     public PlayerElements playerElements;
     public PlayerDurability playerHealth;
-    public ForestWrathDirector forestDirector;
     public PlayerCombat playerCombat;
     public ElementalAbilityController abilities;
+
+    [Header("LEVEL DIRECTOR")]
+    [Tooltip("Assign the current level director here.")]
+    public MonoBehaviour levelDirector;
+
+    [Tooltip("Automatically locate the correct level director.")]
+    public bool autoFindLevelDirector = true;
+
+    [Header("LEGACY FOREST REFERENCE")]
+    [Tooltip("Kept for compatibility with your Forest scene.")]
+    public ForestWrathDirector forestDirector;
+
+    [Header("LEVEL CUSTOMIZATION")]
+    public string levelDisplayName = "FOREST OF DEMETER";
+    public string godName = "DEMETER";
+
+    public TMP_Text levelTitleText;
+    public TMP_Text godEmotionTitleText;
+    public TMP_Text godEmotionStatusText;
+    public Image godEmotionFill;
+    public TMP_Text godEmotionPercentText;
 
     [Header("PLAYER UI")]
     public TMP_Text currentElementText;
@@ -35,13 +56,16 @@ public class GameHUDController : MonoBehaviour
     public TMP_Text sourcesText;
     public TMP_Text voidsText;
 
-    [Header("DEMETER WARNING")]
+    [Header("GOD WARNING UI")]
+    [Tooltip("Existing CenterWarningPanel CanvasGroup.")]
     public CanvasGroup demeterWarningGroup;
+
+    [Tooltip("Existing warning TextMeshPro label.")]
     public TMP_Text demeterWarningText;
 
     [TextArea]
     public string demeterWarningMessage =
-        "DEMETER'S WRATH HAS AWAKENED!";
+        "THE GOD'S WRATH HAS AWAKENED!";
 
     [Min(0.1f)]
     public float warningDuration = 4f;
@@ -49,8 +73,7 @@ public class GameHUDController : MonoBehaviour
     [Header("SETTINGS")]
     public bool autoFindPlayer = true;
 
-    // Keep unchecked when ForestWrathDirector
-    // sends the warning messages directly.
+    [Tooltip("Enable if the level director does not show its own Wrath warning.")]
     public bool detectWrathFromDirector = false;
 
     [Min(0.05f)]
@@ -64,9 +87,6 @@ public class GameHUDController : MonoBehaviour
     private void Awake()
     {
         HideDemeterWarning();
-
-        if (autoFindPlayer)
-            FindReferences();
     }
 
     private void Start()
@@ -83,30 +103,22 @@ public class GameHUDController : MonoBehaviour
         nextRefresh = Time.unscaledTime +
             Mathf.Max(0.05f, refreshInterval);
 
-        if (autoFindPlayer)
+        if (autoFindPlayer ||
+            autoFindLevelDirector)
+        {
             FindReferences();
+        }
 
         RefreshAll();
     }
 
-    private void RefreshAll()
-    {
-        UpdateCurrentElement();
-        UpdateHealth();
-        UpdateElementalCharge();
-        UpdateUltimateUI();
-        UpdateWeather();
-        UpdateLevelTimer();
-        UpdateSourceCount();
-        UpdateVoidCount();
-        CheckDemeterWrath();
-    }
-
     private void FindReferences()
     {
-        if (playerElements == null)
+        if (autoFindPlayer && playerElements == null)
+        {
             playerElements =
                 FindFirstObjectByType<PlayerElements>();
+        }
 
         if (playerElements != null)
         {
@@ -124,13 +136,235 @@ public class GameHUDController : MonoBehaviour
                         ElementalAbilityController>();
         }
 
-        if (forestDirector == null)
-            forestDirector =
-                FindFirstObjectByType<ForestWrathDirector>();
+        if (autoFindLevelDirector &&
+            levelDirector == null)
+        {
+            FindLevelDirector();
+        }
     }
 
     // ==========================================
-    // CURRENT ELEMENT + ELEMENT COLORS
+    // UNIVERSAL LEVEL DIRECTOR
+    // ==========================================
+
+    private void FindLevelDirector()
+    {
+        string sceneName =
+            SceneManager.GetActiveScene().name.ToLowerInvariant();
+
+        string preferred = "";
+
+        if (sceneName.Contains("forest"))
+            preferred = "ForestWrathDirector";
+        else if (sceneName.Contains("mountain") ||
+                 sceneName.Contains("zeus"))
+            preferred = "MountainWrathDirector";
+        else if (sceneName.Contains("island") ||
+                 sceneName.Contains("poseidon"))
+            preferred = "IslandWrathDirector";
+        else if (sceneName.Contains("underworld") ||
+                 sceneName.Contains("hades"))
+            preferred = "UnderworldWrathDirector";
+
+        MonoBehaviour[] components =
+            FindObjectsByType<MonoBehaviour>(
+                FindObjectsSortMode.None
+            );
+
+        // First look for the level-specific director.
+        foreach (MonoBehaviour component in components)
+        {
+            if (component == null ||
+                !component.isActiveAndEnabled)
+                continue;
+
+            if (component.GetType().Name == preferred)
+            {
+                levelDirector = component;
+                wrathInitialized = false;
+                return;
+            }
+        }
+
+        // Otherwise find any supported director.
+        foreach (MonoBehaviour component in components)
+        {
+            if (component == null ||
+                !component.isActiveAndEnabled)
+                continue;
+
+            string typeName = component.GetType().Name;
+
+            if (typeName == "ForestWrathDirector" ||
+                typeName == "MountainWrathDirector" ||
+                typeName == "IslandWrathDirector" ||
+                typeName == "UnderworldWrathDirector")
+            {
+                levelDirector = component;
+                wrathInitialized = false;
+                return;
+            }
+        }
+    }
+
+    private Component GetCurrentDirector()
+    {
+        if (levelDirector != null)
+            return levelDirector;
+
+        if (forestDirector != null)
+            return forestDirector;
+
+        return null;
+    }
+
+    private float GetLevelSecondsRemaining()
+    {
+        Component director = GetCurrentDirector();
+
+        if (director == null)
+            return -1f;
+
+        if (ReadNumber(
+            director,
+            out float value,
+            "SecondsRemaining",
+            "TimeRemaining"))
+        {
+            return Mathf.Max(0f, value);
+        }
+
+        return -1f;
+    }
+
+    private bool GetWrathActive()
+    {
+        Component director = GetCurrentDirector();
+
+        if (director == null)
+            return false;
+
+        object value =
+            ReadMember(director, "WrathActive");
+
+        if (value is bool active)
+            return active;
+
+        return false;
+    }
+
+    private float GetWrathProgress()
+    {
+        Component director = GetCurrentDirector();
+
+        if (director == null)
+            return 0f;
+
+        if (GetWrathActive())
+            return 1f;
+
+        // Forest director tracks source depletion.
+        if (ReadNumber(
+            director,
+            out float depleted,
+            "NatureEarthDepleted"))
+        {
+            if (ReadNumber(
+                director,
+                out float threshold,
+                "natureOrEarthDepletionThreshold"))
+            {
+                return Mathf.Clamp01(
+                    depleted / Mathf.Max(1f, threshold)
+                );
+            }
+        }
+
+        // Other directors expose a god controller
+        // that may provide Anger01.
+        string[] godControllerNames =
+        {
+            "zeusWrath",
+            "poseidonWrath",
+            "hadesWrath"
+        };
+
+        foreach (string name in godControllerNames)
+        {
+            Component controller =
+                ReadMember(director, name) as Component;
+
+            if (controller != null &&
+                ReadNumber(
+                    controller,
+                    out float anger,
+                    "Anger01"))
+            {
+                return Mathf.Clamp01(anger);
+            }
+        }
+
+        return 0f;
+    }
+
+    // ==========================================
+    // LEVEL TITLE AND GOD EMOTION
+    // ==========================================
+
+    private void UpdateLevelIdentity()
+    {
+        if (levelTitleText != null)
+            levelTitleText.text =
+                levelDisplayName.ToUpperInvariant();
+
+        if (godEmotionTitleText != null)
+            godEmotionTitleText.text =
+                godName.ToUpperInvariant() + "'S EMOTION";
+
+        float anger = GetWrathProgress();
+
+        if (godEmotionFill != null)
+            godEmotionFill.fillAmount = anger;
+
+        if (godEmotionPercentText != null)
+        {
+            godEmotionPercentText.text =
+                Mathf.RoundToInt(anger * 100f) + "%";
+        }
+
+        if (godEmotionStatusText != null)
+        {
+            if (GetWrathActive())
+                godEmotionStatusText.text = "WRATH ACTIVE";
+            else if (anger >= 0.75f)
+                godEmotionStatusText.text = "FURIOUS";
+            else if (anger >= 0.35f)
+                godEmotionStatusText.text = "GROWING ANGRY";
+            else
+                godEmotionStatusText.text = "CALM";
+        }
+    }
+
+    // ==========================================
+    // ALL HUD UPDATES
+    // ==========================================
+
+    private void RefreshAll()
+    {
+        UpdateLevelIdentity();
+        UpdateCurrentElement();
+        UpdateHealth();
+        UpdateElementalCharge();
+        UpdateUltimateUI();
+        UpdateWeather();
+        UpdateLevelTimer();
+        UpdateSourceCount();
+        UpdateVoidCount();
+        CheckGodWrath();
+    }
+
+    // ==========================================
+    // CURRENT ELEMENT
     // ==========================================
 
     private void UpdateCurrentElement()
@@ -197,28 +431,17 @@ public class GameHUDController : MonoBehaviour
     }
 
     // ==========================================
-    // PLAYER HEALTH
+    // HEALTH
     // ==========================================
 
     private void UpdateHealth()
     {
         if (playerHealth == null)
-        {
-            if (healthText != null)
-                healthText.text = "HP: --";
-
-            if (healthFill != null)
-                healthFill.fillAmount = 0f;
-
             return;
-        }
-
-        float current;
-        float maximum;
 
         bool hasCurrent = ReadNumber(
             playerHealth,
-            out current,
+            out float current,
             "CurrentHealth",
             "currentHealth",
             "Health",
@@ -229,9 +452,9 @@ public class GameHUDController : MonoBehaviour
             "hp"
         );
 
-        bool hasMaximum = ReadNumber(
+        bool hasMax = ReadNumber(
             playerHealth,
-            out maximum,
+            out float maximum,
             "MaxHealth",
             "maxHealth",
             "MaximumHealth",
@@ -240,16 +463,8 @@ public class GameHUDController : MonoBehaviour
             "maxHP"
         );
 
-        if (!hasCurrent || !hasMaximum)
-        {
-            if (healthText != null)
-                healthText.text = "HP: --";
-
-            if (healthFill != null)
-                healthFill.fillAmount = 0f;
-
+        if (!hasCurrent || !hasMax)
             return;
-        }
 
         if (healthText != null)
         {
@@ -260,14 +475,15 @@ public class GameHUDController : MonoBehaviour
 
         if (healthFill != null)
         {
-            healthFill.fillAmount = Mathf.Clamp01(
-                current / Mathf.Max(1f, maximum)
-            );
+            healthFill.fillAmount =
+                Mathf.Clamp01(
+                    current / Mathf.Max(1f, maximum)
+                );
         }
     }
 
     // ==========================================
-    // ELEMENTAL / DIVINE CHARGE
+    // ELEMENTAL CHARGE
     // ==========================================
 
     private void UpdateElementalCharge()
@@ -291,7 +507,8 @@ public class GameHUDController : MonoBehaviour
         {
             elementalChargeFill.fillAmount =
                 Mathf.Clamp01(
-                    (float)current / Mathf.Max(1, maximum)
+                    (float)current /
+                    Mathf.Max(1, maximum)
                 );
         }
     }
@@ -352,7 +569,7 @@ public class GameHUDController : MonoBehaviour
     }
 
     // ==========================================
-    // LEVEL TIMER
+    // TIMER
     // ==========================================
 
     private void UpdateLevelTimer()
@@ -360,28 +577,25 @@ public class GameHUDController : MonoBehaviour
         if (timerText == null)
             return;
 
-        if (forestDirector == null)
+        float seconds = GetLevelSecondsRemaining();
+
+        if (seconds < 0f)
         {
             timerText.text = "TIME: --:--";
             return;
         }
 
-        float seconds =
-            Mathf.Max(0f, forestDirector.SecondsRemaining);
-
-        int totalSeconds = Mathf.CeilToInt(seconds);
-        int minutes = totalSeconds / 60;
-        int remainder = totalSeconds % 60;
+        int total = Mathf.CeilToInt(seconds);
 
         timerText.text = string.Format(
             "TIME: {0:00}:{1:00}",
-            minutes,
-            remainder
+            total / 60,
+            total % 60
         );
     }
 
     // ==========================================
-    // ELEMENT SOURCES
+    // SOURCES
     // ==========================================
 
     private void UpdateSourceCount()
@@ -403,7 +617,8 @@ public class GameHUDController : MonoBehaviour
         }
 
         sourcesText.text =
-            "SOURCES REMAINING: " + remaining;
+            "SOURCES REMAINING: " + remaining +
+            " / " + sources.Length;
     }
 
     // ==========================================
@@ -436,18 +651,16 @@ public class GameHUDController : MonoBehaviour
     }
 
     // ==========================================
-    // DEMETER WARNINGS
+    // UNIVERSAL GOD WARNINGS
     // ==========================================
 
-    private void CheckDemeterWrath()
+    private void CheckGodWrath()
     {
         if (!detectWrathFromDirector ||
-            forestDirector == null)
-        {
+            GetCurrentDirector() == null)
             return;
-        }
 
-        bool active = forestDirector.WrathActive;
+        bool active = GetWrathActive();
 
         if (!wrathInitialized)
         {
@@ -455,38 +668,32 @@ public class GameHUDController : MonoBehaviour
             previousWrathActive = active;
 
             if (active)
-                ShowDemeterWarning();
+                ShowGodWarning();
 
             return;
         }
 
         if (active && !previousWrathActive)
         {
-            ShowDemeterWarning(
-                "DEMETER'S WRATH HAS AWAKENED!"
+            ShowGodWarning(
+                godName.ToUpperInvariant() +
+                "'S WRATH HAS AWAKENED!"
             );
         }
 
         previousWrathActive = active;
     }
 
-    [ContextMenu("TEST: Show Demeter Warning")]
-    public void TestDemeterWarning()
+    public void ShowGodWarning()
     {
-        ShowDemeterWarning();
+        ShowGodWarning(demeterWarningMessage);
     }
 
-    public void ShowDemeterWarning()
-    {
-        ShowDemeterWarning(demeterWarningMessage);
-    }
-
-    public void ShowDemeterWarning(string message)
+    public void ShowGodWarning(string message)
     {
         if (!isActiveAndEnabled)
             return;
 
-        // Avoid restarting an identical active warning.
         if (warningRoutine != null &&
             demeterWarningText != null &&
             demeterWarningText.text == message)
@@ -503,12 +710,11 @@ public class GameHUDController : MonoBehaviour
         }
 
         warningRoutine = StartCoroutine(
-            DemeterWarningRoutine(message)
+            WarningRoutine(message)
         );
     }
 
-    private IEnumerator DemeterWarningRoutine(
-        string message)
+    private IEnumerator WarningRoutine(string message)
     {
         if (demeterWarningText != null)
         {
@@ -531,6 +737,17 @@ public class GameHUDController : MonoBehaviour
         HideDemeterWarning();
     }
 
+    // Old method names preserved for Forest scripts.
+    public void ShowDemeterWarning()
+    {
+        ShowGodWarning(demeterWarningMessage);
+    }
+
+    public void ShowDemeterWarning(string message)
+    {
+        ShowGodWarning(message);
+    }
+
     public void HideDemeterWarning()
     {
         if (demeterWarningGroup != null)
@@ -542,6 +759,15 @@ public class GameHUDController : MonoBehaviour
 
         if (demeterWarningText != null)
             demeterWarningText.text = "";
+    }
+
+    [ContextMenu("TEST: Show God Warning")]
+    public void TestGodWarning()
+    {
+        ShowGodWarning(
+            godName.ToUpperInvariant() +
+            "'S WRATH HAS AWAKENED!"
+        );
     }
 
     private void OnDisable()
@@ -556,7 +782,7 @@ public class GameHUDController : MonoBehaviour
     }
 
     // ==========================================
-    // OPTIONAL HEALTH REFLECTION HELPER
+    // REFLECTION HELPERS
     // ==========================================
 
     private static object ReadMember(
