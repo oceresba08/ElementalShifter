@@ -48984,6 +48984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AthenaTileManager
   tilePrefab: {fileID: 1827220890764314887, guid: ead940b70ed8e0944a351acfef441739, type: 3}
+  wallTilePrefab: {fileID: 7144379354026649028, guid: 0ef2fdcaa69d79544bb3cb5042a00443, type: 3}
   tilesContainer: {fileID: 246339043}
   gridWidth: 15
   gridLength: 15
@@ -68790,7 +68791,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1610382028
 Transform:
   m_ObjectHideFlags: 0

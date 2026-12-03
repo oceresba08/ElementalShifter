@@ -100,8 +100,7 @@ public class AthenaLabyrinthTile : MonoBehaviour
 
         bottomPosition = transform.position;
 
-        topPosition =
-            bottomPosition + Vector3.up * riseHeight;
+        topPosition = bottomPosition + transform.up * riseHeight;
 
         movementEnabled = canMove;
         movementStopped = false;
@@ -149,8 +148,7 @@ public class AthenaLabyrinthTile : MonoBehaviour
             pauseAtBottom = manager.globalPauseAtBottom;
         }
 
-        topPosition =
-            bottomPosition + Vector3.up * riseHeight;
+        topPosition = bottomPosition + transform.up * riseHeight;
 
         movementEnabled = canMove;
 

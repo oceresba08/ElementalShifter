@@ -6,9 +6,12 @@ using UnityEngine;
 
 public class AthenaTileManager : MonoBehaviour
 {
-    [Header("Tile Prefab")]
+
+    [Header("Tile Prefabs")]
     public AthenaLabyrinthTile tilePrefab;
+    public AthenaLabyrinthTile wallTilePrefab;
     public Transform tilesContainer;
+
 
     [Header("Hollow Room Generator")]
     [Min(1)] public int gridWidth = 5;
