@@ -13106,9 +13106,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 592309415}
-  - component: {fileID: 592309418}
+  - component: {fileID: 592309416}
   m_Layer: 0
-  m_Name: UnderworldWrathSystem
+  m_Name: FieldWrathSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13129,7 +13129,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 431615394}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &592309418
+--- !u!114 &592309416
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -13138,21 +13138,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 592309414}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5622d8f32de3cb34f8f7ccf451b09bea, type: 3}
+  m_Script: {fileID: 11500000, guid: 87e8978897bdd4c44a601f9d0ad01087, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnderworldWrathDirector
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentWrathDirector
+  levelName: DIVINE DOMAIN
   levelSeconds: 360
-  lossWhenAllSourcesDepleted: 1
-  victoryWhenAllVoidsDefeated: 1
-  hadesWrath: {fileID: 1891282665}
+  loseWhenAllSourcesDepleted: 1
+  winWhenAllVoidsDefeated: 1
+  godWrath: {fileID: 1891282665}
   timerText: {fileID: 895586115}
-  remainingEnemiesText: {fileID: 94017420}
-  remainingSourcesText: {fileID: 1224135078}
+  sourcesText: {fileID: 1224135078}
+  voidsText: {fileID: 94017420}
+  resultText: {fileID: 0}
   voidDeathPanel: {fileID: 603284520}
   godWrathPanel: {fileID: 698867961}
   sourcesDepletedPanel: {fileID: 701364020}
   victoryPanel: {fileID: 160367422}
-  resultText: {fileID: 0}
   godWrathReasonText: {fileID: 0}
   pauseOnFinish: 1
   logEvents: 1
@@ -29819,11 +29820,14 @@ MonoBehaviour:
   playerHealth: {fileID: 1714861632}
   playerCombat: {fileID: 1714861624}
   abilities: {fileID: 1714861633}
-  levelDirector: {fileID: 0}
+  levelDirector: {fileID: 592309416}
   autoFindLevelDirector: 1
   forestDirector: {fileID: 0}
+  godWrathController: {fileID: 1891282665}
   levelDisplayName: REALM OF HADES
   godName: HADES
+  useDirectorLevelName: 1
+  useControllerGodName: 1
   levelTitleText: {fileID: 2110471035}
   godEmotionTitleText: {fileID: 1552182042}
   godEmotionStatusText: {fileID: 2100890286}
@@ -29843,7 +29847,7 @@ MonoBehaviour:
   voidsText: {fileID: 94017420}
   demeterWarningGroup: {fileID: 1304198930}
   demeterWarningText: {fileID: 1040146121}
-  demeterWarningMessage: HADES'S WRATH HAS AWAKENED!
+  demeterWarningMessage: ARTEMIS'S WRATH HAS AWAKENED!
   warningDuration: 4
   autoFindPlayer: 1
   detectWrathFromDirector: 0
@@ -32809,7 +32813,7 @@ GameObject:
   - component: {fileID: 1891282666}
   - component: {fileID: 1891282665}
   m_Layer: 0
-  m_Name: HadesSoulSpawner
+  m_Name: ArtemisArrowSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32839,18 +32843,54 @@ MonoBehaviour:
   m_GameObject: {fileID: 1891282662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d6288406cd9f4d4190e397ec145f1d5, type: 3}
+  m_Script: {fileID: 11500000, guid: 9340918557a5ea844ae8e5e2f3fd4607, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HadesWrathController
-  levelDirector: {fileID: 592309418}
-  soulSpawner: {fileID: 1891282666}
-  godStatue: {fileID: 410903650}
-  wrathSourceTypes: 00000000i
+  m_EditorClassIdentifier: Assembly-CSharp::GodWrathController
+  god: 4
+  customGodName: UNKNOWN GOD
+  levelDirector: {fileID: 592309416}
+  triggerFromSourceDepletion: 1
+  wrathSourceTypes: 02000000i
   sourcesToTriggerWrath: 1
   triggerFromTime: 1
   wrathAtSecondsRemaining: 60
-  wrathEffects:
-  - {fileID: 9174021880318085337, guid: 6315d4eaa1a58714f86105fcbdcd75c1, type: 3}
+  godStatue: {fileID: 410903650}
+  wrathEffects: []
+  directionalLight: {fileID: 953187376}
+  wrathLightIntensity: 0.45
+  wrathLightColor: {r: 0.65, g: 0.7, b: 0.9, a: 1}
+  changeSkyboxOnWrath: 0
+  wrathSkybox: {fileID: 0}
+  onWrathStarted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1891282666}
+        m_TargetAssemblyTypeName: ArtemisArrowSpawner, Assembly-CSharp
+        m_MethodName: StartFiring
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathStopped:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1891282666}
+        m_TargetAssemblyTypeName: ArtemisArrowSpawner, Assembly-CSharp
+        m_MethodName: StopFiring
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   logEvents: 1
 --- !u!114 &1891282666
 MonoBehaviour:
@@ -32861,25 +32901,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 1891282662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67076e20473dbfe42bef166608e1bc65, type: 3}
+  m_Script: {fileID: 11500000, guid: f213634ad19b23c409dc1dde549658dd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HadesSoulSpawner
-  soulHandPrefab: {fileID: 8612033256735028451, guid: f468fc81057f4a443a01466f34442949, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::ArtemisArrowSpawner
+  arrowPrefab: {fileID: 7284295209641233811, guid: ce1f0a3f954ef9a4f9f5c46538dd3823, type: 3}
   player: {fileID: 1714861631}
-  spawnAutomatically: 0
-  minSecondsBetweenWaves: 5
-  maxSecondsBetweenWaves: 8
-  handsPerWave: 9
-  minimumSpawnDistance: 0
-  maximumSpawnDistance: 10.91
-  minimumHandSpacing: 6.18
-  placementAttempts: 22
+  testSpawningImmediately: 0
+  logShots: 1
+  arrowsPerBatch: 15
+  shotsPerSequence: 3
+  fatalEvery: 3
+  secondsBetweenVolleys: 3.47
+  secondsBetweenBatches: 2.25
+  arrowStagger: 0.2
+  maximumBatches: 0
+  batchSpreadRadius: 1.5
+  preventWarningOverlap: 1
+  extraRingSpacing: 0.75
+  randomizeBatchRotation: 1
+  chanceToTargetPlayer: 0.85
+  randomTargetRadius: 6
   groundMask:
     serializedVersion: 2
     m_Bits: 8
-  raycastHeight: 30
-  raycastDistance: 80
-  logSpawns: 0
+  raycastHeight: 40
+  raycastDistance: 100
 --- !u!1 &1896845857
 GameObject:
   m_ObjectHideFlags: 0

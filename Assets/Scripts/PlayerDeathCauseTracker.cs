@@ -9,7 +9,8 @@ public class PlayerDeathCauseTracker : MonoBehaviour
         Demeter,
         Zeus,
         Poseidon,
-        Hades
+        Hades,
+        Artemis
     }
 
     public God LastGod { get; private set; } = God.None;
@@ -43,6 +44,9 @@ public class PlayerDeathCauseTracker : MonoBehaviour
 
             case God.Poseidon:
                 return "POSEIDON'S WRATH";
+
+            case God.Artemis:
+                return "ARTEMIS'S WRATH";
 
             default:
                 return "ELEMENTAL CONNECTION LOST";
