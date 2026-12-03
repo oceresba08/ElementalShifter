@@ -19,6 +19,10 @@ public class ForestWrathDirector : MonoBehaviour
     [Min(0f)] public float approachingWrathTimeLead = 30f;
     public bool lossWhenAllSourcesDepleted = true;
 
+    [Header("God Statue Visual")]
+    public GodStatueVisual godStatue;
+    public bool useTimeForStatueAnger = true;
+
     [Header("Warnings: Game HUD")]
     public GameHUDController hud;
 
@@ -58,6 +62,34 @@ public class ForestWrathDirector : MonoBehaviour
     public int TotalSources => sources.Count;
     public int RemainingSources => CountRemainingSources();
     public int RemainingEnemies { get; private set; }
+
+    public float StatueAnger01
+    {
+        get
+        {
+            if (WrathActive)
+                return 1f;
+
+            float sourceAnger = Mathf.Clamp01(
+                (float)NatureEarthDepleted /
+                Mathf.Max(1, natureOrEarthDepletionThreshold)
+            );
+
+            if (!useTimeForStatueAnger)
+                return sourceAnger;
+
+            float timeWindow =
+                levelSeconds - wrathAtSecondsRemaining;
+
+            float timeAnger = timeWindow > 0f
+                ? Mathf.Clamp01(
+                    (levelSeconds - SecondsRemaining) /
+                    timeWindow)
+                : 0f;
+
+            return Mathf.Max(sourceAnger, timeAnger);
+        }
+    }
 
     public event Action WrathBegan;
     public event Action<string> GameLost;
@@ -101,6 +133,9 @@ public class ForestWrathDirector : MonoBehaviour
 
         if (hud == null)
             hud = FindFirstObjectByType<GameHUDController>();
+
+        if (godStatue == null)
+            godStatue = FindFirstObjectByType<GodStatueVisual>();
 
         if (wrathSpawner == null)
             wrathSpawner =
@@ -170,18 +205,16 @@ public class ForestWrathDirector : MonoBehaviour
                 RegisterDepletion(source);
         }
 
-        // Two-minute announcement
+        // Two-minute warning.
         if (!warnedTwoMinutes &&
             levelSeconds > 120f &&
             SecondsRemaining <= 120f)
         {
             warnedTwoMinutes = true;
-
-            ShowClockWarning(
-                "TWO MINUTES REMAIN!", 2f);
+            ShowClockWarning("TWO MINUTES REMAIN!", 2f);
         }
 
-        // Advance warning before time-based Wrath
+        // Warning before timed Wrath.
         if (!WrathActive &&
             !warnedApproachingTime &&
             approachingWrathTimeLead > 0f &&
@@ -198,7 +231,7 @@ public class ForestWrathDirector : MonoBehaviour
                 wrathSpawner.ShowApproachingWarning();
         }
 
-        // Start Wrath when time is running out
+        // Begin timed Wrath.
         if (!WrathActive &&
             SecondsRemaining <= wrathAtSecondsRemaining)
         {
@@ -211,15 +244,19 @@ public class ForestWrathDirector : MonoBehaviour
             warnedThirtySeconds = true;
 
             ShowClockWarning(
-                "30 SECONDS REMAIN!", 3f);
+                "30 SECONDS REMAIN!",
+                3f
+            );
         }
 
+        // Time-based defeat.
         if (SecondsRemaining <= 0f)
         {
             Lose("TIME'S UP - DEMETER'S JUDGMENT");
             return;
         }
 
+        // Source depletion defeat.
         if (lossWhenAllSourcesDepleted &&
             sources.Count > 0 &&
             RemainingSources == 0)
@@ -228,6 +265,7 @@ public class ForestWrathDirector : MonoBehaviour
             return;
         }
 
+        // Victory detection.
         if (Time.time >= nextEnemyCheck)
         {
             nextEnemyCheck = Time.time + 0.25f;
@@ -290,8 +328,8 @@ public class ForestWrathDirector : MonoBehaviour
             return;
         }
 
-        // Use original element so weather changes
-        // do not interfere with Wrath tracking.
+        // Track the original element type,
+        // even when weather changes the source.
         ElementData element =
             source.DefaultElement != null
                 ? source.DefaultElement
@@ -301,10 +339,8 @@ public class ForestWrathDirector : MonoBehaviour
             return;
 
         bool countsForDemeter =
-            element.primaryFamily ==
-                ElementFamily.Nature ||
-            element.primaryFamily ==
-                ElementFamily.Earth;
+            element.primaryFamily == ElementFamily.Nature ||
+            element.primaryFamily == ElementFamily.Earth;
 
         if (!countsForDemeter)
             return;
@@ -317,10 +353,10 @@ public class ForestWrathDirector : MonoBehaviour
                 $"Demeter: {NatureEarthDepleted}/" +
                 $"{natureOrEarthDepletionThreshold} " +
                 "qualifying sources depleted.",
-                this);
+                this
+            );
         }
 
-        // Warning one source before Wrath
         int warningAt = Mathf.Max(
             1,
             natureOrEarthDepletionThreshold - 1
@@ -340,7 +376,7 @@ public class ForestWrathDirector : MonoBehaviour
                 wrathSpawner.ShowApproachingWarning();
         }
 
-        // Activate Wrath at the depletion threshold
+        // Trigger Wrath from source depletion.
         if (!WrathActive &&
             NatureEarthDepleted >=
                 natureOrEarthDepletionThreshold)
@@ -366,6 +402,9 @@ public class ForestWrathDirector : MonoBehaviour
 
         WrathActive = true;
 
+        // Immediately show the ruined statue.
+        RefreshGodStatue();
+
         if (legacyWarningRoutine != null)
         {
             StopCoroutine(legacyWarningRoutine);
@@ -384,7 +423,8 @@ public class ForestWrathDirector : MonoBehaviour
         {
             Debug.Log(
                 "DEMETER'S WRATH ACTIVE!",
-                this);
+                this
+            );
         }
 
         if (wrathSpawner != null)
@@ -396,18 +436,19 @@ public class ForestWrathDirector : MonoBehaviour
             Debug.LogError(
                 "ForestWrathDirector: Wrath Spawner " +
                 "is unassigned; flowers cannot spawn.",
-                this);
+                this
+            );
         }
     }
 
-    // Connects directly to GameHUDController
+    // ==========================================
+    // WARNINGS
+    // ==========================================
+
     private void ShowWarning(string message)
     {
         if (hud == null)
-        {
-            hud =
-                FindFirstObjectByType<GameHUDController>();
-        }
+            hud = FindFirstObjectByType<GameHUDController>();
 
         if (hud != null)
         {
@@ -451,8 +492,29 @@ public class ForestWrathDirector : MonoBehaviour
         legacyWarningRoutine = null;
     }
 
+    // ==========================================
+    // GOD STATUE
+    // ==========================================
+
+    private void RefreshGodStatue()
+    {
+        if (godStatue != null)
+        {
+            godStatue.SetAnger(
+                StatueAnger01,
+                WrathActive
+            );
+        }
+    }
+
+    // ==========================================
+    // HUD
+    // ==========================================
+
     private void RefreshHud()
     {
+        RefreshGodStatue();
+
         if (timerText != null)
         {
             int seconds =
@@ -479,10 +541,29 @@ public class ForestWrathDirector : MonoBehaviour
         }
     }
 
+    // ==========================================
+    // DEFEAT DETECTION
+    // ==========================================
+
     private void OnPlayerDefeated()
     {
-        Lose("ELEMENTAL CONNECTION LOST");
+        PlayerDeathCauseTracker tracker =
+            FindFirstObjectByType<PlayerDeathCauseTracker>();
+
+        if (tracker != null &&
+            tracker.WasJustDamagedByGod())
+        {
+            Lose(tracker.GetGodDefeatReason());
+        }
+        else
+        {
+            Lose("ELEMENTAL CONNECTION LOST");
+        }
     }
+
+    // ==========================================
+    // GAME OVER
+    // ==========================================
 
     public void Lose(string reason)
     {
@@ -499,8 +580,13 @@ public class ForestWrathDirector : MonoBehaviour
             gameOverPanel.SetActive(true);
 
         EndPlayerControl();
+
         GameLost?.Invoke(reason);
     }
+
+    // ==========================================
+    // VICTORY
+    // ==========================================
 
     public void Win()
     {
@@ -519,6 +605,7 @@ public class ForestWrathDirector : MonoBehaviour
             victoryPanel.SetActive(true);
 
         EndPlayerControl();
+
         GameWon?.Invoke();
     }
 
@@ -545,6 +632,10 @@ public class ForestWrathDirector : MonoBehaviour
         if (pauseOnFinish)
             Time.timeScale = 0f;
     }
+
+    // ==========================================
+    // SCENE CONTROLS
+    // ==========================================
 
     public void RestartLevel()
     {

@@ -16,23 +16,21 @@ public class DemeterFlower : MonoBehaviour
     [Header("Random Flower Colors")]
     public bool randomizeColor = true;
 
-    [Tooltip("If checked, only renderers with Petal, Bloom, or FlowerHead in their names change color.")]
+    [Tooltip("Only recolor renderers named Petal, Bloom, or FlowerHead.")]
     public bool tintOnlyNamedPetals = false;
 
     public Color[] possibleColors = new Color[]
     {
-        new Color(1f, 0.35f, 0.65f),    // Pink
-        new Color(0.65f, 0.45f, 1f),    // Purple
-        new Color(1f, 0.8f, 0.2f),      // Yellow
-        new Color(0.35f, 0.85f, 1f),   // Cyan
-        new Color(1f, 0.25f, 0.3f),    // Red
-        new Color(0.45f, 1f, 0.6f)     // Mint
+        new Color(1f, 0.35f, 0.65f),
+        new Color(0.65f, 0.45f, 1f),
+        new Color(1f, 0.8f, 0.2f),
+        new Color(0.35f, 0.85f, 1f),
+        new Color(1f, 0.25f, 0.3f),
+        new Color(0.45f, 1f, 0.6f)
     };
 
     [Header("Touch Explosion")]
     public bool explodeOnPlayerTouch = true;
-
-    [Tooltip("Leave OFF so flowers stay until touched.")]
     public bool explodeAutomatically = false;
 
     [Min(0.1f)]
@@ -42,7 +40,6 @@ public class DemeterFlower : MonoBehaviour
     [Min(0f)]
     public float damage = 8f;
 
-    [Tooltip("Only used if automatic explosions are enabled.")]
     [Min(0.1f)]
     public float blastRadius = 1.5f;
 
@@ -77,21 +74,14 @@ public class DemeterFlower : MonoBehaviour
             GetComponent<SphereCollider>();
 
         trigger.isTrigger = true;
-
         colorBlock = new MaterialPropertyBlock();
 
-        // Automatically make the mount if missing.
         if (flowerModelMount == null)
         {
-            GameObject mount = new GameObject(
-                "FlowerModelMount"
-            );
+            GameObject mount =
+                new GameObject("FlowerModelMount");
 
-            mount.transform.SetParent(
-                transform,
-                false
-            );
-
+            mount.transform.SetParent(transform, false);
             flowerModelMount = mount.transform;
         }
 
@@ -103,26 +93,19 @@ public class DemeterFlower : MonoBehaviour
         SpawnRandomFlowerModel();
         SpawnWarningEffect();
 
-        // No countdown unless explicitly enabled.
         if (explodeAutomatically)
-        {
             StartCoroutine(AutomaticExplosion());
-        }
     }
 
     private void ChooseRandomColor()
     {
-        if (randomizeColor &&
-            possibleColors != null &&
-            possibleColors.Length > 0)
-        {
-            int index = Random.Range(
-                0,
-                possibleColors.Length
-            );
+        if (!randomizeColor ||
+            possibleColors == null ||
+            possibleColors.Length == 0)
+            return;
 
-            selectedColor = possibleColors[index];
-        }
+        int index = Random.Range(0, possibleColors.Length);
+        selectedColor = possibleColors[index];
     }
 
     private void SpawnRandomFlowerModel()
@@ -137,7 +120,6 @@ public class DemeterFlower : MonoBehaviour
             return;
         }
 
-        // Choose from valid assigned prefabs.
         List<GameObject> validModels =
             new List<GameObject>();
 
@@ -150,16 +132,11 @@ public class DemeterFlower : MonoBehaviour
         if (validModels.Count == 0)
             return;
 
-        int randomIndex = Random.Range(
-            0,
-            validModels.Count
-        );
-
-        GameObject selectedPrefab =
-            validModels[randomIndex];
+        GameObject chosen =
+            validModels[Random.Range(0, validModels.Count)];
 
         activeFlowerModel = Instantiate(
-            selectedPrefab,
+            chosen,
             flowerModelMount,
             false
         );
@@ -170,13 +147,10 @@ public class DemeterFlower : MonoBehaviour
         activeFlowerModel.transform.localRotation =
             Quaternion.identity;
 
-        // The model is decorative.
-        // Only the root hazard trigger should detect touch.
-        Collider[] modelColliders =
-            activeFlowerModel
-                .GetComponentsInChildren<Collider>(true);
-
-        foreach (Collider col in modelColliders)
+        // The root SphereCollider handles explosions.
+        // Flower models must not interfere with physics.
+        foreach (Collider col in
+            activeFlowerModel.GetComponentsInChildren<Collider>(true))
         {
             col.enabled = false;
         }
@@ -184,13 +158,7 @@ public class DemeterFlower : MonoBehaviour
         ApplyColorToModel(activeFlowerModel);
 
         if (logEvents)
-        {
-            Debug.Log(
-                "Demeter spawned model: " +
-                selectedPrefab.name,
-                this
-            );
-        }
+            Debug.Log("Demeter spawned: " + chosen.name, this);
     }
 
     private void ApplyColorToModel(GameObject model)
@@ -218,19 +186,8 @@ public class DemeterFlower : MonoBehaviour
             }
 
             renderer.GetPropertyBlock(colorBlock);
-
-            // Unity URP Lit material color.
-            colorBlock.SetColor(
-                "_BaseColor",
-                selectedColor
-            );
-
-            // Compatibility with other shaders.
-            colorBlock.SetColor(
-                "_Color",
-                selectedColor
-            );
-
+            colorBlock.SetColor("_BaseColor", selectedColor);
+            colorBlock.SetColor("_Color", selectedColor);
             renderer.SetPropertyBlock(colorBlock);
         }
     }
@@ -256,27 +213,21 @@ public class DemeterFlower : MonoBehaviour
             return;
 
         ParticleSystem[] systems =
-            effect.GetComponentsInChildren<
-                ParticleSystem>(true);
+            effect.GetComponentsInChildren<ParticleSystem>(true);
 
         foreach (ParticleSystem system in systems)
         {
             system.Stop(
                 true,
-                ParticleSystemStopBehavior
-                    .StopEmittingAndClear
+                ParticleSystemStopBehavior.StopEmittingAndClear
             );
 
-            ParticleSystem.MainModule main =
-                system.main;
-
+            ParticleSystem.MainModule main = system.main;
             main.startColor = selectedColor;
         }
 
         foreach (ParticleSystem system in systems)
-        {
             system.Play();
-        }
     }
 
     private IEnumerator AutomaticExplosion()
@@ -307,10 +258,8 @@ public class DemeterFlower : MonoBehaviour
         PlayerDurability player =
             other.GetComponentInParent<PlayerDurability>();
 
-        if (player == null)
-            return;
-
-        Explode(player);
+        if (player != null)
+            Explode(player);
     }
 
     private void Explode(PlayerDurability touchingPlayer)
@@ -320,14 +269,12 @@ public class DemeterFlower : MonoBehaviour
 
         exploded = true;
 
-        // Damage and launch immediately.
         if (touchingPlayer != null)
         {
             HitPlayer(touchingPlayer);
         }
         else
         {
-            // Optional automatic area explosion.
             Collider[] hits = Physics.OverlapSphere(
                 transform.position,
                 blastRadius,
@@ -343,15 +290,11 @@ public class DemeterFlower : MonoBehaviour
                 PlayerDurability player =
                     hit.GetComponentInParent<PlayerDurability>();
 
-                if (player != null &&
-                    hitPlayers.Add(player))
-                {
+                if (player != null && hitPlayers.Add(player))
                     HitPlayer(player);
-                }
             }
         }
 
-        // Matching-color explosion effect.
         if (burstVFX != null)
         {
             GameObject burst = Instantiate(
@@ -368,7 +311,6 @@ public class DemeterFlower : MonoBehaviour
             );
         }
 
-        // Remove the looping warning effect.
         if (activeWarningVFX != null)
         {
             activeWarningVFX.SetActive(false);
@@ -376,14 +318,8 @@ public class DemeterFlower : MonoBehaviour
         }
 
         if (logEvents)
-        {
-            Debug.Log(
-                "Demeter flower exploded: " + name,
-                this
-            );
-        }
+            Debug.Log("Demeter flower exploded: " + name, this);
 
-        // Flower disappears ONLY after exploding.
         Destroy(gameObject);
     }
 
@@ -392,8 +328,7 @@ public class DemeterFlower : MonoBehaviour
         if (player == null)
             return;
 
-        Rigidbody rb =
-            player.GetComponent<Rigidbody>();
+        Rigidbody rb = player.GetComponent<Rigidbody>();
 
         if (rb == null)
             rb = player.GetComponentInParent<Rigidbody>();
@@ -401,9 +336,27 @@ public class DemeterFlower : MonoBehaviour
         if (rb == null)
             rb = player.GetComponentInChildren<Rigidbody>();
 
-        // Preserve existing damage.
+        // IMPORTANT:
+        // Record the god's damage before TakeDamage().
+        // PlayerDefeated may fire immediately on fatal damage.
+        PlayerDeathCauseTracker tracker =
+            player.GetComponent<PlayerDeathCauseTracker>();
+
+        if (tracker == null)
+            tracker =
+                player.GetComponentInParent<PlayerDeathCauseTracker>();
+
+        if (tracker != null)
+        {
+            tracker.RecordGodDamage(
+                PlayerDeathCauseTracker.God.Demeter
+            );
+        }
+
+        // Preserve the original damage behavior.
         player.TakeDamage(damage, Vector3.zero);
 
+        // Preserve the original knockback behavior.
         if (rb == null || rb.isKinematic)
             return;
 
@@ -422,8 +375,6 @@ public class DemeterFlower : MonoBehaviour
             away = Vector3.forward;
 
         away.Normalize();
-
-        // Instant physical launch.
         rb.WakeUp();
 
         rb.linearVelocity = new Vector3(
@@ -439,7 +390,6 @@ public class DemeterFlower : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.magenta;
-
         Gizmos.DrawWireSphere(
             transform.position,
             blastRadius
