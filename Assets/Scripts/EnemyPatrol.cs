@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,6 +9,7 @@ public class EnemyPatrol : MonoBehaviour
     [Header("Patrol")]
     public Transform[] patrolPoints;
     public Transform player;
+
     public float detectionDistance = 7f;
     public float returnDistance = 11f;
     public float patrolArrivalDistance = 1f;
@@ -19,6 +21,24 @@ public class EnemyPatrol : MonoBehaviour
     [Header("Activity Timing")]
     public float patrolSeconds = 8f;
     public float seekSeconds = 20f;
+
+    [Header("Universal Void Jump")]
+    public bool jumpEnabled = true;
+
+    [Min(0.1f)]
+    public float jumpDuration = 0.7f;
+
+    [Min(0f)]
+    public float jumpHeight = 1.8f;
+
+    [Tooltip("Rotate toward the landing point while jumping.")]
+    public bool faceJumpDirection = true;
+
+    [Min(0f)]
+    public float jumpTurnSpeed = 10f;
+
+    [Header("Debug")]
+    public bool logJumps = false;
 
     private enum Activity
     {
@@ -37,82 +57,124 @@ public class EnemyPatrol : MonoBehaviour
     private int nextPoint;
     private float activityEndTime;
 
-    void Awake()
+    private bool isJumping;
+    private Coroutine jumpRoutine;
+
+    private bool savedUpdatePosition;
+    private bool savedUpdateRotation;
+
+    public bool IsJumping => isJumping;
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+
+    private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+
         attack = GetComponent<EnemyChargeAttack>();
+
         siphon = GetComponent<ElementalVoidSiphon>();
+
+        // When enabled, we animate navigation
+        // links manually instead of allowing
+        // the agent to glide across them.
+        agent.autoTraverseOffMeshLink = !jumpEnabled;
     }
 
-    void Start()
+    private void Start()
     {
         activityEndTime = Time.time + patrolSeconds;
 
         if (siphon != null)
         {
             siphon.SetSeeking(false);
+
             siphon.ChargeStolen += OnChargeStolen;
-            siphon.AbsorptionInterrupted += OnAbsorptionInterrupted;
+
+            siphon.AbsorptionInterrupted +=
+                OnAbsorptionInterrupted;
         }
     }
 
+    // ==========================================
+    // ABSORPTION EVENTS
+    // ==========================================
 
-    void OnAbsorptionInterrupted()
+    private void OnAbsorptionInterrupted()
     {
         ChangeActivity(Activity.Patrol);
 
         if (agent != null &&
             agent.enabled &&
-            agent.isOnNavMesh)
+            agent.isOnNavMesh &&
+            !isJumping)
         {
             agent.isStopped = true;
             agent.ResetPath();
         }
     }
 
-
-    void OnDestroy()
+    private void OnChargeStolen(ElementData element)
     {
-        if (siphon != null)
-        {
-            siphon.ChargeStolen -= OnChargeStolen;
-            siphon.AbsorptionInterrupted -= OnAbsorptionInterrupted;
-        }
-    }
-
-
-    void OnChargeStolen(ElementData element)
-    {
-        // One successful absorption ends this search trip.
+        // A successful absorption finishes
+        // the current resource-search trip.
         ChangeActivity(Activity.Patrol);
     }
 
-    void ChangeActivity(Activity next)
+    // ==========================================
+    // ACTIVITY MANAGEMENT
+    // ==========================================
+
+    private void ChangeActivity(Activity next)
     {
         activity = next;
 
         if (activity == Activity.Patrol)
-            activityEndTime = Time.time + patrolSeconds;
+        {
+            activityEndTime =
+                Time.time + patrolSeconds;
+        }
         else if (activity == Activity.Seek)
-            activityEndTime = Time.time + seekSeconds;
+        {
+            activityEndTime =
+                Time.time + seekSeconds;
+        }
 
         if (siphon != null)
-            siphon.SetSeeking(activity == Activity.Seek);
+        {
+            siphon.SetSeeking(
+                activity == Activity.Seek
+            );
+        }
     }
 
-    void Update()
+    // ==========================================
+    // MAIN AI UPDATE
+    // ==========================================
+
+    private void Update()
     {
-        if (!agent.enabled || !agent.isOnNavMesh)
+        if (agent == null ||
+            !agent.enabled ||
+            !agent.isOnNavMesh)
+        {
+            return;
+        }
+
+        // Don't let patrol, seeking, or chasing
+        // overwrite the jump animation.
+        if (isJumping)
             return;
 
-
-        if (siphon != null && siphon.IsInterrupted)
+        if (siphon != null &&
+            siphon.IsInterrupted)
         {
             agent.isStopped = true;
             agent.ResetPath();
             return;
         }
-
 
         if (player == null)
         {
@@ -126,11 +188,30 @@ public class EnemyPatrol : MonoBehaviour
         if (attack != null && attack.IsCharging)
             return;
 
-        // Player detection overrides other activities.
+        // ======================================
+        // UNIVERSAL ENEMY JUMP DETECTION
+        // ======================================
+
+        if (jumpEnabled &&
+            agent.isOnOffMeshLink)
+        {
+            jumpRoutine = StartCoroutine(
+                JumpAcrossCurrentLink()
+            );
+
+            return;
+        }
+
+        // ======================================
+        // PLAYER DETECTION
+        // ======================================
+
         if (player != null)
         {
             float distance = Vector3.Distance(
-                transform.position, player.position);
+                transform.position,
+                player.position
+            );
 
             if (activity != Activity.Chase &&
                 distance <= detectionDistance)
@@ -141,10 +222,13 @@ public class EnemyPatrol : MonoBehaviour
             else if (activity == Activity.Chase &&
                      distance > returnDistance)
             {
-                // Resume patrol after the player escapes.
                 ChangeActivity(Activity.Patrol);
             }
         }
+
+        // ======================================
+        // CHASE
+        // ======================================
 
         if (activity == Activity.Chase)
         {
@@ -152,7 +236,10 @@ public class EnemyPatrol : MonoBehaviour
             return;
         }
 
-        // Alternate between patrol and source searching.
+        // ======================================
+        // ALTERNATE PATROL / SEEK
+        // ======================================
+
         if (Time.time >= activityEndTime)
         {
             if (activity == Activity.Patrol &&
@@ -178,58 +265,85 @@ public class EnemyPatrol : MonoBehaviour
         }
     }
 
-    void ChasePlayer()
+    // ==========================================
+    // CHASE PLAYER
+    // ==========================================
+
+    private void ChasePlayer()
     {
         if (player == null)
             return;
 
         agent.isStopped = false;
         agent.stoppingDistance = 1.7f;
+
         agent.SetDestination(player.position);
     }
 
-    void SeekElementSource()
+    // ==========================================
+    // SEEK ELEMENT SOURCE
+    // ==========================================
+
+    private void SeekElementSource()
     {
-        if (siphon == null || !siphon.CanSeekResource)
+        if (siphon == null ||
+            !siphon.CanSeekResource)
         {
             ChangeActivity(Activity.Patrol);
             return;
         }
 
-        ElementSource target = siphon.TargetSource;
+        ElementSource target =
+            siphon.TargetSource;
 
         if (target == null)
         {
-            // Give the siphon time to find a source.
+            // Give the siphon time to find
+            // its next available source.
             agent.isStopped = true;
             agent.ResetPath();
             return;
         }
 
         agent.isStopped = false;
-        agent.stoppingDistance =
-            Mathf.Max(0.5f, sourceStopDistance);
 
-        agent.SetDestination(target.transform.position);
+        agent.stoppingDistance =
+            Mathf.Max(
+                0.5f,
+                sourceStopDistance
+            );
+
+        agent.SetDestination(
+            target.transform.position
+        );
     }
 
-    void FollowPatrolPoints()
+    // ==========================================
+    // FOLLOW PATROL POINTS
+    // ==========================================
+
+    private void FollowPatrolPoints()
     {
         if (patrolPoints == null ||
             patrolPoints.Length == 0)
+        {
             return;
+        }
 
-        Transform point = patrolPoints[nextPoint];
+        Transform point =
+            patrolPoints[nextPoint];
 
         if (point == null)
         {
             nextPoint =
-                (nextPoint + 1) % patrolPoints.Length;
+                (nextPoint + 1) %
+                patrolPoints.Length;
+
             return;
         }
 
         agent.isStopped = false;
-        agent.stoppingDistance = 0;
+        agent.stoppingDistance = 0f;
 
         agent.SetDestination(point.position);
 
@@ -238,7 +352,196 @@ public class EnemyPatrol : MonoBehaviour
             patrolArrivalDistance)
         {
             nextPoint =
-                (nextPoint + 1) % patrolPoints.Length;
+                (nextPoint + 1) %
+                patrolPoints.Length;
+        }
+    }
+
+    // ==========================================
+    // UNIVERSAL NAVMESH JUMP
+    // ==========================================
+
+    private IEnumerator JumpAcrossCurrentLink()
+    {
+        if (isJumping ||
+            agent == null ||
+            !agent.isOnOffMeshLink)
+        {
+            yield break;
+        }
+
+        isJumping = true;
+
+        OffMeshLinkData link =
+            agent.currentOffMeshLinkData;
+
+        Vector3 start =
+            transform.position;
+
+        Vector3 end =
+            link.endPos +
+            Vector3.up * agent.baseOffset;
+
+        // Save navigation synchronization
+        // so it can be restored after jumping.
+        savedUpdatePosition =
+            agent.updatePosition;
+
+        savedUpdateRotation =
+            agent.updateRotation;
+
+        // Keep the NavMesh simulation from
+        // snapping our visual movement flat
+        // during the jump.
+        agent.updatePosition = false;
+        agent.updateRotation = false;
+
+        float elapsed = 0f;
+
+        if (logJumps)
+        {
+            Debug.Log(
+                name + " started jumping.",
+                this
+            );
+        }
+
+        while (elapsed < jumpDuration)
+        {
+            if (agent == null ||
+                !agent.enabled ||
+                !agent.isOnNavMesh ||
+                !agent.isOnOffMeshLink)
+            {
+                RestoreJumpNavigation();
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(
+                elapsed /
+                Mathf.Max(
+                    0.1f,
+                    jumpDuration
+                )
+            );
+
+            // Travel from start to end.
+            Vector3 position =
+                Vector3.Lerp(
+                    start,
+                    end,
+                    t
+                );
+
+            // Jump arc:
+            // 0 at start, peak in the middle,
+            // 0 again at the end.
+            float arc =
+                Mathf.Sin(
+                    t * Mathf.PI
+                ) * jumpHeight;
+
+            position.y += arc;
+
+            transform.position = position;
+
+            if (faceJumpDirection)
+            {
+                Vector3 direction =
+                    end - start;
+
+                direction.y = 0f;
+
+                if (direction.sqrMagnitude > 0.001f)
+                {
+                    Quaternion targetRotation =
+                        Quaternion.LookRotation(
+                            direction
+                        );
+
+                    transform.rotation =
+                        Quaternion.Slerp(
+                            transform.rotation,
+                            targetRotation,
+                            jumpTurnSpeed *
+                            Time.deltaTime
+                        );
+                }
+            }
+
+            yield return null;
+        }
+
+        // Finish precisely at the landing point.
+        transform.position = end;
+
+        // Complete the active link BEFORE
+        // returning position control to
+        // the navigation agent.
+        if (agent != null &&
+            agent.enabled &&
+            agent.isOnOffMeshLink)
+        {
+            agent.CompleteOffMeshLink();
+        }
+
+        RestoreJumpNavigation();
+
+        if (logJumps)
+        {
+            Debug.Log(
+                name + " completed its jump.",
+                this
+            );
+        }
+    }
+
+    // ==========================================
+    // RESTORE NAVIGATION
+    // ==========================================
+
+    private void RestoreJumpNavigation()
+    {
+        if (agent != null)
+        {
+            agent.updatePosition =
+                savedUpdatePosition;
+
+            agent.updateRotation =
+                savedUpdateRotation;
+        }
+
+        isJumping = false;
+        jumpRoutine = null;
+    }
+
+    // ==========================================
+    // CLEANUP
+    // ==========================================
+
+    private void OnDisable()
+    {
+        if (jumpRoutine != null)
+        {
+            StopCoroutine(jumpRoutine);
+            jumpRoutine = null;
+        }
+
+        if (isJumping)
+            RestoreJumpNavigation();
+    }
+
+    private void OnDestroy()
+    {
+        if (siphon != null)
+        {
+            siphon.ChargeStolen -=
+                OnChargeStolen;
+
+            siphon.AbsorptionInterrupted -=
+                OnAbsorptionInterrupted;
         }
     }
 }
