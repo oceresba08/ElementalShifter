@@ -390,5 +390,5 @@ public class VoidScreenUI : MonoBehaviour
         if (m.HasProperty("_Color")) return m.GetColor("_Color");
         return Color.white;
     }
-}
+}*/
 
