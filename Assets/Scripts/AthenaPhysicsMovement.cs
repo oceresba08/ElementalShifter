@@ -1,8 +1,8 @@
 
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
-[RequireComponent(typeof(SphereCollider))]
+[RequireComponent(typeof(AthenaSurfaceMotor))]
+[RequireComponent(typeof(ElementalVoidSiphon))]
 public class AthenaPhysicsMovement : MonoBehaviour
 {
     public enum MoveState
@@ -10,64 +10,70 @@ public class AthenaPhysicsMovement : MonoBehaviour
         Patrol,
         SeekSource,
         Chase,
-        Charge
+        Charge,
+        Jump
     }
 
     [Header("References")]
     public Transform player;
 
-    [Header("Aggressive Movement")]
-    public float searchSpeed = 3.5f;
+    [Header("Movement")]
+    public float searchSpeed = 4f;
     public float chaseSpeed = 7f;
-    public float acceleration = 35f;
-    public float stoppingDistance = 0.7f;
+    public float acceleration = 24f;
+    public float stoppingDistance = 1f;
 
     [Header("Player Detection")]
-    public float detectionRange = 15f;
-    public float returnRange = 22f;
+    public float detectionRange = 7f;
+    public float returnRange = 11f;
 
-    [Header("Element Hunting")]
+    [Header("Source Hunting")]
     public bool seekSources = true;
-    public float sourceSearchRange = 100f;
-    public float sourceStopDistance = 2.2f;
-    public float sourceRefreshInterval = 1.5f;
-    public float sourceRetargetInterval = 2f;
+    public float sourceStopDistance = 1.7f;
+    public float sourceApproachSpeed = 2f;
+    public float slowDownDistance = 3.5f;
 
-    [Header("Searching Without Sources")]
-    public float searchRadius = 5f;
-    public float searchPointInterval = 2f;
+    [Header("Stuck Recovery")]
+    public float stuckSeconds = 2f;
+    public float detourDuration = 1.2f;
+    public bool enableJumping = false;
+    public float jumpCooldown = 2f;
+    public float jumpVelocity = 6f;
 
-    [Header("Platform Safety")]
+    [Header("Fallback Exploration")]
+    public float searchPointInterval = 3f;
+
+    [Header("Surface Settings")]
     public LayerMask groundMask;
     public LayerMask hazardMask;
-    public float edgeLookAhead = 0.65f;
-    public float groundProbeHeight = 0.7f;
-    public float groundProbeDistance = 2f;
-    public float maxGroundAngle = 50f;
 
     [Header("Debug")]
-    public MoveState currentState = MoveState.SeekSource;
+    public MoveState currentState;
     public bool isGrounded;
+    public int detectedSources;
+    public Transform currentSource;
+    public float distanceToSource;
+    public int storedCharges;
+    public bool siphonSeeking;
     public bool drawDebug = true;
 
-    private Rigidbody rb;
-    private SphereCollider sphere;
-
-    private Collider currentGround;
-    private Transform homePlatform;
-    private Vector3 homeLocalPosition;
-
-    private AthenaSourceMarker[] sources;
-    private AthenaSourceMarker sourceTarget;
-
-    private float sourceRefreshTimer;
-    private float sourceRetargetTimer;
-
-    private Vector3 searchPoint;
-    private float searchTimer;
-    private bool hasSearchPoint;
+    private AthenaSurfaceMotor motor;
+    private ElementalVoidSiphon siphon;
 
     private bool chasingPlayer;
+
+    private float nextPlayerSearch;
+    private float nextSourceCount;
+
+    private float stuckTimer;
+    private float detourTimer;
+    private float nextJumpTime;
+    private float explorationTimer;
+
+    private Vector3 previousPosition;
+    private Vector3 detourDirection;
+    private Vector3 explorationDirection;
+    private int detourSide = 1;
 
     private float chargeTimer;
     private float chargeSpeed;
@@ -77,165 +83,218 @@ public class AthenaPhysicsMovement : MonoBehaviour
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-        sphere = GetComponent<SphereCollider>();
+        motor = GetComponent<AthenaSurfaceMotor>();
+        siphon = GetComponent<ElementalVoidSiphon>();
+    }
 
-        rb.useGravity = true;
-        rb.isKinematic = false;
-        rb.interpolation =
-            RigidbodyInterpolation.Interpolate;
-
-        rb.collisionDetectionMode =
-            CollisionDetectionMode.Continuous;
-
-        rb.constraints |=
-            RigidbodyConstraints.FreezeRotationX |
-            RigidbodyConstraints.FreezeRotationZ;
+    void OnEnable()
+    {
+        if (siphon != null)
+        {
+            siphon.ChargeStolen += OnChargeStolen;
+        }
     }
 
     void Start()
     {
-        RefreshSources();
-        CheckGround();
+        motor.acceleration = acceleration;
+        motor.jumpSpeed = jumpVelocity;
 
-        homePlatform = currentGround != null
-            ? currentGround.transform
+        if (groundMask.value != 0)
+            motor.surfaceMask = groundMask;
+
+        motor.hazardMask = hazardMask;
+
+        previousPosition = transform.position;
+        FindPlayer();
+        PickExplorationDirection();
+    }
+
+    void Update()
+    {
+        if (player == null &&
+            Time.time >= nextPlayerSearch)
+        {
+            nextPlayerSearch = Time.time + 1f;
+            FindPlayer();
+        }
+
+        if (player != null)
+        {
+            float distance = Vector3.Distance(
+                transform.position,
+                player.position);
+
+            if (distance <= detectionRange)
+                chasingPlayer = true;
+
+            if (distance >= returnRange)
+                chasingPlayer = false;
+        }
+        else
+        {
+            chasingPlayer = false;
+        }
+
+        // Only one system decides which source
+        // is being absorbed: ElementalVoidSiphon.
+        bool shouldSeek =
+            !chasingPlayer &&
+            seekSources &&
+            siphon.CanSeekResource;
+
+        if (siphon.IsSeeking != shouldSeek)
+            siphon.SetSeeking(shouldSeek);
+
+        siphonSeeking = siphon.IsSeeking;
+        storedCharges = siphon.StoredCharges;
+
+        currentSource = siphon.TargetSource != null
+            ? siphon.TargetSource.transform
             : null;
 
-        homeLocalPosition = homePlatform != null
-            ? homePlatform.InverseTransformPoint(rb.position)
-            : rb.position;
+        distanceToSource = currentSource != null
+            ? Vector3.Distance(
+                transform.position,
+                currentSource.position)
+            : -1f;
 
-        PickSearchPoint();
+        if (Time.time >= nextSourceCount)
+        {
+            CountAvailableSources();
+            nextSourceCount = Time.time + 1f;
+        }
     }
 
     void FixedUpdate()
     {
-        CheckGround();
+        float dt = Time.fixedDeltaTime;
+        isGrounded = motor.IsAttached;
 
-        sourceRefreshTimer -= Time.fixedDeltaTime;
-        sourceRetargetTimer -= Time.fixedDeltaTime;
-
-        if (sourceRefreshTimer <= 0f)
-        {
-            RefreshSources();
-            sourceRefreshTimer = sourceRefreshInterval;
-        }
-
-        if (IsCharging)
+        if (chargeTimer > 0f)
         {
             currentState = MoveState.Charge;
 
-            Move(chargeDirection, chargeSpeed);
+            motor.SetMoveDirection(
+                chargeDirection,
+                chargeSpeed /
+                Mathf.Max(0.1f, motor.moveSpeed));
 
-            chargeTimer -= Time.fixedDeltaTime;
-
-            if (chargeTimer <= 0f)
+            chargeTimer -= dt;
+            if (chargeTimer < 0f)
                 chargeTimer = 0f;
 
             return;
         }
 
-        // First priority: aggressively pursue the player.
-        if (TryGetPlayerTarget(out Vector3 playerTarget))
+        // Priority 1: combat.
+        if (chasingPlayer && player != null)
         {
             currentState = MoveState.Chase;
 
             MoveToward(
-                playerTarget,
+                player.position,
                 chaseSpeed,
                 stoppingDistance);
 
             return;
         }
 
-        // Second priority: actively hunt elemental sources.
-        if (seekSources &&
-            TryGetSourceTarget(out Vector3 sourcePosition))
+        // Priority 2: the siphon's selected source.
+        if (seekSources && siphon.CanSeekResource)
         {
+            ElementSource target =
+                siphon.TargetSource;
+
+            if (target != null &&
+                target.IsAvailable)
+            {
+                currentState = MoveState.SeekSource;
+
+                // Must stop inside the siphon's
+                // actual drain range.
+                float stopDistance = Mathf.Min(
+                    sourceStopDistance,
+                    Mathf.Max(0.5f,
+                        siphon.drainRange - 0.4f));
+
+                MoveToward(
+                    target.transform.position,
+                    searchSpeed,
+                    stopDistance);
+
+                return;
+            }
+
+            // Source selection happens in the
+            // siphon's Update() method.
+            // Don't run after a fake target.
             currentState = MoveState.SeekSource;
-
-            MoveToward(
-                sourcePosition,
-                searchSpeed,
-                sourceStopDistance);
-
+            motor.StopMovement();
+            ResetStuck();
             return;
         }
 
-        // No accessible sources: explore the platform.
+        // Priority 3: fallback exploration.
         currentState = MoveState.Patrol;
-        SearchArea();
+        Explore(dt);
     }
 
-    void CheckGround()
+    Vector3 FindClimbDirection()
     {
-        Vector3 origin =
-            rb.position + Vector3.up * groundProbeHeight;
+        Vector3 up = motor.Up;
 
-        if (Physics.Raycast(
-            origin,
-            Vector3.down,
-            out RaycastHit hit,
-            groundProbeDistance,
-            groundMask,
-            QueryTriggerInteraction.Ignore))
+        Vector3 forward =
+            Vector3.ProjectOnPlane(
+                transform.forward, up).normalized;
+
+        if (forward.sqrMagnitude < 0.01f)
+            forward =
+                Vector3.ProjectOnPlane(
+                    Vector3.forward, up).normalized;
+
+        if (forward.sqrMagnitude < 0.01f)
+            forward = Vector3.Cross(up, Vector3.right);
+
+        Vector3 right =
+            Vector3.Cross(up, forward).normalized;
+
+        Vector3[] directions =
         {
-            isGrounded =
-                Vector3.Angle(hit.normal, Vector3.up)
-                <= maxGroundAngle;
+        forward,
+        -forward,
+        right,
+        -right
+    };
 
-            currentGround =
-                isGrounded ? hit.collider : null;
-        }
-        else
+        float closest = float.PositiveInfinity;
+        Vector3 chosen = forward;
+
+        foreach (Vector3 direction in directions)
         {
-            isGrounded = false;
-            currentGround = null;
+            if (!Physics.Raycast(
+                transform.position,
+                direction,
+                out RaycastHit hit,
+                30f,
+                motor.surfaceMask,
+                QueryTriggerInteraction.Ignore))
+                continue;
+
+            float angle =
+                Vector3.Angle(up, hit.normal);
+
+            if (angle < 55f || angle > 125f)
+                continue;
+
+            if (hit.distance < closest)
+            {
+                closest = hit.distance;
+                chosen = direction;
+            }
         }
-    }
 
-    bool IsSafeStep(Vector3 direction)
-    {
-        if (!isGrounded)
-            return false;
-
-        if (direction.sqrMagnitude < 0.001f)
-            return false;
-
-        direction.y = 0f;
-        direction.Normalize();
-
-        Vector3 nextPosition =
-            rb.position + direction * edgeLookAhead;
-
-        Vector3 origin =
-            nextPosition + Vector3.up * groundProbeHeight;
-
-        if (!Physics.Raycast(
-            origin,
-            Vector3.down,
-            out RaycastHit hit,
-            groundProbeDistance,
-            groundMask,
-            QueryTriggerInteraction.Ignore))
-            return false;
-
-        if (Vector3.Angle(hit.normal, Vector3.up)
-            > maxGroundAngle)
-            return false;
-
-        Vector3 hazardPoint =
-            hit.point + Vector3.up * 0.25f;
-
-        if (Physics.CheckSphere(
-            hazardPoint,
-            0.35f,
-            hazardMask,
-            QueryTriggerInteraction.Collide))
-            return false;
-
-        return true;
+        return chosen.normalized;
     }
 
     void MoveToward(
@@ -243,302 +302,238 @@ public class AthenaPhysicsMovement : MonoBehaviour
         float speed,
         float stopDistance)
     {
-        Vector3 direction =
-            destination - rb.position;
-
-        direction.y = 0f;
-
-        if (direction.magnitude <= stopDistance)
-        {
-            Brake();
-            return;
-        }
-
-        Move(direction.normalized, speed);
-    }
-
-    void Move(Vector3 direction, float speed)
-    {
-        if (!isGrounded)
-            return;
-
-        direction.y = 0f;
-
-        if (!IsSafeStep(direction))
-        {
-            Brake();
-            return;
-        }
-
-        Vector3 platformVelocity =
-            GetPlatformVelocity();
-
-        Vector3 desired =
-            direction.normalized * speed;
-
-        desired += new Vector3(
-            platformVelocity.x,
-            0f,
-            platformVelocity.z);
-
-        Vector3 oldVelocity = rb.linearVelocity;
-
-        Vector3 horizontal = new Vector3(
-            oldVelocity.x,
-            0f,
-            oldVelocity.z);
-
-        Vector3 newVelocity = Vector3.MoveTowards(
-            horizontal,
-            desired,
-            acceleration * Time.fixedDeltaTime);
-
-        rb.linearVelocity = new Vector3(
-            newVelocity.x,
-            oldVelocity.y,
-            newVelocity.z);
-    }
-
-    void Brake()
-    {
-        Vector3 oldVelocity = rb.linearVelocity;
-        Vector3 platformVelocity =
-            GetPlatformVelocity();
-
-        Vector3 horizontal = new Vector3(
-            oldVelocity.x, 0f, oldVelocity.z);
-
-        Vector3 desired = new Vector3(
-            platformVelocity.x, 0f, platformVelocity.z);
-
-        Vector3 result = Vector3.MoveTowards(
-            horizontal,
-            desired,
-            acceleration * Time.fixedDeltaTime);
-
-        rb.linearVelocity = new Vector3(
-            result.x,
-            oldVelocity.y,
-            result.z);
-    }
-
-    Vector3 GetPlatformVelocity()
-    {
-        if (currentGround == null)
-            return Vector3.zero;
-
-        Rigidbody platformRb =
-            currentGround.attachedRigidbody;
-
-        if (platformRb == null)
-            return Vector3.zero;
-
-        return platformRb.GetPointVelocity(rb.position);
-    }
-
-    bool TryGetPlayerTarget(out Vector3 target)
-    {
-        target = Vector3.zero;
-
-        if (player == null)
-            return false;
-
         Vector3 difference =
-            player.position - rb.position;
-
-        difference.y = 0f;
+            destination - transform.position;
 
         float distance = difference.magnitude;
 
-        if (distance <= detectionRange)
-            chasingPlayer = true;
-
-        if (distance > returnRange)
-            chasingPlayer = false;
-
-        if (!chasingPlayer)
-            return false;
-
-        target = player.position;
-        return true;
-    }
-
-    public void RefreshSources()
-    {
-        sources =
-            FindObjectsByType<AthenaSourceMarker>(
-                FindObjectsSortMode.None);
-    }
-
-
-    bool TryGetSourceTarget(out Vector3 target)
-    {
-        target = Vector3.zero;
-
-        if (!seekSources)
-            return false;
-
-        if (sourceTarget != null &&
-            !sourceTarget.IsAvailable)
+        if (distance <= stopDistance)
         {
-            sourceTarget = null;
+            motor.StopMovement();
+            ResetStuck();
+            return;
         }
 
-        if (sourceTarget == null ||
-            sourceRetargetTimer <= 0f)
+        Vector3 direction =
+            Vector3.ProjectOnPlane(
+                difference, motor.Up);
+
+        if (direction.sqrMagnitude < 0.001f)
         {
-            FindBestSource();
-            sourceRetargetTimer =
-                Mathf.Max(0.1f, sourceRetargetInterval);
+            direction = FindClimbDirection();
         }
 
-        if (sourceTarget == null)
-            return false;
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            direction =
+                Vector3.Cross(
+                    motor.Up, Vector3.right);
+        }
 
-        target = sourceTarget.transform.position;
-        return true;
+        direction.Normalize();
+
+        // When near an elemental source,
+        // slow down rather than collide with it.
+        if (currentState == MoveState.SeekSource &&
+            distance < slowDownDistance)
+        {
+            speed = Mathf.Lerp(
+                sourceApproachSpeed,
+                speed,
+                Mathf.InverseLerp(
+                    stopDistance,
+                    slowDownDistance,
+                    distance));
+        }
+
+        // Try moving around obstacles rather
+        // than indefinitely pushing into them.
+        if (detourTimer > 0f)
+        {
+            detourTimer -= Time.fixedDeltaTime;
+
+            Vector3 sideways =
+                Vector3.ProjectOnPlane(
+                    detourDirection, motor.Up);
+
+            if (sideways.sqrMagnitude > 0.01f)
+                direction = sideways.normalized;
+        }
+
+        motor.SetMoveDirection(
+            direction,
+            speed / Mathf.Max(
+                0.1f, motor.moveSpeed));
+
+        DetectStuck(direction);
     }
 
-    void FindBestSource()
+    void DetectStuck(Vector3 desiredDirection)
     {
-        if (sources == null)
-            RefreshSources();
+        float dt = Time.fixedDeltaTime;
 
-        AthenaSourceMarker best = null;
-        float bestDistance = sourceSearchRange;
+        Vector3 movement =
+            transform.position - previousPosition;
 
-        foreach (AthenaSourceMarker source in sources)
+        movement =
+            Vector3.ProjectOnPlane(
+                movement, motor.Up);
+
+        previousPosition = transform.position;
+
+        if (detourTimer > 0f)
+            return;
+
+        if (!motor.IsAttached)
         {
-            if (source == null || !source.IsAvailable)
-                continue;
+            stuckTimer = 0f;
+            return;
+        }
 
-            Vector3 direction =
-                source.transform.position - rb.position;
+        if (movement.magnitude < 0.02f)
+            stuckTimer += dt;
+        else
+            stuckTimer = 0f;
 
-            direction.y = 0f;
+        if (stuckTimer < stuckSeconds)
+            return;
 
-            float distance = direction.magnitude;
+        // Choose an alternate direction.
+        detourSide *= -1;
 
-            // Prefer sources on reachable ground.
-            if (!IsSourceReachable(source))
-                continue;
+        detourDirection = Vector3.Cross(
+            motor.Up,
+            desiredDirection).normalized * detourSide;
 
-            if (distance < bestDistance)
+        detourTimer = detourDuration;
+        stuckTimer = 0f;
+
+        // Jumping is optional because jumping
+        // can detach characters from ceilings.
+        if (enableJumping &&
+            Time.time >= nextJumpTime)
+        {
+            if (motor.Jump())
             {
-                bestDistance = distance;
-                best = source;
+                currentState = MoveState.Jump;
+                nextJumpTime =
+                    Time.time + jumpCooldown;
             }
         }
-
-        sourceTarget = best;
     }
 
-
-    bool IsSourceReachable(AthenaSourceMarker source)
+    void ResetStuck()
     {
-        if (currentGround == null)
-            return false;
-
-        Vector3 origin =
-            source.transform.position + Vector3.up * 1.5f;
-
-        if (!Physics.Raycast(
-            origin,
-            Vector3.down,
-            out RaycastHit hit,
-            4f,
-            groundMask,
-            QueryTriggerInteraction.Ignore))
-            return false;
-
-        // Same collider means the target is on
-        // the same continuous platform surface.
-        if (hit.collider == currentGround)
-            return true;
-
-        Rigidbody a = hit.collider.attachedRigidbody;
-        Rigidbody b = currentGround.attachedRigidbody;
-
-        // Different colliders may belong to one platform.
-        return a != null && a == b;
+        stuckTimer = 0f;
+        detourTimer = 0f;
+        previousPosition = transform.position;
     }
 
-    void SearchArea()
+    void FindPlayer()
     {
-        searchTimer -= Time.fixedDeltaTime;
+        PlayerElements found =
+            FindFirstObjectByType<PlayerElements>();
 
-        if (!hasSearchPoint ||
-            searchTimer <= 0f)
+        if (found != null)
+            player = found.transform;
+
+        if (siphon != null && player != null)
+            siphon.player = player;
+    }
+
+    void CountAvailableSources()
+    {
+        ElementSource[] found =
+            FindObjectsByType<ElementSource>(
+                FindObjectsSortMode.None);
+
+        int count = 0;
+
+        foreach (ElementSource source in found)
         {
-            PickSearchPoint();
+            if (source != null &&
+                source.IsAvailable)
+                count++;
         }
 
-        MoveToward(
-            searchPoint,
-            searchSpeed,
-            0.5f);
+        detectedSources = count;
     }
 
-    void PickSearchPoint()
+    void OnChargeStolen(ElementData element)
     {
-        Vector3 home =
-            homePlatform != null
-            ? homePlatform.TransformPoint(homeLocalPosition)
-            : homeLocalPosition;
+        // The siphon already handles:
+        // - subtracting a source charge
+        // - depletion
+        // - evolving elemental layers
+        // - choosing another source
 
-        Vector2 random =
-            Random.insideUnitCircle * searchRadius;
-
-        Vector3 candidate = home +
-            new Vector3(random.x, 0f, random.y);
-
-        Vector3 origin =
-            candidate + Vector3.up * 2f;
-
-        if (Physics.Raycast(
-            origin,
-            Vector3.down,
-            out RaycastHit hit,
-            5f,
-            groundMask,
-            QueryTriggerInteraction.Ignore))
-        {
-            searchPoint = hit.point;
-        }
-        else
-        {
-            searchPoint = rb.position;
-        }
-
-        searchTimer = searchPointInterval;
-        hasSearchPoint = true;
+        storedCharges = siphon.StoredCharges;
+        ResetStuck();
     }
 
+    void Explore(float dt)
+    {
+        explorationTimer -= dt;
+
+        if (explorationTimer <= 0f)
+            PickExplorationDirection();
+
+        motor.SetMoveDirection(
+            explorationDirection,
+            searchSpeed /
+            Mathf.Max(0.1f, motor.moveSpeed));
+
+        previousPosition = transform.position;
+    }
+
+    void PickExplorationDirection()
+    {
+        Vector3 random = Random.onUnitSphere;
+
+        explorationDirection =
+            Vector3.ProjectOnPlane(
+                random, motor.Up).normalized;
+
+        if (explorationDirection.sqrMagnitude < 0.01f)
+            explorationDirection = transform.forward;
+
+        explorationTimer =
+            Mathf.Max(0.2f, searchPointInterval);
+    }
+
+    // Used by AthenaChargeAttack.
     public bool TryStartCharge(
         Vector3 direction,
         float duration,
         float speed)
     {
-        if (IsCharging || !isGrounded)
+        if (IsCharging || !motor.IsAttached)
             return false;
 
-        direction.y = 0f;
+        direction =
+            Vector3.ProjectOnPlane(
+                direction, motor.Up);
 
         if (direction.sqrMagnitude < 0.01f)
             return false;
 
-        direction.Normalize();
-
-        if (!IsSafeStep(direction))
-            return false;
-
-        chargeDirection = direction;
+        chargeDirection = direction.normalized;
         chargeSpeed = speed;
-
-        chargeTimer =
-            Mathf.Max(0.05f, duration);
+        chargeTimer = Mathf.Max(0.05f, duration);
 
         return true;
+    }
+
+    void OnDisable()
+    {
+        if (siphon != null)
+        {
+            siphon.ChargeStolen -= OnChargeStolen;
+            siphon.SetSeeking(false);
+        }
+
+        if (motor != null)
+            motor.StopMovement();
     }
 
     void OnDrawGizmosSelected()
@@ -547,31 +542,26 @@ public class AthenaPhysicsMovement : MonoBehaviour
             return;
 
         Gizmos.color = Color.yellow;
+
         Gizmos.DrawWireSphere(
             transform.position,
             detectionRange);
 
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(
-            transform.position,
-            searchRadius);
-
-        if (Application.isPlaying)
+        if (currentSource != null)
         {
-            if (sourceTarget != null)
-            {
-                Gizmos.color = Color.green;
-                Gizmos.DrawLine(
-                    transform.position,
-                    sourceTarget.transform.position);
-            }
-
-            Gizmos.color =
-                isGrounded ? Color.green : Color.red;
+            Gizmos.color = Color.magenta;
 
             Gizmos.DrawLine(
                 transform.position,
-                transform.position + Vector3.down * 1.5f);
+                currentSource.position);
         }
+
+        Gizmos.color = Color.green;
+
+        Gizmos.DrawRay(
+            transform.position,
+            Application.isPlaying
+                ? motor.Up * 1.5f
+                : transform.up * 1.5f);
     }
 }

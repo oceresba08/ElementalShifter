@@ -259,6 +259,7 @@ Transform:
   - {fileID: 7368406475144100803}
   - {fileID: 8184702685892336168}
   - {fileID: 4704489092510284681}
+  - {fileID: 253205373565564358}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2538704206084903405
@@ -321,19 +322,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0dd27fb0dec75824083b90fcaa5de705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AthenaLabyrinthTile
+  surfaceType: 0
   manager: {fileID: 0}
   canMove: 1
   useCustomMovement: 0
+  motionAxis: 0
+  customWorldDirection: {x: 0, y: 1, z: 0}
   riseHeight: 2
   movementSpeed: 1.5
   pauseAtTop: 1
   pauseAtBottom: 1
   startDelay: 0
+  cyclePauseJitter: 0
   startRaised: 0
   canBecomeSpiked: 1
   permanentlySafe: 0
   stopMovingWhenSpiked: 1
   spikeVisual: {fileID: 4704489092510284681}
+  spikeFaceNormal: {x: 0, y: 1, z: 0}
   spikeHiddenDepth: 1.5
   spikeRiseDuration: 0.6
   spikeDamage: 20
@@ -793,6 +799,60 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &5918960380413809525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 253205373565564358}
+  - component: {fileID: 1116997098312043886}
+  m_Layer: 0
+  m_Name: ObjectAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &253205373565564358
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5918960380413809525}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.71, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 977581676761185841}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1116997098312043886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5918960380413809525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c66b6b24a331de4eb48474e3f20fa72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaRandomObjectSpawner
+  objectAnchor: {fileID: 253205373565564358}
+  possibleObjects:
+  - {fileID: 4202719562336159520, guid: 88e4b5e566a588c4aa577281f2c004db, type: 3}
+  - {fileID: 5650352701300379386, guid: c2f64e058aacd99439d66a8e7dec69e6, type: 3}
+  - {fileID: 818576645187959134, guid: 396ca11da868da64d8ce35d32053998f, type: 3}
+  - {fileID: 1062673886747836032, guid: bfa3b816c4db0784c87b5259629bf7d3, type: 3}
+  spawnOnStart: 1
+  spawnChance: 35
+  randomRotation: 1
+  randomScale: {x: 1, y: 1}
 --- !u!1 &6543104727794018815
 GameObject:
   m_ObjectHideFlags: 0

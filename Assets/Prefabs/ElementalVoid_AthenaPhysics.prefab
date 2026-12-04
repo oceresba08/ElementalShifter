@@ -395,6 +395,11 @@ GameObject:
   - component: {fileID: 8679053270909304563}
   - component: {fileID: 6885894673522417135}
   - component: {fileID: 2662458335409779793}
+  - component: {fileID: 1148151822296407344}
+  - component: {fileID: 1321843423181510171}
+  - component: {fileID: 7286597848289770112}
+  - component: {fileID: -6920427863409948568}
+  - component: {fileID: 2055301361309805730}
   m_Layer: 0
   m_Name: ElementalVoid_AthenaPhysics
   m_TagString: Untagged
@@ -635,10 +640,199 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AthenaChargeAttack
   player: {fileID: 0}
-  detectionRange: 8
+  attackRange: 5
   chargeSpeed: 9
-  chargeCooldown: 4
   chargeDuration: 0.8
+  chargeCooldown: 4
+  onPlayerHit:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1148151822296407344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023493600845295901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaba234b0bd3e94b9942f1c41a18cef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaSurfaceMotor
+  surfaceMask:
+    serializedVersion: 2
+    m_Bits: 0
+  hazardMask:
+    serializedVersion: 2
+    m_Bits: 0
+  rollingPhysics: 1
+  moveSpeed: 5
+  acceleration: 28
+  rollingTorque: 7
+  idleDrag: 1.2
+  respectElementSpeed: 1
+  airControl: 0.35
+  maximumTravelSpeed: 12
+  gravityStrength: 25
+  stickForce: 0.8
+  maxInwardSpeed: 8
+  rotationSpeed: 12
+  resetGravityAfterLongFall: 1
+  fallResetSeconds: 3
+  probeDistance: 0.22
+  cornerReach: 0.15
+  surfaceSwitchCooldown: 0.12
+  switchOnContact: 1
+  manualGravityOnly: 0
+  minimumApproachDot: 0.85
+  cameraAimDistance: 35
+  maxShiftDistanceFromBall: 7
+  logGravityShifts: 1
+  jumpSpeed: 7
+  maxJumps: 2
+  airJumpMultiplier: 0.95
+  jumpCooldown: 0.5
+  jumpDetachSeconds: 0.24
+  isAttached: 0
+  surfaceNormal: {x: 0, y: 1, z: 0}
+  currentSurface: {fileID: 0}
+  drawGizmos: 1
+  gravityShiftPullSpeed: 12
+  gravityShiftCooldown: 0.12
+--- !u!114 &1321843423181510171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023493600845295901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fe269e5f5c3392478ddce3b67c8f5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaPhysicsMovement
+  player: {fileID: 0}
+  searchSpeed: 4
+  chaseSpeed: 8
+  acceleration: 35
+  stoppingDistance: 0.8
+  detectionRange: 8
+  returnRange: 12
+  seekSources: 1
+  sourceStopDistance: 1.8
+  sourceApproachSpeed: 1.5
+  slowDownDistance: 3.5
+  stuckSeconds: 1.5
+  detourDuration: 1.2
+  enableJumping: 1
+  jumpCooldown: 1.5
+  jumpVelocity: 7
+  searchPointInterval: 2.5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 0
+  hazardMask:
+    serializedVersion: 2
+    m_Bits: 0
+  currentState: 0
+  isGrounded: 0
+  detectedSources: 0
+  currentSource: {fileID: 0}
+  distanceToSource: 0
+  storedCharges: 0
+  siphonSeeking: 0
+  drawDebug: 1
+--- !u!114 &7286597848289770112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023493600845295901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaba234b0bd3e94b9942f1c41a18cef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaSurfaceMotor
+  surfaceMask:
+    serializedVersion: 2
+    m_Bits: 8
+  hazardMask:
+    serializedVersion: 2
+    m_Bits: 0
+  rollingPhysics: 1
+  moveSpeed: 5
+  acceleration: 28
+  rollingTorque: 7
+  idleDrag: 1.2
+  respectElementSpeed: 1
+  airControl: 0.35
+  maximumTravelSpeed: 12
+  gravityStrength: 25
+  stickForce: 0.8
+  maxInwardSpeed: 8
+  rotationSpeed: 12
+  resetGravityAfterLongFall: 1
+  fallResetSeconds: 3
+  probeDistance: 0.22
+  cornerReach: 0.15
+  surfaceSwitchCooldown: 0.12
+  switchOnContact: 1
+  manualGravityOnly: 0
+  minimumApproachDot: 0.85
+  cameraAimDistance: 35
+  maxShiftDistanceFromBall: 7
+  logGravityShifts: 1
+  jumpSpeed: 7
+  maxJumps: 2
+  airJumpMultiplier: 0.95
+  jumpCooldown: 0.5
+  jumpDetachSeconds: 0.24
+  isAttached: 0
+  surfaceNormal: {x: 0, y: 1, z: 0}
+  currentSurface: {fileID: 0}
+  drawGizmos: 1
+  gravityShiftPullSpeed: 12
+  gravityShiftCooldown: 0.12
+--- !u!114 &-6920427863409948568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023493600845295901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc0429f0d6014c74fa8489934ccc03e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaVoidRescue
+  room: {fileID: 0}
+  optionalCenterOverride: {fileID: 0}
+  roomExitMargin: 3
+  rescueWhenStuck: 1
+  stuckAfterSeconds: 6
+  minimumProgressDistance: 0.6
+  rescueCooldown: 4
+  calculatedCenter: {x: 0, y: 0, z: 0}
+  rescueCount: 0
+  logRescues: 1
+--- !u!114 &2055301361309805730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023493600845295901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77af1e04d8cd87b48b06405502313f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaVoidContactDamage
+  touchDamage: 8
+  damageCooldown: 1.2
+  movement: {fileID: 0}
+  chargeDamageMultiplier: 2
+  logDamage: 0
 --- !u!1 &2479488740335875964
 GameObject:
   m_ObjectHideFlags: 0
