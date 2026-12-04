@@ -15,8 +15,8 @@ public class GodWrathController : MonoBehaviour
         Artemis,
         Athena,
         Apollo,
-        Ares,
-        Hephaestus,
+        Nyx,
+        Eris,
         Dionysus,
         Custom
     }

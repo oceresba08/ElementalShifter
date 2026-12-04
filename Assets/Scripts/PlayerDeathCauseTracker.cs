@@ -11,7 +11,9 @@ public class PlayerDeathCauseTracker : MonoBehaviour
         Poseidon,
         Hades,
         Artemis,
-        Apollo
+        Apollo,
+        Athena,
+        Nyx
     }
 
     public God LastGod { get; private set; } = God.None;
