@@ -67,10 +67,10 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: 0
   intensity:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 0.15
   response:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 0.8
   texture:
     m_OverrideState: 0
@@ -141,7 +141,7 @@ MonoBehaviour:
     m_Value: 20
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.7783019, g: 0.7854766, b: 1, a: 1}
+    m_Value: {r: 0.019668924, g: 0.027873037, b: 0.24528301, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 0
