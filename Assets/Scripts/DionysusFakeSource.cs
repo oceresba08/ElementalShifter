@@ -108,6 +108,15 @@ public class DionysusFakeSource : MonoBehaviour
             Destroy(vfx, vfxLifetime);
         }
 
+        DionysusDivineDeath divineDeath =
+    player.GetComponent<DionysusDivineDeath>();
+
+        if (divineDeath != null)
+        {
+            divineDeath.MarkFakeEffect(
+                selected.effect.ToString());
+        }
+
         StartCoroutine(ApplyEffect(player, selected));
     }
 

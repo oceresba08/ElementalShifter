@@ -11,6 +11,9 @@ public class BallMotor : MonoBehaviour
     [Min(0f)] public float rollingTorque = 7f;
     public PlayerElements elements;
 
+    [HideInInspector]
+    public float externalInputMultiplier = 1f;
+
     [Header("Universal Double Jump")]
     public bool jumpEnabled = true;
     [Range(1, 3)] public int maxJumps = 2;
@@ -92,7 +95,9 @@ public class BallMotor : MonoBehaviour
         forward.Normalize();
         right.Normalize();
 
-        Vector3 direction = (forward * input.y + right * input.x).normalized;
+        Vector3 direction =
+    (forward * input.y + right * input.x).normalized
+    * externalInputMultiplier;
         float multiplier = elements != null && elements.Current != null
             ? elements.Current.speedMultiplier : 1f;
 

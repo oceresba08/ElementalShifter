@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &570960 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3798925057931836833, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+  m_PrefabInstance: {fileID: 8560594564453106492}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &17117984
 GameObject:
   m_ObjectHideFlags: 0
@@ -3076,7 +3081,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1515047791}
   - {fileID: 529572128}
   - {fileID: 866766182}
   - {fileID: 1601072993}
@@ -13336,7 +13340,7 @@ GameObject:
   m_Component:
   - component: {fileID: 592309415}
   - component: {fileID: 592309416}
-  - component: {fileID: 592309417}
+  - component: {fileID: 592309418}
   m_Layer: 0
   m_Name: VineyardWrathSystem
   m_TagString: Untagged
@@ -13387,7 +13391,7 @@ MonoBehaviour:
   godWrathReasonText: {fileID: 0}
   pauseOnFinish: 1
   logEvents: 1
---- !u!114 &592309417
+--- !u!114 &592309418
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -13396,17 +13400,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 592309414}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1270008abf671d84a93f9350ba721926, type: 3}
+  m_Script: {fileID: 11500000, guid: 31888da64ba45ef43a8482bc3e4dae86, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DionysusDrunkManager
-  startingDrunkenness: 0
-  currentDrunkenness: 0
-  drunkPerFakeSource: 20
-  recoverNaturally: 0
-  recoveryDelay: 12
-  recoveryPerSecond: 0.4
-  fakeSourcesCollected: 0
-  logChanges: 0
+  m_EditorClassIdentifier: Assembly-CSharp::DionysusWrathController
+  playerMotor: {fileID: 1714861638}
+  levelDirector: {fileID: 592309416}
+  drunkManager: {fileID: 1714861642}
+  warningText: {fileID: 1040146121}
+  automaticallyFollowDirector: 1
+  testWrathOnStart: 0
+  wrathActive: 0
+  reverseControlsDuringWrath: 1
+  minSecondsBetweenReversals: 6
+  maxSecondsBetweenReversals: 11
+  reversedSeconds: 3.5
+  toxicityPerReversal: 3
+  cycleColors: 1
+  colorMoods: []
+  fadeSeconds: 2.5
+  colorVolumeWeight: 1
+  toxicityPerColorChange: 2
+  volumePriority: 200
+  volumeLayer: 0
+  chooseRandomMood: 1
+  warningLeadSeconds: 0.8
+  warningHoldSeconds: 1.5
+  logEvents: 1
+  activeColorMood: None
 --- !u!1 &596166050
 GameObject:
   m_ObjectHideFlags: 0
@@ -16111,7 +16131,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4112573793417821749, guid: 9279be0a19811e848ae6b92795446518, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.29
+      value: 1.43
       objectReference: {fileID: 0}
     - target: {fileID: 4112573793417821749, guid: 9279be0a19811e848ae6b92795446518, type: 3}
       propertyPath: m_LocalPosition.y
@@ -16119,7 +16139,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4112573793417821749, guid: 9279be0a19811e848ae6b92795446518, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.68
+      value: 2.72
       objectReference: {fileID: 0}
     - target: {fileID: 4112573793417821749, guid: 9279be0a19811e848ae6b92795446518, type: 3}
       propertyPath: m_LocalRotation.w
@@ -28509,7 +28529,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: d89ce2f9c5ee1ca418bd5da056d4b03d, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: aa63590e5e4ae0847a30a0e2d444d554, type: 2}
   m_BuildHeightMesh: 1
 --- !u!4 &1515047791
 Transform:
@@ -28520,11 +28540,11 @@ Transform:
   m_GameObject: {fileID: 1515047789}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.90119, y: 0.77, z: -0.65731}
+  m_LocalPosition: {x: 0, y: 0.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 119436599}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1526319189
 GameObject:
@@ -29374,7 +29394,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1576215650142069035, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
   m_PrefabInstance: {fileID: 8560594564453106492}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 570960}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1cd92be7ab6beb94b9a7d8bd7a40a078, type: 3}
@@ -29385,7 +29405,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 472826041521113995, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
   m_PrefabInstance: {fileID: 8560594564453106492}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 570960}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26716b9be2a5112429b276d03fdf3d3c, type: 3}
@@ -29401,7 +29421,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5857590430969004598, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
   m_PrefabInstance: {fileID: 8560594564453106492}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 570960}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 079de0e6b17a091439d3befdda845fee, type: 3}
@@ -29412,12 +29432,66 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2785614759613245530, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
   m_PrefabInstance: {fileID: 8560594564453106492}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 570960}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: deea0f6ab8487ca468ce99827ad606db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementalAbilityController
+--- !u!114 &1714861638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5564210269299555138, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+  m_PrefabInstance: {fileID: 8560594564453106492}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08609579437a1544993ad3d67c7fe9db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallMotor
+--- !u!114 &1714861642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1270008abf671d84a93f9350ba721926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DionysusDrunkManager
+  startingDrunkenness: 0
+  currentDrunkenness: 0
+  drunkPerFakeSource: 20
+  recoverNaturally: 1
+  recoveryDelay: 12
+  recoveryPerSecond: 0.4
+  fakeSourcesCollected: 0
+  logChanges: 0
+--- !u!114 &1714861643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b501b86b5fda9fb4e8a59a876da16729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DionysusDivineDeath
+  health: {fileID: 1714861632}
+  drunkManager: {fileID: 1714861642}
+  godWrathPanel: {fileID: 698867961}
+  genericVoidPanel: {fileID: 603284520}
+  godWrathTitle: {fileID: 1815801177}
+  godWrathDescription: {fileID: 848842243}
+  title: FALLEN TO DIONYSUS'S WRATH
+  toxicityDescription: Your senses dissolved into Dionysus's revelry.
+  fakeEffectDescription: Dionysus's false blessing destroyed your elemental vessel.
+  fakeEffectAttributionSeconds: 16
+  fatalDamage: 1000000
 --- !u!1 &1736250098
 GameObject:
   m_ObjectHideFlags: 0
@@ -30502,7 +30576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fb58cadd9d6b0c4b98c70a2077147cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DionysusDrunkHUD
-  drunkManager: {fileID: 592309417}
+  drunkManager: {fileID: 1714861642}
   drunkFill: {fileID: 568671567}
   drunkPercentText: {fileID: 522827349}
   drunkStatusText: {fileID: 1242861102}
@@ -33615,6 +33689,7 @@ GameObject:
   - component: {fileID: 1891282667}
   - component: {fileID: 1891282666}
   - component: {fileID: 1891282668}
+  - component: {fileID: 1891282669}
   m_Layer: 0
   m_Name: 'DionysusToxicitySystem '
   m_TagString: Untagged
@@ -33667,9 +33742,9 @@ MonoBehaviour:
   onWrathStarted:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ApolloMeteorSpawner, Assembly-CSharp
-        m_MethodName: StartShower
+      - m_Target: {fileID: 592309418}
+        m_TargetAssemblyTypeName: DionysusWrathController, Assembly-CSharp
+        m_MethodName: BeginWrath
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -33682,9 +33757,9 @@ MonoBehaviour:
   onWrathStopped:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ApolloMeteorSpawner, Assembly-CSharp
-        m_MethodName: StopShower
+      - m_Target: {fileID: 592309418}
+        m_TargetAssemblyTypeName: DionysusWrathController, Assembly-CSharp
+        m_MethodName: StopWrath
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -33724,7 +33799,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2433d5b16eaca294393b7a75258cb39a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DionysusToxicityVFX
-  drunkManager: {fileID: 592309417}
+  drunkManager: {fileID: 1714861642}
   player: {fileID: 0}
   enablePostProcessing: 1
   maximumChromaticAberration: 0.65
@@ -33763,15 +33838,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 851d5e6573f13cf4984d5a87dffdf18c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DionysusFullscreenController
-  drunkManager: {fileID: 592309417}
+  drunkManager: {fileID: 1714861642}
   fullscreenMaterial: {fileID: 2100000, guid: 9651537eb3ae576418b5c7fc25bd6f48, type: 2}
   startAtToxicity: 0.12
   intensityCurve: 1.6
   smoothingSpeed: 1.8
   useUnscaledTime: 0
-  testOverride: 1
+  testOverride: 0
   testToxicity: 0
   currentIntensity: 0
+--- !u!114 &1891282669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891282662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89cf1b16730245949826f9c37018117d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DionysusEyeFloaters
+  drunkManager: {fileID: 1714861642}
+  startAtToxicity: 20
+  fullAtToxicity: 95
+  maxFloaters: 42
+  blobShare: 0.45
+  streakShare: 0.3
+  sizeRange: {x: 55, y: 165}
+  maxOpacity: 0.32
+  inkA: {r: 0.025, g: 0.018, b: 0.045, a: 1}
+  inkB: {r: 0.11, g: 0.055, b: 0.16, a: 1}
+  inkC: {r: 0.12, g: 0.1, b: 0.14, a: 1}
+  opacityRampExponent: 1.35
+  driftSpeedRange: {x: 3, y: 11}
+  wobblePixels: 12
+  wobbleSpeed: 0.55
+  pulseSpeed: 0.75
+  pulseAmount: 0.11
+  clusterStartsAt: 70
+  maximumCenterBias: 0.65
+  centerPullSpeed: 0.5
+  sortingOrder: 50
+  ignoreTimescale: 1
+  blockRaycasts: 0
+  testOverride: 0
+  testToxicity: 70
 --- !u!1 &1896845857
 GameObject:
   m_ObjectHideFlags: 0
@@ -38460,7 +38572,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3798925057931836833, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1714861642}
+    - targetCorrespondingSourceObject: {fileID: 3798925057931836833, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1714861643}
   m_SourcePrefab: {fileID: 100100000, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -38492,6 +38610,7 @@ SceneRoots:
   - {fileID: 1352253434}
   - {fileID: 1846949912}
   - {fileID: 2141092350}
+  - {fileID: 1515047791}
   - {fileID: 119436599}
   - {fileID: 1332902935}
   - {fileID: 1610382028}
