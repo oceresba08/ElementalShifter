@@ -65,6 +65,8 @@ public class ElementSource : MonoBehaviour
     public bool logCollectionAttempts = false;
 
     public event Action<ElementSource> Depleted;
+    public event Action<PlayerElements, ElementData>
+    CollectedByPlayer;
     public int RemainingCharges { get; private set; }
     public bool IsDepleted => RemainingCharges <= 0;
     public bool IsAvailable => isActiveAndEnabled && !IsDepleted &&
@@ -299,6 +301,9 @@ public class ElementSource : MonoBehaviour
         if (!accepted) return;
 
         collectedDuringContact = true;
+
+        CollectedByPlayer?.Invoke(player, grantsElement);
+
         ConsumeCharge();
     }
 

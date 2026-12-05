@@ -2957,11 +2957,11 @@ MonoBehaviour:
   nightSkybox: {fileID: 2100000, guid: d3823126980dd98479f7761e6d47338a, type: 2}
   gameplayCamera: {fileID: 1224664829}
   ambientColor: {r: 0, g: 0, b: 0, a: 1}
-  disableSun: 0
-  sunLight: {fileID: 0}
+  disableSun: 1
+  sunLight: {fileID: 953187376}
   enableFog: 1
   fogColor: {r: 0, g: 0, b: 0, a: 1}
-  fogDensity: 0.139
+  fogDensity: 0.2
   useSolidColorBackground: 0
   backgroundColor: {r: 0.002, g: 0.003, b: 0.01, a: 1}
   maintainNight: 1
@@ -5506,6 +5506,10 @@ PrefabInstance:
     - target: {fileID: 8967822506280632385, guid: b7589150cf9614644922c4a3ce4a1f0c, type: 3}
       propertyPath: m_Name
       value: NyxVoidHole
+      objectReference: {fileID: 0}
+    - target: {fileID: 8967822506280632385, guid: b7589150cf9614644922c4a3ce4a1f0c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14202,12 +14206,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1798cf9e6600ef946b3e4f387f8e2b5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NyxPlayerHalo
-  haloRange: 5.06
-  brightness: 8.1
+  haloRange: 1.92
+  brightness: 7.14
   enableFlicker: 1
   flickerAmount: 0.08
   flickerSpeed: 2
-  haloColor: {r: 0.65, g: 0.85, b: 1, a: 1}
+  haloColor: {r: 0.25943398, g: 0.3060814, b: 1, a: 1}
 --- !u!114 &315789269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14248,7 +14252,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.74711126, g: 0.71375734, b: 0.9496855, a: 1}
-  m_Intensity: 12
+  m_Intensity: 8
   m_Range: 6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -30470,12 +30474,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1480494202}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.71, z: -6}
-  m_LocalScale: {x: 1.5, y: 0.8, z: 1.2}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.76, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1896845862}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &1481210234 stripped
 MeshRenderer:
@@ -32728,6 +32732,10 @@ PrefabInstance:
     - target: {fileID: 9103956406106072344, guid: 947ddc336e75be14e96e5411619ca876, type: 3}
       propertyPath: m_Name
       value: NyxShadowPendulum
+      objectReference: {fileID: 0}
+    - target: {fileID: 9103956406106072344, guid: 947ddc336e75be14e96e5411619ca876, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35837,7 +35845,8 @@ Transform:
   m_LocalPosition: {x: 5.64, y: 0.71, z: -6}
   m_LocalScale: {x: 1.5, y: 0.8, z: 1.2}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1480494207}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1897649467
@@ -39985,7 +39994,7 @@ PrefabInstance:
       objectReference: {fileID: 2190530202626910473, guid: 9d78e77a38cd2cb49a0e212980c5a768, type: 3}
     - target: {fileID: 6963508157320009222, guid: cc06c317728dd874881773b8e0b4f1c1, type: 3}
       propertyPath: m_BaseOffset
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 6963508157320009222, guid: cc06c317728dd874881773b8e0b4f1c1, type: 3}
       propertyPath: m_StoppingDistance
@@ -40355,7 +40364,6 @@ SceneRoots:
   - {fileID: 235994454}
   - {fileID: 167768371}
   - {fileID: 431615394}
-  - {fileID: 1480494207}
   - {fileID: 1896845862}
   - {fileID: 877679887}
   - {fileID: 285831427}
