@@ -708,7 +708,7 @@ public class GameHUDController : MonoBehaviour
                 "TotalSources"))
         {
             sourcesText.text =
-                "SOURCES REMAINING: " +
+                "" +
                 Mathf.RoundToInt(remaining) +
                 "/" + Mathf.RoundToInt(total);
 

@@ -1,8 +1,11 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Nyx's random arena hazards. Existing BeginWrath/StopWrath hooks remain unchanged.
+/// Exposes first-wave counts, repeating burst counts, simultaneous caps, and visible hole FX.
+/// </summary>
 public class NyxShadowSystem : MonoBehaviour
 {
     [Header("Prefabs")]
@@ -13,367 +16,201 @@ public class NyxShadowSystem : MonoBehaviour
 
     [Header("Ground Detection")]
     public LayerMask groundMask = ~0;
-
-    public Vector2 spawnAreaXZ =
-        new Vector2(70f, 70f);
-
+    public Vector2 spawnAreaXZ = new Vector2(64f, 64f);
     public Transform areaCenter;
-
     public float raycastHeight = 150f;
-    public float minDistanceFromPlayer = 6f;
-    public float minDistanceBetweenHazards = 5f;
-    public int placementAttempts = 50;
-
-    [Header("Hole Terrain Placement")]
-    public bool requireFlatGroundForHoles = true;
-
-    [Tooltip("Distance checked around each hole.")]
-    public float flatCheckRadius = 0.6f;
-
-    [Tooltip("Maximum permitted terrain height difference.")]
-    public float maxHeightDifference = 0.12f;
-
-    [Tooltip("Additional height offset for spawned holes.")]
-    public float holeSpawnOffset = 0f;
+    public float minDistanceFromPlayer = 4f;
+    public float minDistanceBetweenHazards = 3f;
+    public int placementAttempts = 32;
 
     [Header("Timing")]
     public bool testWrathOnStart = false;
-    public float initialDelay = 0.5f;
-    public float holeInterval = 8f;
-    public float pendulumInterval = 12f;
-    public int maxHoles = 14;
-    public int maxPendulums = 6;
+    public float initialDelay = .5f;
+    [Min(.2f)] public float holeInterval = 8f;
+    [Min(.2f)] public float pendulumInterval = 12f;
+    [Tooltip("Total holes created during the Wrath; set 0 to disable.")]
+    [Min(0)] public int maxHoles = 14;
+    [Tooltip("Total pendulums created during the Wrath; set 0 to disable.")]
+    [Min(0)] public int maxPendulums = 20;
+
+    [Header("How Many Appear Together")]
+    [Min(0)] public int initialHoles = 2;
+    [Min(0)] public int initialPendulums = 4;
+    [Min(0)] public int holesPerWave = 1;
+    [Min(0)] public int pendulumsPerWave = 3;
+    [Min(1)] public int maximumActiveHoles = 6;
+    [Min(1)] public int maximumActivePendulums = 9;
+    [Tooltip("Destroy spawned hazards after a while to make room for new waves. Set to 0 to leave them until the Wrath ends.")]
+    [Min(0f)] public float holeLifetimeSeconds = 24f;
+    [Min(0f)] public float pendulumLifetimeSeconds = 25f;
+    [Tooltip("Small spacing between hazards in one burst so they don't all appear on the same frame.")]
+    [Min(0f)] public float gapBetweenBurstSpawns = .12f;
 
     [Header("Pendulum Placement")]
     public float pendulumPivotHeight = 6f;
     public bool randomPendulumOrientation = true;
 
-    [Header("Automatic Pendulum Height")]
-    public bool autoAdjustHeadHeight = true;
-
-    public float headCenterHeight = 0.9f;
+    [Header("Hole Visibility")]
+    public bool addGlowingHoleFX = true;
+    public Color holeGlowColor = new Color(0.6f, 0.36f, 1f, 1f);
+    [Min(.1f)] public float holeGlowRadius = .8f;
+    [Min(0f)] public float holeGlowLightIntensity = 5f;
+    [Min(.1f)] public float holeGlowLightRange = 5f;
 
     [Header("Debug")]
     public bool wrathActive;
     public int holesSpawned;
     public int pendulumsSpawned;
-    public bool logSpawns = true;
+    public bool logSpawns = false;
 
     private Coroutine spawnRoutine;
+    private readonly List<NyxRandomHole> liveHoles = new List<NyxRandomHole>();
+    private readonly List<NyxRandomPendulum> livePendulums = new List<NyxRandomPendulum>();
 
-    private readonly List<Vector3> usedPositions =
-        new List<Vector3>();
-
-    void Start()
+    private void Start()
     {
         if (player == null)
         {
-            PlayerDurability hp =
-                FindFirstObjectByType<PlayerDurability>();
-
-            if (hp != null)
-                player = hp.transform;
+            PlayerDurability hp = FindFirstObjectByType<PlayerDurability>();
+            if (hp != null) player = hp.transform;
         }
-
-        if (testWrathOnStart)
-            BeginWrath();
+        if (testWrathOnStart) BeginWrath();
     }
 
     [ContextMenu("TEST: Begin Nyx Wrath")]
     public void BeginWrath()
     {
-        if (!Application.isPlaying || wrathActive)
-            return;
-
+        if (!Application.isPlaying || wrathActive) return;
         wrathActive = true;
-
-        spawnRoutine =
-            StartCoroutine(SpawnLoop());
-
-        if (logSpawns)
-            Debug.Log("[NYX] Wrath started.", this);
+        holesSpawned = 0;
+        pendulumsSpawned = 0;
+        // Keep any previous instances tracked until they are destroyed.
+        liveHoles.RemoveAll(x => x == null);
+        livePendulums.RemoveAll(x => x == null);
+        spawnRoutine = StartCoroutine(SpawnLoop());
+        if (logSpawns) Debug.Log("[NYX] Started: pendulum bursts and glowing holes enabled.", this);
     }
 
+    [ContextMenu("TEST: Stop Nyx Wrath")]
     public void StopWrath()
     {
         wrathActive = false;
-
-        if (spawnRoutine != null)
-        {
-            StopCoroutine(spawnRoutine);
-            spawnRoutine = null;
-        }
+        if (spawnRoutine != null) StopCoroutine(spawnRoutine);
+        spawnRoutine = null;
+        // Destroy Nyx-only hazards on ending so they don't remain in the next phase.
+        foreach (NyxRandomHole hole in liveHoles) if (hole != null && !hole.playerTrapped) Destroy(hole.gameObject);
+        foreach (NyxRandomPendulum pendulum in livePendulums) if (pendulum != null) Destroy(pendulum.gameObject);
+        liveHoles.Clear();
+        livePendulums.Clear();
     }
 
-    IEnumerator SpawnLoop()
+    private IEnumerator SpawnLoop()
     {
-        yield return new WaitForSeconds(
-            Mathf.Max(0f, initialDelay));
-
-        float holeClock = 0f;
-        float pendulumClock = 0f;
-
-        if (!wrathActive)
-            yield break;
-
-        if (holePrefab != null && holesSpawned < maxHoles)
-            SpawnHole();
-
-        if (pendulumPrefab != null &&
-            pendulumsSpawned < maxPendulums)
-            SpawnPendulum();
-
+        yield return new WaitForSeconds(Mathf.Max(0f, initialDelay));
+        yield return SpawnBurst(initialHoles, initialPendulums);
+        float holeClock = 0f, pendulumClock = 0f;
         while (wrathActive)
         {
             yield return null;
-
             holeClock += Time.deltaTime;
             pendulumClock += Time.deltaTime;
-
-            if (holeClock >=
-                Mathf.Max(0.2f, holeInterval))
+            if (holeClock >= holeInterval)
             {
                 holeClock = 0f;
-
-                if (holesSpawned < maxHoles)
-                    SpawnHole();
+                yield return SpawnBurst(holesPerWave, 0);
             }
-
-            if (pendulumClock >=
-                Mathf.Max(0.2f, pendulumInterval))
+            if (pendulumClock >= pendulumInterval)
             {
                 pendulumClock = 0f;
-
-                if (pendulumsSpawned < maxPendulums)
-                    SpawnPendulum();
+                yield return SpawnBurst(0, pendulumsPerWave);
             }
         }
     }
 
-    bool TryFindPoint(
-        out Vector3 point,
-        bool forHole)
+    private IEnumerator SpawnBurst(int holes, int pendulums)
     {
-        point = Vector3.zero;
-
-        Vector3 center = areaCenter != null
-            ? areaCenter.position
-            : transform.position;
-
-        for (int i = 0;
-             i < Mathf.Max(1, placementAttempts);
-             i++)
+        for (int i = 0; i < holes && wrathActive; i++)
         {
-            float x = center.x + Random.Range(
-                -spawnAreaXZ.x * 0.5f,
-                spawnAreaXZ.x * 0.5f);
+            SpawnHole();
+            if (gapBetweenBurstSpawns > 0f) yield return new WaitForSeconds(gapBetweenBurstSpawns);
+        }
+        for (int i = 0; i < pendulums && wrathActive; i++)
+        {
+            SpawnPendulum();
+            if (gapBetweenBurstSpawns > 0f) yield return new WaitForSeconds(gapBetweenBurstSpawns);
+        }
+    }
 
-            float z = center.z + Random.Range(
-                -spawnAreaXZ.y * 0.5f,
-                spawnAreaXZ.y * 0.5f);
-
-            Vector3 origin = new Vector3(
-                x,
-                center.y + raycastHeight,
-                z);
-
-            if (!Physics.Raycast(
-                origin,
-                Vector3.down,
-                out RaycastHit hit,
-                raycastHeight * 2f,
-                groundMask,
-                QueryTriggerInteraction.Ignore))
-                continue;
-
-            // Reject steep surfaces.
-            if (Vector3.Dot(
-                hit.normal,
-                Vector3.up) < 0.85f)
-                continue;
-
-            // Holes require flatter terrain.
-            if (forHole &&
-                requireFlatGroundForHoles &&
-                !IsGroundFlatEnough(hit.point))
-                continue;
-
-            // Keep hazards away from player spawn.
-            if (player != null)
-            {
-                Vector2 hazardXZ = new Vector2(
-                    hit.point.x, hit.point.z);
-
-                Vector2 playerXZ = new Vector2(
-                    player.position.x, player.position.z);
-
-                if (Vector2.Distance(
-                    hazardXZ,
-                    playerXZ) < minDistanceFromPlayer)
-                    continue;
-            }
-
-            // Avoid overlapping other hazards.
+    private bool TryFindPoint(out Vector3 point)
+    {
+        point = default;
+        Vector3 center = areaCenter != null ? areaCenter.position : transform.position;
+        liveHoles.RemoveAll(x => x == null);
+        livePendulums.RemoveAll(x => x == null);
+        for (int attempt = 0; attempt < Mathf.Max(1, placementAttempts); attempt++)
+        {
+            float x = center.x + Random.Range(-spawnAreaXZ.x * .5f, spawnAreaXZ.x * .5f);
+            float z = center.z + Random.Range(-spawnAreaXZ.y * .5f, spawnAreaXZ.y * .5f);
+            Vector3 origin = new Vector3(x, center.y + raycastHeight, z);
+            if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, raycastHeight * 2f,
+                groundMask, QueryTriggerInteraction.Ignore)) continue;
+            if (hit.normal.y < .85f) continue;
+            if (player != null && Vector3.Distance(hit.point, player.position) < minDistanceFromPlayer) continue;
             bool tooClose = false;
-
-            foreach (Vector3 previous in usedPositions)
-            {
-                Vector2 a = new Vector2(
-                    previous.x, previous.z);
-
-                Vector2 b = new Vector2(
-                    hit.point.x, hit.point.z);
-
-                if (Vector2.Distance(a, b) <
-                    minDistanceBetweenHazards)
-                {
-                    tooClose = true;
-                    break;
-                }
-            }
-
-            if (tooClose)
-                continue;
-
+            foreach (NyxRandomHole h in liveHoles)
+                if (h != null && Vector3.Distance(hit.point, h.transform.position) < minDistanceBetweenHazards) { tooClose = true; break; }
+            if (tooClose) continue;
+            foreach (NyxRandomPendulum p in livePendulums)
+                if (p != null && Vector2.Distance(new Vector2(hit.point.x, hit.point.z),
+                    new Vector2(p.transform.position.x, p.transform.position.z)) < minDistanceBetweenHazards) { tooClose = true; break; }
+            if (tooClose) continue;
             point = hit.point;
             return true;
         }
-
         return false;
-    }
-
-    bool IsGroundFlatEnough(Vector3 center)
-    {
-        float r = Mathf.Max(0.1f, flatCheckRadius);
-
-        Vector3[] offsets =
-        {
-            new Vector3(r, 0f, 0f),
-            new Vector3(-r, 0f, 0f),
-            new Vector3(0f, 0f, r),
-            new Vector3(0f, 0f, -r)
-        };
-
-        foreach (Vector3 offset in offsets)
-        {
-            Vector3 origin =
-                center + offset + Vector3.up * 5f;
-
-            if (!Physics.Raycast(
-                origin,
-                Vector3.down,
-                out RaycastHit hit,
-                10f,
-                groundMask,
-                QueryTriggerInteraction.Ignore))
-            {
-                return false;
-            }
-
-            if (Mathf.Abs(
-                hit.point.y - center.y)
-                > maxHeightDifference)
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     [ContextMenu("TEST: Spawn Hole Now")]
     public void SpawnHole()
     {
-        if (!Application.isPlaying ||
-            holePrefab == null ||
-            holesSpawned >= maxHoles)
-            return;
-
-        if (!TryFindPoint(
-            out Vector3 point,
-            true))
-        {
-            Debug.LogWarning(
-                "[NYX] No flat ground found for hole.",
-                this);
-            return;
-        }
-
-        NyxRandomHole hole = Instantiate(
-            holePrefab,
-            point + Vector3.up * holeSpawnOffset,
-            Quaternion.identity,
-            spawnedHazardsParent);
-
+        liveHoles.RemoveAll(x => x == null);
+        if (!Application.isPlaying || holePrefab == null || holesSpawned >= maxHoles || liveHoles.Count >= maximumActiveHoles) return;
+        if (!TryFindPoint(out Vector3 point)) { if (logSpawns) Debug.LogWarning("[NYX] No valid hole ground point.", this); return; }
+        NyxRandomHole hole = Instantiate(holePrefab, point + Vector3.up * .035f, Quaternion.identity, spawnedHazardsParent);
         hole.gameObject.SetActive(true);
-        hole.BeginOpening();
-
-        usedPositions.Add(point);
-        holesSpawned++;
-
-        if (logSpawns)
+        if (holeLifetimeSeconds > 0f) { hole.remainOpen = false; hole.openLifetime = holeLifetimeSeconds; }
+        if (addGlowingHoleFX)
         {
-            Debug.Log(
-                "[NYX] Hole spawned at " + point,
-                hole);
+            NyxHoleGlowFX fx = hole.GetComponent<NyxHoleGlowFX>();
+            if (fx == null) fx = hole.gameObject.AddComponent<NyxHoleGlowFX>();
+            fx.glowColor = holeGlowColor;
+            fx.radius = holeGlowRadius;
+            fx.lightIntensity = holeGlowLightIntensity;
+            fx.lightRange = holeGlowLightRange;
+            fx.Build();
         }
+        hole.BeginOpening();
+        liveHoles.Add(hole);
+        holesSpawned++;
+        if (logSpawns) Debug.Log("[NYX] Hole " + holesSpawned + " at " + point, hole);
     }
 
     [ContextMenu("TEST: Spawn Pendulum Now")]
     public void SpawnPendulum()
     {
-        if (!Application.isPlaying ||
-            pendulumPrefab == null ||
-            pendulumsSpawned >= maxPendulums)
-            return;
-
-        if (!TryFindPoint(
-            out Vector3 point,
-            false))
-        {
-            Debug.LogWarning(
-                "[NYX] No valid pendulum position.",
-                this);
-            return;
-        }
-
-        float yaw = randomPendulumOrientation
-            ? Random.Range(0f, 360f)
-            : 0f;
-
-        NyxRandomPendulum pendulum = Instantiate(
-            pendulumPrefab,
-            point + Vector3.up * pendulumPivotHeight,
-            Quaternion.Euler(0f, yaw, 0f),
-            spawnedHazardsParent);
-
+        livePendulums.RemoveAll(x => x == null);
+        if (!Application.isPlaying || pendulumPrefab == null || pendulumsSpawned >= maxPendulums || livePendulums.Count >= maximumActivePendulums) return;
+        if (!TryFindPoint(out Vector3 point)) { if (logSpawns) Debug.LogWarning("[NYX] No valid pendulum ground point.", this); return; }
+        float yaw = randomPendulumOrientation ? Random.Range(0f, 360f) : 0f;
+        NyxRandomPendulum pendulum = Instantiate(pendulumPrefab,
+            point + Vector3.up * pendulumPivotHeight, Quaternion.Euler(0f, yaw, 0f), spawnedHazardsParent);
         pendulum.gameObject.SetActive(true);
-
-        // Adjust entire pendulum so the ball
-        // hangs at the specified height.
-        if (autoAdjustHeadHeight &&
-            pendulum.shadowHead != null)
-        {
-            float desiredY =
-                point.y + headCenterHeight;
-
-            float actualY =
-                pendulum.shadowHead.position.y;
-
-            pendulum.transform.position +=
-                Vector3.up * (desiredY - actualY);
-        }
-
         pendulum.BeginSwinging();
-
-        usedPositions.Add(point);
+        livePendulums.Add(pendulum);
         pendulumsSpawned++;
-
-        if (logSpawns)
-        {
-            Debug.Log(
-                "[NYX] Pendulum spawned at " + point,
-                pendulum);
-        }
+        if (pendulumLifetimeSeconds > 0f) Destroy(pendulum.gameObject, pendulumLifetimeSeconds);
+        if (logSpawns) Debug.Log("[NYX] Pendulum " + pendulumsSpawned + " at " + point, pendulum);
     }
+
+    private void OnDisable() { if (Application.isPlaying) StopWrath(); }
 }

@@ -599,7 +599,7 @@ public class ForestWrathDirector : MonoBehaviour
         StopWrathAndWarnings();
 
         if (resultText != null)
-            resultText.text = "FOREST RESTORED!";
+            resultText.text = "FORESTttttttt RESTORED!";
 
         if (victoryPanel != null)
             victoryPanel.SetActive(true);

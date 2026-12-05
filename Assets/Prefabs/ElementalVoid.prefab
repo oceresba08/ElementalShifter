@@ -575,7 +575,7 @@ NavMeshAgent:
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 1
-  m_BaseOffset: 0
+  m_BaseOffset: 0.27
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!114 &848173704729544658
@@ -599,6 +599,12 @@ MonoBehaviour:
   sourceStopDistance: 1.5
   patrolSeconds: 5
   seekSeconds: 90
+  jumpEnabled: 1
+  jumpDuration: 0.7
+  jumpHeight: 1.8
+  faceJumpDirection: 1
+  jumpTurnSpeed: 10
+  logJumps: 0
 --- !u!114 &9118163621828064838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -641,6 +647,10 @@ MonoBehaviour:
   playerSafeDistance: 5
   player: {fileID: 0}
   interruptionSeconds: 3
+  inspectFakeSources: 1
+  fakeInspectionSeconds: 1.5
+  rememberDiscoveredFakes: 1
+  logFakeDiscoveries: 1
   statusText: {fileID: 0}
 --- !u!114 &8679053270909304563
 MonoBehaviour:
@@ -1523,6 +1533,8 @@ MonoBehaviour:
   totalChargeFill: {fileID: 742122549398143969}
   currentAbsorptionFill: {fileID: 701964196812498510}
   absorptionProgressGroup: {fileID: 818317754368620606}
+  currentVoidElement: {fileID: 0}
+  activelyAbsorbing: 0
 --- !u!1 &5764695026136840549
 GameObject:
   m_ObjectHideFlags: 0

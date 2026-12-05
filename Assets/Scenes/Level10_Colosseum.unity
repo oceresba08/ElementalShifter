@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &8862949
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8862950}
+  m_Layer: 0
+  m_Name: ErisSpawn010
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8862950
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8862949}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 17.74, y: 1.84, z: -2.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &17117984
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,6 +424,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 18361443}
   m_CullTransparentMesh: 1
+--- !u!1 &29370289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 29370290}
+  - component: {fileID: 29370291}
+  m_Layer: 0
+  m_Name: AthenaCeiling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &29370290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29370289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1298714106}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &29370291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29370289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfd13a3b281a8f74d9b2a8a9c3f4cc3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisAthenaCeiling
+  arenaCenter: {fileID: 1829199285}
+  columns: 9
+  rows: 9
+  tileSize: 5
+  ceilingHeight: 13
+  tileThickness: 0.5
+  spikesPerTileSide: 3
+  spikeLength: 1.8
+  tileMaterial: {fileID: 2100000, guid: 474f0e87721a52b4b9616d6d748ac58c, type: 2}
+  spikeMaterial: {fileID: 2100000, guid: 8c5987a3fada4c440b1812e4f7c8ffc4, type: 2}
+  initialDelay: 3
+  secondsBetweenDescents: 9
+  firstDescentSpread: 10
+  restJitter: 3
+  maximumDescendingFraction: 0.2
+  maxActiveTiles: 12
+  warningSeconds: 1.8
+  descendDuration: 1.4
+  downDistance: 15
+  spikeTipFloorClearance: 0.15
+  holdDownSeconds: 1.5
+  riseDuration: 2
+  warningTint: {r: 1, g: 0.6, b: 0.17, a: 1}
+  damage: 12
+  hitCooldown: 1.2
+  playerHitRadius: 1
+  hitVerticalTolerance: 1.5
+  wrathActive: 0
+  activeTiles: 0
 --- !u!1 &40933553
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,7 +676,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 30, y: 0}
-  m_SizeDelta: {x: 350, y: 206.1}
+  m_SizeDelta: {x: 350, y: 242.7}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &55488151
 MonoBehaviour:
@@ -612,6 +716,152 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 55488149}
   m_CullTransparentMesh: 1
+--- !u!1 &76978692
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 76978693}
+  - component: {fileID: 76978694}
+  m_Layer: 0
+  m_Name: PoseidonWaveController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &76978693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76978692}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397867444}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &76978694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76978692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12ce7f273634a4d4e995467d84e415c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisPoseidonWaveController
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  waveParent: {fileID: 0}
+  arenaHalfWidth: 32
+  arenaHalfLength: 32
+  followArenaCenterYaw: 0
+  floorHeightOffset: 0.2
+  attackImmediately: 1
+  secondsBetweenWaves: 7
+  warningSeconds: 1.5
+  waveSpeed: 16
+  maximumSimultaneousWaves: 2
+  waveHeight: 3.2
+  waveThickness: 1.3
+  extraWaveWidth: 3
+  waterColor: {r: 0.08, g: 0.65, b: 0.92, a: 0.52}
+  warningColor: {r: 0.35, g: 0.88, b: 1, a: 0.6}
+  customWaveVisual: {fileID: 7502746723561764673, guid: 6e0e1e08fcce60148b9bc2bddd5dec2c, type: 3}
+  customVisualEulerOffset: {x: 0, y: 0, z: 0}
+  hitDamage: 12
+  pushVelocity: 10
+  liftVelocity: 3
+  playerHitHeight: 3.5
+  testWrathOnStart: 0
+  logEvents: 0
+  wrathActive: 0
+--- !u!1 &82436692
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 82436693}
+  - component: {fileID: 82436694}
+  m_Layer: 0
+  m_Name: ApolloMeteorController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &82436693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82436692}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2145940133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &82436694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82436692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed508b527c06c8647b4e48b0ccd9aca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisApolloMeteorWrath
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  arenaHalfExtents: {x: 32, y: 32}
+  raycastHeight: 80
+  targetPlayerChance: 0.55
+  targetedScatterRadius: 6
+  placementAttempts: 25
+  meteorsPerVolley: 4
+  secondsBetweenVolleys: 5.5
+  staggerBetweenMeteors: 0.28
+  warningSeconds: 1.8
+  fallSeconds: 0.85
+  meteorStartHeight: 24
+  meteorDiameter: 2.4
+  blastRadius: 3.2
+  impactDamage: 16
+  maxSimultaneousMeteors: 12
+  warningColor: {r: 1, g: 0.32, b: 0.05, a: 1}
+  meteorColor: {r: 1, g: 0.63, b: 0.12, a: 1}
+  impactColor: {r: 1, g: 0.87, b: 0.42, a: 1}
+  warningLineWidth: 0.18
+  warningLightIntensity: 8
+  impactLightIntensity: 14
+  impactFlashSeconds: 0.45
+  removeMeteorsOnStop: 1
+  testWrathOnStart: 0
+  wrathActive: 0
+  logEvents: 0
 --- !u!1 &94017418
 GameObject:
   m_ObjectHideFlags: 0
@@ -646,7 +896,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 13, y: 25}
+  m_AnchoredPosition: {x: 13, y: 61.7}
   m_SizeDelta: {x: 320, y: 30}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &94017420
@@ -669,7 +919,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'VOIDS REMAINING: 2'
+  m_text: NONE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -735,7 +985,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -17.055908, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3076,10 +3326,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1515047791}
   - {fileID: 529572128}
   - {fileID: 866766182}
-  - {fileID: 1601072993}
   - {fileID: 286967792}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8379,6 +8627,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feeb8d4884b2b5048a075aa829dd88e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLayers
+--- !u!1 &168506053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 168506054}
+  - component: {fileID: 168506055}
+  m_Layer: 0
+  m_Name: NyxDarknessController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &168506054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168506053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1952743125}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &168506055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168506053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1af1a4108092349a7dd8e6a417891a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisNyxArenaDarkness
+  player: {fileID: 1714861631}
+  fadeInSeconds: 2.2
+  fadeOutSeconds: 2
+  darknessExposure: -3.3
+  darknessSaturation: -82
+  vignetteIntensity: 0.72
+  darknessFilter: {r: 0.45, g: 0.52, b: 0.78, a: 1}
+  maximumVolumeWeight: 1
+  volumePriority: 350
+  volumeLayer: 0
+  createPlayerHalo: 1
+  haloColor: {r: 0.72, g: 0.83, b: 1, a: 1}
+  haloIntensity: 4
+  haloRange: 14.29
+  haloLocalOffset: {x: 0, y: 1.5, z: 0}
+  testWrathOnStart: 0
+  wrathActive: 0
 --- !u!1 &191580937
 GameObject:
   m_ObjectHideFlags: 0
@@ -10677,6 +10986,37 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &196311582
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 196311583}
+  m_Layer: 0
+  m_Name: Enemies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &196311583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196311582}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -2.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &196959460
 GameObject:
   m_ObjectHideFlags: 0
@@ -11326,6 +11666,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c58829182f121f24aa5317a22823ca57, type: 3}
+--- !u!1 &278482461
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 278482462}
+  - component: {fileID: 278482463}
+  m_Layer: 0
+  m_Name: HadesGraveyardController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &278482462
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278482461}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1081322936}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &278482463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278482461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3097193ca269fd4ea324c8e36bea883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisHadesGraveyardController
+  handPrefab: {fileID: 8612033256735028451, guid: f468fc81057f4a443a01466f34442949, type: 3}
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  spawnedParent: {fileID: 0}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  arenaHalfExtents: {x: 32, y: 32}
+  raycastHeight: 65
+  groundOffset: 0.08
+  boundaryInset: 2
+  columns: 4
+  rows: 3
+  handSpacing: 3.2
+  occupancy: 0.853
+  guaranteedOpenLanes: 3
+  playerFocus: 0.706
+  spawnJitter: 0.3
+  initialDelay: 0.35
+  delayBetweenHands: 0.12
+  pauseBetweenRows: 0.25
+  secondsBetweenWaves: 6
+  maxLiveHands: 12
+  fallbackLifetime: 9
+  allowFatalGrabs: 0
+  nonFatalDamage: 16
+  testWrathOnStart: 0
+  logSpawns: 0
+  wrathActive: 0
+  liveHandCount: 0
+  wavesStarted: 0
 --- !u!1 &285831424
 GameObject:
   m_ObjectHideFlags: 0
@@ -11636,7 +12051,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: The forest has been saved from the ElementalVoids.
+  m_text: Eris's chaos has finally been silenced.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -12102,6 +12517,104 @@ MonoBehaviour:
   chargeBarFill: {fileID: 596166052}
   showLabel: 0
   debugValues: 0
+--- !u!1 &397867443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 397867444}
+  - component: {fileID: 397867445}
+  m_Layer: 0
+  m_Name: Poseidon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &397867444
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397867443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 76978693}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &397867445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397867443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 2
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs:
+  - {fileID: 7502746723561764673, guid: 6e0e1e08fcce60148b9bc2bddd5dec2c, type: 3}
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 76978694}
+        m_TargetAssemblyTypeName: ErisPoseidonWaveController, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 76978694}
+        m_TargetAssemblyTypeName: ErisPoseidonWaveController, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!114 &410903650 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5774128084659704387, guid: c58829182f121f24aa5317a22823ca57, type: 3}
@@ -12147,7 +12660,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 13, y: -16}
+  m_AnchoredPosition: {x: 13, y: 10.7}
   m_SizeDelta: {x: 230, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &419510777
@@ -12445,6 +12958,8 @@ Transform:
   - {fileID: 592309415}
   - {fileID: 446887975}
   - {fileID: 1099010991}
+  - {fileID: 557820528}
+  - {fileID: 1829199285}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &435047120
@@ -12791,6 +13306,72 @@ Transform:
   - {fileID: 1256644266}
   m_Father: {fileID: 119436599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &557820527
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 557820528}
+  - component: {fileID: 557820529}
+  m_Layer: 0
+  m_Name: ErisWrathsSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &557820528
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557820527}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2088549955}
+  - {fileID: 729269428}
+  - {fileID: 397867444}
+  - {fileID: 1081322936}
+  - {fileID: 2110079805}
+  - {fileID: 2145940133}
+  - {fileID: 1952743125}
+  - {fileID: 1947808330}
+  - {fileID: 589570405}
+  - {fileID: 1298714106}
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &557820529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557820527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 634a1105731a184438a987111ac980b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisWrathRegistry
+  wrathAdapters:
+  - {fileID: 2088549956}
+  - {fileID: 729269429}
+  - {fileID: 397867445}
+  - {fileID: 1081322937}
+  - {fileID: 2110079806}
+  - {fileID: 2145940134}
+  - {fileID: 1952743126}
+  - {fileID: 1947808331}
+  - {fileID: 589570406}
+  - {fileID: 1298714107}
+  discoverChildrenOnAwake: 1
 --- !u!1 &579165423
 GameObject:
   m_ObjectHideFlags: 0
@@ -13065,6 +13646,134 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 583386752}
   m_CullTransparentMesh: 1
+--- !u!1 &587350427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 587350428}
+  m_Layer: 0
+  m_Name: ErisSpawn01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &587350428
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587350427}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.44, y: 1.84, z: -12.03}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &589570404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 589570405}
+  - component: {fileID: 589570406}
+  m_Layer: 0
+  m_Name: Dionysus
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &589570405
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589570404}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2094387451}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &589570406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589570404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 9
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs: []
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2094387452}
+        m_TargetAssemblyTypeName: DionysusWrathController, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2094387452}
+        m_TargetAssemblyTypeName: DionysusWrathController, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1 &592309414
 GameObject:
   m_ObjectHideFlags: 0
@@ -13075,8 +13784,11 @@ GameObject:
   m_Component:
   - component: {fileID: 592309415}
   - component: {fileID: 592309416}
+  - component: {fileID: 592309417}
+  - component: {fileID: 592309418}
+  - component: {fileID: 592309419}
   m_Layer: 0
-  m_Name: AbodeWrathSystem
+  m_Name: ColosseumWrathSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13112,11 +13824,11 @@ MonoBehaviour:
   levelName: DIVINE DOMAIN
   levelSeconds: 360
   loseWhenAllSourcesDepleted: 1
-  winWhenAllVoidsDefeated: 1
+  winWhenAllVoidsDefeated: 0
   godWrath: {fileID: 1891282665}
   timerText: {fileID: 895586115}
-  sourcesText: {fileID: 1224135078}
-  voidsText: {fileID: 94017420}
+  sourcesText: {fileID: 0}
+  voidsText: {fileID: 0}
   resultText: {fileID: 0}
   voidDeathPanel: {fileID: 603284520}
   godWrathPanel: {fileID: 698867961}
@@ -13124,6 +13836,104 @@ MonoBehaviour:
   victoryPanel: {fileID: 160367422}
   godWrathReasonText: {fileID: 0}
   pauseOnFinish: 1
+  logEvents: 1
+--- !u!114 &592309417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592309414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0312252e72dabf344b585c2dd5128765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisAngerDirector
+  initialWaveSpawner: {fileID: 1891282666}
+  autoRegisterOpeningEnemies: 1
+  spawnOpeningWaveIfNeeded: 0
+  initializationFrames: 2
+  logEvents: 1
+  countDestroyedOriginalsAsDefeated: 1
+  verifyIntervalSeconds: 0.5
+  logRemainingOnThreshold: 1
+  originalEnemyCount: 0
+  originalDefeated: 0
+  trackingReady: 0
+  halfwayReached: 0
+  maximumReached: 0
+  remainingOriginals: []
+--- !u!114 &592309418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592309414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6c640d4664f9a42bc813f1d7da4295, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisChaosDirector
+  angerDirector: {fileID: 592309417}
+  victoryDirector: {fileID: 1099010992}
+  shadowPrefab: {fileID: -8182295597270296814, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+  spawnPoints:
+  - {fileID: 587350428}
+  - {fileID: 989232868}
+  - {fileID: 787870111}
+  - {fileID: 1216618956}
+  - {fileID: 788974964}
+  - {fileID: 1199209903}
+  - {fileID: 2116224668}
+  - {fileID: 1577532485}
+  - {fileID: 1316281375}
+  - {fileID: 8862950}
+  spawnedParent: {fileID: 196311583}
+  totalReinforcements: 6
+  secondsBetweenSpawns: 2
+  navMeshSearchRadius: 6
+  maxSpawnAttemptsPerEnemy: 12
+  halfwaySpeedMultiplier: 1.12
+  halfwayDamageMultiplier: 1.1
+  halfwayAttackRateMultiplier: 1.1
+  finalSpeedMultiplier: 1.35
+  finalDamageMultiplier: 1.4
+  finalAttackRateMultiplier: 1.25
+  extraProtectionLayer: 0
+  currentPhase: 0
+  reinforcementSpawned: 0
+  reinforcementWaveComplete: 0
+  logEvents: 1
+--- !u!114 &592309419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592309414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdad4f1544bacc9459bd8706e8313e36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisBossPhaseDirector
+  angerDirector: {fileID: 592309417}
+  wrathRegistry: {fileID: 557820529}
+  chaosDirector: {fileID: 592309418}
+  onlySelectConfiguredWraths: 1
+  warnIfFewerThanThreeImitations: 1
+  excludedImitations: 
+  phaseAnnouncement: {fileID: 1040146121}
+  announcementSeconds: 3.5
+  onFirstImitation:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinalChaos:
+    m_PersistentCalls:
+      m_Calls: []
+  currentPhase: 0
+  chosenImitations: 
+  erisWrathRegistered: 0
   logEvents: 1
 --- !u!1 &596166050
 GameObject:
@@ -15979,6 +16789,104 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 701364020}
   m_CullTransparentMesh: 1
+--- !u!1 &729269427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 729269428}
+  - component: {fileID: 729269429}
+  m_Layer: 0
+  m_Name: Zeus
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &729269428
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729269427}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2114518848}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &729269429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729269427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 1
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs:
+  - {fileID: 4287628008095418614, guid: 12705ac7bde151e489ac43a2597d618a, type: 3}
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 3.5
+  spawnOnActivation: 2
+  maximumSimultaneousHazards: 6
+  automaticCleanupSeconds: 8
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2114518849}
+        m_TargetAssemblyTypeName: ErisZeusArenaWrath, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2114518849}
+        m_TargetAssemblyTypeName: ErisZeusArenaWrath, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1 &732763774
 GameObject:
   m_ObjectHideFlags: 0
@@ -18335,6 +19243,68 @@ MonoBehaviour:
   maximumFlashInterval: 12
   flashExposureMultiplier: 2
   flashLightMultiplier: 2.5
+--- !u!1 &787870110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 787870111}
+  m_Layer: 0
+  m_Name: ErisSpawn03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &787870111
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787870110}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.2, y: 1.84, z: -12.03}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &788974963
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 788974964}
+  m_Layer: 0
+  m_Name: ErisSpawn05
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &788974964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788974963}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.8, y: 1.84, z: -17}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &804644634
 GameObject:
   m_ObjectHideFlags: 0
@@ -18768,6 +19738,77 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 864478850}
   m_CullTransparentMesh: 1
+--- !u!1 &864928663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 864928664}
+  - component: {fileID: 864928665}
+  m_Layer: 0
+  m_Name: ArtemisAttackController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &864928664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864928663}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2110079805}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &864928665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864928663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc6343be1874f945afaab3494e402ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisTargetedWrathController
+  god: 1
+  hadesHandPrefab: {fileID: 0}
+  artemisArrowPrefab: {fileID: 7284295209641233811, guid: ce1f0a3f954ef9a4f9f5c46538dd3823, type: 3}
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  spawnedParent: {fileID: 0}
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 60
+  placementAttempts: 30
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnHeightOffset: 0.1
+  secondsBetweenAttacks: 4.5
+  attacksOnActivation: 1
+  maximumSimultaneousAttacks: 3
+  testWrathOnStart: 0
+  nearPlayerChance: 0.7
+  nearPlayerDistance: {x: 2, y: 9}
+  minimumDistanceFromPlayer: 1.5
+  allowFatalHadesGrab: 0
+  arrowsTrackPlayer: 1
+  fatalArrowEvery: 3
+  logSpawns: 0
+  wrathActive: 0
 --- !u!1 &866766181
 GameObject:
   m_ObjectHideFlags: 0
@@ -19084,7 +20125,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 10, y: 16}
+  m_AnchoredPosition: {x: 10, y: 41.4}
   m_SizeDelta: {x: 200, y: 65}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &895586115
@@ -19173,7 +20214,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -111.68396, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -19607,6 +20648,37 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!1 &989232867
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 989232868}
+  m_Layer: 0
+  m_Name: ErisSpawn02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &989232868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989232867}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.44, y: 1.84, z: 8.11}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1004519649
 GameObject:
   m_ObjectHideFlags: 0
@@ -20263,7 +21335,7 @@ GameObject:
   - component: {fileID: 1055963778}
   - component: {fileID: 1055963777}
   m_Layer: 5
-  m_Name: DemeterPercentText
+  m_Name: EnemiesDefeated
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20525,6 +21597,104 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1064338191}
   m_CullTransparentMesh: 1
+--- !u!1 &1081322935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1081322936}
+  - component: {fileID: 1081322937}
+  m_Layer: 0
+  m_Name: Hades
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1081322936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081322935}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 278482462}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1081322937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081322935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 3
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs:
+  - {fileID: 653133275369896093, guid: f468fc81057f4a443a01466f34442949, type: 3}
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 278482463}
+        m_TargetAssemblyTypeName: ErisHadesGraveyardController, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 278482463}
+        m_TargetAssemblyTypeName: ErisHadesGraveyardController, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1 &1091280974
 GameObject:
   m_ObjectHideFlags: 0
@@ -20678,7 +21848,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1099010991
 Transform:
   m_ObjectHideFlags: 0
@@ -20701,13 +21871,34 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1099010990}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ca6cf060b8dae64993b77774d91b508, type: 3}
+  m_Script: {fileID: 11500000, guid: 5fbb81c0b68f82c42a9b7836dcb7304e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelVictory
-  victoryPanel: {fileID: 0}
-  checkEverySeconds: 0.5
+  m_EditorClassIdentifier: Assembly-CSharp::ErisVictoryDirector
+  angerDirector: {fileID: 592309417}
+  reinforcementsComplete: 0
+  requireMaximumAnger: 1
+  requireFinalWrathStarted: 1
+  onVictory:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 592309416}
+        m_TargetAssemblyTypeName: EnvironmentWrathDirector, Assembly-CSharp
+        m_MethodName: Win
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  enemiesRemaining: 0
+  finalWrathStarted: 0
+  battleFinished: 0
+  playerDefeated: 0
 --- !u!4 &1152264700 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6588834180106705634, guid: cc06c317728dd874881773b8e0b4f1c1, type: 3}
@@ -20834,6 +22025,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160472803}
   m_CullTransparentMesh: 1
+--- !u!1 &1199209902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1199209903}
+  m_Layer: 0
+  m_Name: ErisSpawn06
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1199209903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199209902}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13, y: 1.84, z: -17.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1214299256
 GameObject:
   m_ObjectHideFlags: 0
@@ -20864,6 +22086,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 422114016}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1216618955
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1216618956}
+  m_Layer: 0
+  m_Name: ErisSpawn04
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1216618956
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216618955}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.2, y: 1.84, z: -3.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1224135076
 GameObject:
@@ -20899,7 +22152,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -53.00003, y: -18}
+  m_AnchoredPosition: {x: -53.00003, y: 10.7}
   m_SizeDelta: {x: 75, y: 30}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1224135078
@@ -21355,6 +22608,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1238429110
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8182295597270296814, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1714861631}
+    - target: {fileID: 2023493600845295901, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_Name
+      value: ErisShadowVoid
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 15.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.52042
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241754727012269085, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9118163621828064838, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+      propertyPath: shellOpacity
+      value: 0.58
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+--- !u!114 &1238429111 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -8182295597270296814, guid: 8650f36b6c826074eb8e411bc435d7f0, type: 3}
+  m_PrefabInstance: {fileID: 1238429110}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f26ea15f66f370b4686ac3c754bea573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisShadowHunter
 --- !u!1 &1245801712
 GameObject:
   m_ObjectHideFlags: 0
@@ -23728,6 +25057,47 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1261266218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1261266219}
+  m_Layer: 0
+  m_Name: Spawns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1261266219
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261266218}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 587350428}
+  - {fileID: 989232868}
+  - {fileID: 787870111}
+  - {fileID: 1216618956}
+  - {fileID: 788974964}
+  - {fileID: 1199209903}
+  - {fileID: 2116224668}
+  - {fileID: 1577532485}
+  - {fileID: 1316281375}
+  - {fileID: 8862950}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1282516055
 GameObject:
   m_ObjectHideFlags: 0
@@ -23865,6 +25235,103 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1282516055}
   m_CullTransparentMesh: 1
+--- !u!1 &1298714105
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1298714106}
+  - component: {fileID: 1298714107}
+  m_Layer: 0
+  m_Name: Athena
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1298714106
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298714105}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 29370290}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1298714107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298714105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 5
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs: []
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 29370291}
+        m_TargetAssemblyTypeName: ErisAthenaCeiling, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 29370291}
+        m_TargetAssemblyTypeName: ErisAthenaCeiling, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1 &1302255734
 GameObject:
   m_ObjectHideFlags: 0
@@ -24244,6 +25711,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1306003101}
   m_CullTransparentMesh: 1
+--- !u!1 &1316281374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1316281375}
+  m_Layer: 0
+  m_Name: ErisSpawn09
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1316281375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316281374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.9, y: 1.84, z: -4.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1322958360
 GameObject:
   m_ObjectHideFlags: 0
@@ -27894,7 +29392,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: d89ce2f9c5ee1ca418bd5da056d4b03d, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 8c60eb78391f4e94ea8724f46aed3450, type: 2}
   m_BuildHeightMesh: 1
 --- !u!4 &1515047791
 Transform:
@@ -27905,11 +29403,11 @@ Transform:
   m_GameObject: {fileID: 1515047789}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.90119, y: 0.77, z: -0.65731}
+  m_LocalPosition: {x: 0, y: 0.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 119436599}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1526319189
 GameObject:
@@ -28322,6 +29820,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1573596319}
   m_CullTransparentMesh: 1
+--- !u!1 &1577532484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1577532485}
+  m_Layer: 0
+  m_Name: ErisSpawn08
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1577532485
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577532484}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.6, y: 1.84, z: -3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1593520170
 GameObject:
   m_ObjectHideFlags: 0
@@ -28421,14 +29950,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1601072992}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5.19, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.90119, y: 5.19, z: 0.65731}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 100354136}
   - {fileID: 128820619}
-  m_Father: {fileID: 119436599}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1610382027
 GameObject:
@@ -28674,7 +30203,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FOREST RESTORED!
+  m_text: DISCORD DEFEATED!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -28803,6 +30332,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deea0f6ab8487ca468ce99827ad606db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementalAbilityController
+--- !u!114 &1714861638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5564210269299555138, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+  m_PrefabInstance: {fileID: 8560594564453106492}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08609579437a1544993ad3d67c7fe9db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallMotor
 --- !u!1 &1736250098
 GameObject:
   m_ObjectHideFlags: 0
@@ -28973,6 +30513,7 @@ RectTransform:
   - {fileID: 1552182041}
   - {fileID: 2100890285}
   - {fileID: 1226141235}
+  - {fileID: 1746163815}
   - {fileID: 1055963776}
   - {fileID: 2118908642}
   m_Father: {fileID: 1782765915}
@@ -29293,6 +30834,143 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1742397576}
+  m_CullTransparentMesh: 1
+--- !u!1 &1746163814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1746163815}
+  - component: {fileID: 1746163817}
+  - component: {fileID: 1746163816}
+  m_Layer: 5
+  m_Name: DemeterDescriptionText (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1746163815
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746163814}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1738277302}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 10, y: -128.7}
+  m_SizeDelta: {x: 270, y: 45}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1746163816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746163814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: The forest is peaceful.
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4289069017
+  m_fontColor: {r: 0.8507775, g: 1, b: 0.64705884, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 21.6
+  m_fontSizeBase: 21.6
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 2
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1746163817
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746163814}
   m_CullTransparentMesh: 1
 --- !u!1 &1748993535
 GameObject:
@@ -29692,8 +31370,9 @@ GameObject:
   - component: {fileID: 1782765914}
   - component: {fileID: 1782765913}
   - component: {fileID: 1782765912}
-  - component: {fileID: 1782765916}
   - component: {fileID: 1782765917}
+  - component: {fileID: 1782765918}
+  - component: {fileID: 1782765919}
   m_Layer: 5
   m_Name: GHUD
   m_TagString: Untagged
@@ -29791,36 +31470,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &1782765916
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1782765911}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efc91723e65deef46bd680cec369f958, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ForestHUDV2
-  director: {fileID: 0}
-  sourcesBarFill: {fileID: 809734657}
-  sourcesCountText: {fileID: 1224135078}
-  emotionBarFill: {fileID: 636628315}
-  demeterMoodText: {fileID: 2100890286}
-  demeterPercentText: {fileID: 1055963777}
-  demeterDescriptionText: {fileID: 1226141236}
-  sourcesDepletedPanel: {fileID: 701364020}
-  voidDeathPanel: {fileID: 603284520}
-  godWrathPanel: {fileID: 698867961}
-  victoryPanel: {fileID: 160367422}
-  sourcesDefeatText: {fileID: 1008568847}
-  voidDefeatText: {fileID: 17117986}
-  wrathDefeatText: {fileID: 848842243}
-  calmColor: {r: 0.55, g: 0.85, b: 0.65, a: 1}
-  uneasyColor: {r: 0.95, g: 0.8, b: 0.35, a: 1}
-  angryColor: {r: 0.95, g: 0.5, b: 0.3, a: 1}
-  wrathColor: {r: 0.9, g: 0.25, b: 0.4, a: 1}
 --- !u!114 &1782765917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29840,16 +31489,16 @@ MonoBehaviour:
   levelDirector: {fileID: 592309416}
   autoFindLevelDirector: 1
   forestDirector: {fileID: 0}
-  godWrathController: {fileID: 1891282665}
-  levelDisplayName: REALM OF HADES
-  godName: APOLLO
+  godWrathController: {fileID: 0}
+  levelDisplayName: REALM OF Eris
+  godName: Eris
   useDirectorLevelName: 1
-  useControllerGodName: 1
+  useControllerGodName: 0
   levelTitleText: {fileID: 2110471035}
-  godEmotionTitleText: {fileID: 1552182042}
-  godEmotionStatusText: {fileID: 2100890286}
-  godEmotionFill: {fileID: 636628315}
-  godEmotionPercentText: {fileID: 1055963777}
+  godEmotionTitleText: {fileID: 0}
+  godEmotionStatusText: {fileID: 0}
+  godEmotionFill: {fileID: 0}
+  godEmotionPercentText: {fileID: 0}
   currentElementText: {fileID: 1742397578}
   healthText: {fileID: 295359016}
   healthFill: {fileID: 1245801714}
@@ -29861,7 +31510,7 @@ MonoBehaviour:
   weatherText: {fileID: 228919675}
   timerText: {fileID: 895586115}
   sourcesText: {fileID: 1224135078}
-  voidsText: {fileID: 94017420}
+  voidsText: {fileID: 0}
   demeterWarningGroup: {fileID: 1304198930}
   demeterWarningText: {fileID: 1040146121}
   demeterWarningMessage: APOLLO'S WRATH HAS AWAKENED!
@@ -29869,6 +31518,47 @@ MonoBehaviour:
   autoFindPlayer: 1
   detectWrathFromDirector: 0
   refreshInterval: 0.2
+--- !u!114 &1782765918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782765911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98bd1b9cefbc5c24dbe1270ff5d42082, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisAngerHUD
+  director: {fileID: 592309417}
+  emotionFill: {fileID: 636628315}
+  emotionLabel: {fileID: 2100890286}
+  percentageText: {fileID: 1055963777}
+  enemiesDefeatedText: {fileID: 1746163816}
+  descriptionText: {fileID: 1226141236}
+  amusedColor: {r: 0.46, g: 0.36, b: 0.58, a: 1}
+  delightedColor: {r: 0.7, g: 0.31, b: 0.71, a: 1}
+  ecstaticColor: {r: 0.95, g: 0.23, b: 0.49, a: 1}
+  animationSpeed: 4
+--- !u!114 &1782765919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782765911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4af572fff88cf409ebbb6568194d6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisActiveWrathsHUD
+  wrathRegistry: {fileID: 557820529}
+  activeWrathsText: {fileID: 94017420}
+  heading: ACTIVE GOD WRATHS
+  noWrathsLabel: NONE
+  showEris: 1
+  eachGodOnNewLine: 0
+  updateInterval: 0.2
 --- !u!1 &1784040560
 GameObject:
   m_ObjectHideFlags: 0
@@ -32574,6 +34264,37 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1829199284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1829199285}
+  m_Layer: 0
+  m_Name: ArenaCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1829199285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829199284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1843456168
 GameObject:
   m_ObjectHideFlags: 0
@@ -32830,7 +34551,7 @@ GameObject:
   - component: {fileID: 1891282665}
   - component: {fileID: 1891282666}
   m_Layer: 0
-  m_Name: ApolloMeteorSystem
+  m_Name: ErisInitialWaveSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32863,7 +34584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9340918557a5ea844ae8e5e2f3fd4607, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GodWrathController
-  god: 6
+  god: 8
   customGodName: UNKNOWN GOD
   levelDirector: {fileID: 592309416}
   triggerFromSourceDepletion: 1
@@ -32881,9 +34602,9 @@ MonoBehaviour:
   onWrathStarted:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1891282666}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ApolloMeteorSpawner, Assembly-CSharp
-        m_MethodName: StartShower
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -32896,7 +34617,7 @@ MonoBehaviour:
   onWrathStopped:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1891282666}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ApolloMeteorSpawner, Assembly-CSharp
         m_MethodName: StopShower
         m_Mode: 1
@@ -32918,27 +34639,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 1891282662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af299845851bd2e4abbdff682fddfae2, type: 3}
+  m_Script: {fileID: 11500000, guid: 345b44955b3647b49b73d179ab90d979, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ApolloMeteorSpawner
-  meteorPrefab: {fileID: 8585482363139267131, guid: 26fb413d62437454aa973eac58e212bc, type: 3}
-  player: {fileID: 1714861631}
-  testSpawningImmediately: 0
-  meteorsPerBatch: 5
-  meteorStagger: 0.35
-  secondsBetweenBatches: 2
-  maximumBatches: 0
-  minimumDistanceFromPlayer: 1
-  maximumDistanceFromPlayer: 12
-  spreadTargets: 1
-  minimumTargetSpacing: 4
-  placementAttempts: 18
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 8
-  raycastHeight: 40
-  raycastDistance: 100
-  logBatches: 0
+  m_EditorClassIdentifier: Assembly-CSharp::ErisInitialWaveSpawner
+  shadowPrefab: {fileID: 1238429111}
+  spawnPoints:
+  - {fileID: 587350428}
+  - {fileID: 989232868}
+  - {fileID: 787870111}
+  - {fileID: 1216618956}
+  - {fileID: 788974964}
+  - {fileID: 1199209903}
+  - {fileID: 2116224668}
+  - {fileID: 1577532485}
+  - {fileID: 1316281375}
+  - {fileID: 8862950}
+  spawnedParent: {fileID: 196311583}
+  initialEnemyCount: 10
+  navMeshSearchRadius: 6
+  spawnOnStart: 1
+  initialCount: 0
+  initialDefeated: 0
 --- !u!1 &1896845857
 GameObject:
   m_ObjectHideFlags: 0
@@ -33366,6 +35087,78 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1907117743}
   m_CullTransparentMesh: 1
+--- !u!1 &1947808329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1947808330}
+  - component: {fileID: 1947808331}
+  m_Layer: 0
+  m_Name: Eris
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1947808330
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947808329}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1947808331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947808329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 8
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs: []
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  active: 0
 --- !u!1 &1949420043
 GameObject:
   m_ObjectHideFlags: 0
@@ -35743,6 +37536,128 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1952386206}
   m_CullTransparentMesh: 1
+--- !u!1 &1952743124
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1952743125}
+  - component: {fileID: 1952743126}
+  m_Layer: 0
+  m_Name: Nyx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1952743125
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952743124}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 168506054}
+  - {fileID: 2120699953}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1952743126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952743124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 7
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs: []
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 168506055}
+        m_TargetAssemblyTypeName: ErisNyxArenaDarkness, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2120699954}
+        m_TargetAssemblyTypeName: NyxShadowSystem, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 168506055}
+        m_TargetAssemblyTypeName: ErisNyxArenaDarkness, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2120699954}
+        m_TargetAssemblyTypeName: NyxShadowSystem, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1 &1958784585
 GameObject:
   m_ObjectHideFlags: 0
@@ -36206,6 +38121,187 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2065205738}
   m_CullTransparentMesh: 1
+--- !u!1 &2088549954
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2088549955}
+  - component: {fileID: 2088549956}
+  m_Layer: 0
+  m_Name: Demeter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2088549955
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088549954}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2088549956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088549954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 0
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs:
+  - {fileID: 7437201860916469094, guid: 6220f340a76c8e745abfb90ff6eccadf, type: 3}
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  active: 0
+--- !u!1 &2094387450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094387451}
+  - component: {fileID: 2094387452}
+  m_Layer: 0
+  m_Name: DionysusWrathController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2094387451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094387450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 589570405}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2094387452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094387450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31888da64ba45ef43a8482bc3e4dae86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DionysusWrathController
+  playerMotor: {fileID: 1714861638}
+  levelDirector: {fileID: 0}
+  drunkManager: {fileID: 0}
+  warningText: {fileID: 1040146121}
+  automaticallyFollowDirector: 0
+  testWrathOnStart: 0
+  wrathActive: 0
+  minimumToxicityOnWrath: 60
+  triggerWrathFromToxicity: 1
+  toxicityWrathThreshold: 60
+  keepToxicityTriggeredWrathActive: 1
+  reverseControlsDuringWrath: 1
+  minSecondsBetweenReversals: 10
+  maxSecondsBetweenReversals: 16
+  reversedSeconds: 12
+  toxicityPerReversal: 3
+  cycleColors: 1
+  colorMoods:
+  - name: Wine Fever
+    filter: {r: 1, g: 0.4, b: 0.73, a: 1}
+    saturation: 80
+    contrast: 20
+    exposure: 0.05
+    hueShift: 10
+    holdSeconds: 5
+  - name: Bleached Memory
+    filter: {r: 0.8, g: 0.92, b: 1, a: 1}
+    saturation: -85
+    contrast: -30
+    exposure: 0.3
+    hueShift: -20
+    holdSeconds: 4
+  - name: Electric Vineyard
+    filter: {r: 0.65, g: 1, b: 0.5, a: 1}
+    saturation: 95
+    contrast: 32
+    exposure: -0.05
+    hueShift: 85
+    holdSeconds: 5
+  - name: Royal Delirium
+    filter: {r: 0.66, g: 0.45, b: 1, a: 1}
+    saturation: 55
+    contrast: 15
+    exposure: -0.15
+    hueShift: -65
+    holdSeconds: 6
+  - name: Sunset Mirage
+    filter: {r: 1, g: 0.65, b: 0.34, a: 1}
+    saturation: 30
+    contrast: -5
+    exposure: 0.25
+    hueShift: 40
+    holdSeconds: 5
+  fadeSeconds: 2.5
+  colorVolumeWeight: 1
+  toxicityPerColorChange: 2
+  volumePriority: 200
+  volumeLayer: 0
+  chooseRandomMood: 1
+  warningLeadSeconds: 0.45
+  warningHoldSeconds: 1.7
+  logEvents: 0
+  activeColorMood: None
+  startedByToxicity: 0
 --- !u!1 &2100890284
 GameObject:
   m_ObjectHideFlags: 0
@@ -36343,6 +38439,104 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100890284}
   m_CullTransparentMesh: 1
+--- !u!1 &2110079804
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2110079805}
+  - component: {fileID: 2110079806}
+  m_Layer: 0
+  m_Name: Artemis
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2110079805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110079804}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 864928664}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2110079806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110079804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 4
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs:
+  - {fileID: 6123122926084044768, guid: ce1f0a3f954ef9a4f9f5c46538dd3823, type: 3}
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 864928665}
+        m_TargetAssemblyTypeName: ErisTargetedWrathController, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 864928665}
+        m_TargetAssemblyTypeName: ErisTargetedWrathController, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1 &2110471033
 GameObject:
   m_ObjectHideFlags: 0
@@ -36480,6 +38674,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110471033}
   m_CullTransparentMesh: 1
+--- !u!1 &2114518847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2114518848}
+  - component: {fileID: 2114518849}
+  m_Layer: 0
+  m_Name: ZeusLightningController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2114518848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114518847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 729269428}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2114518849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114518847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76fec8620a55aa240ae3d85bc47c967a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisZeusArenaWrath
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  arenaHalfExtents: {x: 32, y: 32}
+  raycastHeight: 70
+  placementAttempts: 35
+  groundOffset: 0.12
+  secondsBetweenVolleys: 5
+  strikesPerVolley: 3
+  maximumLiveStrikes: 6
+  targetPlayerChance: 0.55
+  targetSpread: 6
+  minSpacingFromPlayer: 1.5
+  warningSeconds: 1.6
+  boltVisibleSeconds: 0.35
+  impactRadius: 2.7
+  damage: 15
+  boltHeight: 19
+  boltSegments: 10
+  boltWidth: 0.38
+  boltJitter: 1.8
+  warningColor: {r: 1, g: 0.86, b: 0.22, a: 0.88}
+  lightningColor: {r: 0.62, g: 0.83, b: 1, a: 1}
+  addFlashLight: 1
+  flashIntensity: 9
+  flashRange: 15
+  testWrathOnStart: 0
+  logSpawns: 1
+  wrathActive: 0
+  strikesCreated: 0
 --- !u!1 &2115885719
 GameObject:
   m_ObjectHideFlags: 0
@@ -36617,6 +38887,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2115885719}
   m_CullTransparentMesh: 1
+--- !u!1 &2116224667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2116224668}
+  m_Layer: 0
+  m_Name: ErisSpawn07
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2116224668
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116224667}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.2, y: 1.84, z: 15.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1261266219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2118908641
 GameObject:
   m_ObjectHideFlags: 0
@@ -36693,6 +38994,89 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118908641}
   m_CullTransparentMesh: 1
+--- !u!1 &2120699952
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2120699953}
+  - component: {fileID: 2120699954}
+  m_Layer: 0
+  m_Name: NyxHazardController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2120699953
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120699952}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1952743125}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2120699954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120699952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2abcd52ac9007d245b6a6d034d5d7959, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NyxShadowSystem
+  holePrefab: {fileID: 6471154539364548853, guid: b7589150cf9614644922c4a3ce4a1f0c, type: 3}
+  pendulumPrefab: {fileID: 8314707407987733407, guid: 947ddc336e75be14e96e5411619ca876, type: 3}
+  player: {fileID: 1714861631}
+  spawnedHazardsParent: {fileID: 0}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  spawnAreaXZ: {x: 70, y: 70}
+  areaCenter: {fileID: 0}
+  raycastHeight: 150
+  minDistanceFromPlayer: 6
+  minDistanceBetweenHazards: 5
+  placementAttempts: 50
+  testWrathOnStart: 0
+  initialDelay: 0.5
+  holeInterval: 8
+  pendulumInterval: 12
+  maxHoles: 14
+  maxPendulums: 13
+  initialHoles: 2
+  initialPendulums: 10
+  holesPerWave: 1
+  pendulumsPerWave: 3
+  maximumActiveHoles: 6
+  maximumActivePendulums: 9
+  holeLifetimeSeconds: 24
+  pendulumLifetimeSeconds: 25
+  gapBetweenBurstSpawns: 0.12
+  pendulumPivotHeight: 6
+  randomPendulumOrientation: 1
+  addGlowingHoleFX: 1
+  holeGlowColor: {r: 0.6, g: 0.36, b: 1, a: 1}
+  holeGlowRadius: 0.8
+  holeGlowLightIntensity: 5
+  holeGlowLightRange: 5
+  wrathActive: 0
+  holesSpawned: 0
+  pendulumsSpawned: 0
+  logSpawns: 1
 --- !u!1 &2123849469
 GameObject:
   m_ObjectHideFlags: 0
@@ -36861,6 +39245,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2145940132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2145940133}
+  - component: {fileID: 2145940134}
+  m_Layer: 0
+  m_Name: Apollo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2145940133
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145940132}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 82436693}
+  m_Father: {fileID: 557820528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2145940134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145940132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0a28245a2f6844483fdfa022d06fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ErisArenaWrath
+  god: 6
+  arenaCenter: {fileID: 1829199285}
+  player: {fileID: 1714861631}
+  hazardParent: {fileID: 0}
+  hazardPrefabs: []
+  spawnMarkers: []
+  chooseRandomPositions: 1
+  arenaHalfExtents: {x: 32, y: 32}
+  arenaGroundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  raycastHeight: 70
+  minimumDistanceFromPlayer: 4
+  spawnHeightOffset: 0.12
+  requireNavMesh: 1
+  navMeshSampleRadius: 2
+  spawnEverySeconds: 5
+  spawnOnActivation: 1
+  maximumSimultaneousHazards: 5
+  automaticCleanupSeconds: 16
+  stopAndRemoveHazardsOnDisable: 1
+  onWrathBegin:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 82436694}
+        m_TargetAssemblyTypeName: ErisApolloMeteorWrath, Assembly-CSharp
+        m_MethodName: BeginWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 82436694}
+        m_TargetAssemblyTypeName: ErisApolloMeteorWrath, Assembly-CSharp
+        m_MethodName: StopWrath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  active: 0
 --- !u!1001 &887137866682002633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37508,6 +39989,22 @@ PrefabInstance:
       propertyPath: blessingStatusText
       value: 
       objectReference: {fileID: 1573596321}
+    - target: {fileID: 5564210269299555138, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+      propertyPath: jumpCooldown
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564210269299555138, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+      propertyPath: jumpWithSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564210269299555138, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+      propertyPath: minimumGroundNormalY
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564210269299555138, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+      propertyPath: jumpGroundMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8228465106406001650, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15.46
@@ -37583,8 +40080,13 @@ SceneRoots:
   - {fileID: 1352253434}
   - {fileID: 1846949912}
   - {fileID: 2141092350}
+  - {fileID: 1515047791}
   - {fileID: 119436599}
   - {fileID: 1332902935}
+  - {fileID: 1601072993}
   - {fileID: 1610382028}
   - {fileID: 274304067}
   - {fileID: 1229748010}
+  - {fileID: 1238429110}
+  - {fileID: 1261266219}
+  - {fileID: 196311583}

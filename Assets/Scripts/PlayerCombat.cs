@@ -19,7 +19,16 @@ public class PlayerCombat : MonoBehaviour
     [Header("Elemental attacks")]
     public float skillDamage = 25f, ultimateDamage = 58f;
     public float skillCooldown = 5f, hitCooldown = .65f, spinCooldown = 1.3f, slamCooldown = 2.5f;
-    [Header("Lunge")]
+    [Header("Heavy Charge (J)")]
+    [Tooltip("Short preparation before a grounded horizontal charge.")]
+    [Min(0f)] public float chargeWindup = 0.18f;
+    [Min(0.1f)] public float chargeSpeed = 15f;
+    [Min(0.05f)] public float chargeDuration = 0.32f;
+    [Min(1f)] public float chargeDamageMultiplier = 1.35f;
+    [Tooltip("Charge travels horizontally. If on a ramp, physics controls the vertical motion.")]
+    public bool stopChargeOnEnemyHit = true;
+
+    [Header("Legacy Lunge / Targeting (kept for Inspector compatibility)")]
     public float lockOnRange = 9f;
     public float lungeSpeed = 17f;
     public float lungeDuration = .23f;
@@ -122,31 +131,63 @@ public class PlayerCombat : MonoBehaviour
         }
         return best;
     }
+    // J: heavy horizontal charge. Does not add upward velocity or trigger the jump.
+    // The method name remains LungeHit so existing elemental-skill calls keep working.
     IEnumerator LungeHit()
     {
         busy = true;
         EnemyLayers target = NearestEnemy(lockOnRange);
-        Vector3 direction = target != null ? target.transform.position - transform.position : FlatForward();
-        direction.y = 0; direction = direction.sqrMagnitude > .001f ? direction.normalized : FlatForward();
-        combatCamera?.AttackBeat(.8f);
-        AttackFeedback?.Invoke("HIT!");
-        bool connected = false;
-        float elapsed = 0;
-        while (elapsed < lungeDuration)
+        Vector3 direction = target != null
+            ? target.transform.position - transform.position
+            : FlatForward();
+        direction.y = 0f;
+        direction = direction.sqrMagnitude > 0.001f
+            ? direction.normalized : FlatForward();
+
+        AttackFeedback?.Invoke("CHARGING!");
+        if (chargeWindup > 0f)
+            yield return new WaitForSeconds(chargeWindup);
+
+        if (rb == null || rb.isKinematic)
         {
-            elapsed += Time.fixedDeltaTime;
-            Vector3 v = rb.linearVelocity;
-            rb.linearVelocity = new Vector3(direction.x * lungeSpeed, v.y, direction.z * lungeSpeed);
+            busy = false;
+            yield break;
+        }
+
+        combatCamera?.AttackBeat(0.6f);
+        AttackFeedback?.Invoke("HEAVY CHARGE!");
+
+        bool connected = false;
+        float elapsed = 0f;
+        while (elapsed < chargeDuration && rb != null && !rb.isKinematic)
+        {
+            // Update horizontal momentum only. Never jump as part of J.
+            Vector3 velocity = rb.linearVelocity;
+            rb.linearVelocity = new Vector3(
+                direction.x * chargeSpeed,
+                velocity.y,
+                direction.z * chargeSpeed);
+
             if (!connected)
             {
-                Vector3 center = transform.position + direction * 1f;
-                connected = Strike(center, collisionDamageRadius, hitDamage, false, direction, hitStaggerSeconds);
-                if (connected) { combatCamera?.Shake(.2f, .15f); break; }
+                Vector3 hitCenter = transform.position + direction * 1.05f;
+                connected = Strike(hitCenter, collisionDamageRadius,
+                    hitDamage * chargeDamageMultiplier, false,
+                    direction, hitStaggerSeconds);
+                if (connected)
+                {
+                    combatCamera?.Shake(0.18f, 0.15f);
+                    if (stopChargeOnEnemyHit) break;
+                }
             }
+
             yield return new WaitForFixedUpdate();
+            elapsed += Time.fixedDeltaTime;
         }
+
         busy = false;
     }
+
     IEnumerator Slam()
     {
         busy = true;
