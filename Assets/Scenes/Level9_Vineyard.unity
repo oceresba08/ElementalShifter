@@ -13410,6 +13410,10 @@ MonoBehaviour:
   automaticallyFollowDirector: 1
   testWrathOnStart: 0
   wrathActive: 0
+  minimumToxicityOnWrath: 60
+  triggerWrathFromToxicity: 1
+  toxicityWrathThreshold: 60
+  keepToxicityTriggeredWrathActive: 1
   reverseControlsDuringWrath: 1
   minSecondsBetweenReversals: 6
   maxSecondsBetweenReversals: 11
@@ -13427,6 +13431,7 @@ MonoBehaviour:
   warningHoldSeconds: 1.5
   logEvents: 1
   activeColorMood: None
+  startedByToxicity: 0
 --- !u!1 &596166050
 GameObject:
   m_ObjectHideFlags: 0
@@ -21239,7 +21244,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 0cc37729eb1d574479135bc12bd6c92a, type: 2}
+  sharedProfile: {fileID: 11400000, guid: f969a0456a40d334289a0a51fc6031b9, type: 2}
 --- !u!4 &1151230100
 Transform:
   m_ObjectHideFlags: 0
