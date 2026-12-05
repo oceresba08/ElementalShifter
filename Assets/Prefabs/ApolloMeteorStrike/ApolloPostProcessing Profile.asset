@@ -30,7 +30,7 @@ MonoBehaviour:
     m_Value: 10
   tint:
     m_OverrideState: 1
-    m_Value: {r: 0.9348522, g: 0.9495529, b: 0.9811321, a: 1}
+    m_Value: {r: 0.94616705, g: 0.9198113, b: 1, a: 1}
   highQualityFiltering:
     m_OverrideState: 0
     m_Value: 0
@@ -90,7 +90,7 @@ MonoBehaviour:
   active: 1
   color:
     m_OverrideState: 1
-    m_Value: {r: 0.012815925, g: 0.031232953, b: 0.1509434, a: 1}
+    m_Value: {r: 0.92565626, g: 0.8820755, b: 1, a: 1}
   center:
     m_OverrideState: 0
     m_Value: {x: 0.5, y: 0.5}
@@ -141,7 +141,7 @@ MonoBehaviour:
     m_Value: 15
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.80396336, g: 0.8088558, b: 0.9433962, a: 1}
+    m_Value: {r: 0.87472254, g: 0.7971698, b: 1, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 0
