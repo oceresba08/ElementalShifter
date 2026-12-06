@@ -90,7 +90,7 @@ MonoBehaviour:
   active: 1
   color:
     m_OverrideState: 1
-    m_Value: {r: 0.012815925, g: 0.031232953, b: 0.1509434, a: 1}
+    m_Value: {r: 0.048059814, g: 0.07353915, b: 0.2264151, a: 1}
   center:
     m_OverrideState: 0
     m_Value: {x: 0.5, y: 0.5}
@@ -141,7 +141,7 @@ MonoBehaviour:
     m_Value: 15
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.66091126, g: 0.66797006, b: 0.8867924, a: 1}
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 0

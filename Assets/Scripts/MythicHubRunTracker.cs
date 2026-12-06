@@ -28,7 +28,6 @@ public class MythicHubRunTracker : MonoBehaviour
 
     float startedAt;
     bool finished;
-    string defeatReason = "";
     readonly Dictionary<ElementSource, Delegate> sourceHandlers = new Dictionary<ElementSource, Delegate>();
     EventInfo collectedEvent;
     // Each event delegate carries its source identity. This distinguishes an
@@ -46,31 +45,51 @@ public class MythicHubRunTracker : MonoBehaviour
     ForestWrathDirector forest;
     EnvironmentWrathDirector environment;
 
+    public static string LastDefeatReason { get; private set; } = "";
+    public static string LastDefeatGod { get; private set; } = "";
+
     void Start()
     {
+        LastDefeatReason = "";
+        LastDefeatGod = "";
         Time.timeScale = 1f;
-        startedAt = Time.time;
+        startedAt = Time.unscaledTime;
+        EnsurePauseMenu();
         collectedEvent = typeof(ElementSource).GetEvent("CollectedByPlayer", BindingFlags.Instance | BindingFlags.Public);
         if (collectedEvent == null)
             Debug.LogWarning("[THEMIS] ElementSource.CollectedByPlayer not found. Water-source-only challenge requires the optional ElementSource event hook (see README).", this);
         SubscribeSources();
         ScanVoids();
         player = FindFirstObjectByType<PlayerElements>();
-        if (player != null)
-        {
-            player.ElementChanged += OnElementChanged;
-            MythicArtifactEffects artifacts = player.GetComponent<MythicArtifactEffects>();
-            if (artifacts == null) artifacts = player.gameObject.AddComponent<MythicArtifactEffects>();
-            artifacts.catalog = catalog;
-            artifacts.ApplyOnce();
-        }
-        MythicInGamePauseMenu pause = GetComponent<MythicInGamePauseMenu>();
-        if (pause == null) pause = gameObject.AddComponent<MythicInGamePauseMenu>();
-        if (catalog != null) pause.ConfigureAudio(catalog.sharedAudioMixer);
+        if (player != null) player.ElementChanged += OnElementChanged;
         forest = FindFirstObjectByType<ForestWrathDirector>();
         if (forest != null) { forest.GameWon += ReportVictory; forest.GameLost += OnForestLost; forest.WrathBegan += NotifyWrathStarted; }
         environment = FindFirstObjectByType<EnvironmentWrathDirector>();
         if (environment != null) { environment.GameWon += ReportVictory; environment.GameLost += OnEnvironmentLost; }
+    }
+    void EnsurePauseMenu()
+    {
+        // Never add a duplicate or overwrite an already configured pause menu.
+        var existing = FindFirstObjectByType<MythicInGamePauseMenu>(FindObjectsInactive.Include);
+        if (existing != null)
+        {
+            if (!existing.isActiveAndEnabled)
+                Debug.LogWarning("[HUB] Existing pause menu is inactive or disabled. Enable it in the scene.", existing);
+            return;
+        }
+        // The tracker is the natural host, including for a menu that uses GetComponent.
+        var pause = gameObject.AddComponent<MythicInGamePauseMenu>();
+        // Support the catalog/tracker references if the installed version exposes them.
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        foreach (var field in pause.GetType().GetFields(flags))
+        {
+            if (field.IsInitOnly || field.IsLiteral) continue;
+            if (field.FieldType == typeof(MythicHubCatalog) && field.GetValue(pause) == null)
+                field.SetValue(pause, catalog);
+            if (field.FieldType == typeof(MythicHubRunTracker) && field.GetValue(pause) == null)
+                field.SetValue(pause, this);
+        }
+        Debug.Log("[HUB] Restored missing in-game pause menu component.", this);
     }
     void Update()
     {
@@ -138,8 +157,15 @@ public class MythicHubRunTracker : MonoBehaviour
         MythicHubSave.AdjustObols(amount); // bank immediately; do not lose collected coins on death.
     }
     public void ReportVictory() => CompleteRun(true);
-    public void ReportDefeat() => CompleteRun(false);
-    public void ReportDefeatWithReason(string reason) { defeatReason = reason; CompleteRun(false); }
+    public void ReportDefeat() => ReportDefeatWithReason("The trial ended.");
+    public void ReportDefeatWithReason(string reason)
+    {
+        if (finished) return;
+        LastDefeatReason = string.IsNullOrWhiteSpace(reason) ? "The trial ended." : reason;
+        var level = catalog != null ? catalog.Level(chapter) : null;
+        LastDefeatGod = level != null ? level.godName : "";
+        CompleteRun(false);
+    }
     void CompleteRun(bool won)
     {
         if (finished) return;
@@ -168,12 +194,12 @@ public class MythicHubRunTracker : MonoBehaviour
         {
             chapter = chapter,
             victory = won,
-            defeatReason = defeatReason,
             collectedObols = obolsCollected,
+            defeatReason = won ? "" : LastDefeatReason,
             clearReward = clear,
             challengeBonus = bonus,
             challengePenalty = penalty,
-            durationSeconds = Time.time - startedAt,
+            durationSeconds = Time.unscaledTime - startedAt,
             defeatedVoids = defeatedVoids,
             transformations = transformations,
             depletedSources = depletedSources,
@@ -181,13 +207,15 @@ public class MythicHubRunTracker : MonoBehaviour
             challengeSummary = report.Count == 0 ? "No Themis challenges accepted" : string.Join("\n", report)
         };
         MythicHubSession.showResults = true;
-        MythicHubSession.showEpilogue = won && chapter == 10 && !MythicHubSave.Data.epilogueSeen;
+        MythicHubSession.showEpilogue = won && chapter == 10;
         MythicHubSession.lastAcceptedRuleIds = new List<string>(MythicHubSession.acceptedRuleIds);
         MythicHubSession.acceptedRuleIds.Clear();
         if (logEvents) Debug.Log("[HUB] Run ended. Chapter " + chapter + ", won=" + won, this);
         if (returnToHubAfterResults)
         {
             Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneManager.LoadScene(catalog != null ? catalog.mainMenuScene : "MainMenu");
         }
     }
@@ -198,11 +226,7 @@ public class MythicHubRunTracker : MonoBehaviour
             case ThemisRuleKind.AvoidWaterSources: return collectedEvent != null && !waterSourceCollected;
             case ThemisRuleKind.SurviveGodsWrath: return witnessedWrath;
             case ThemisRuleKind.NoPlayerDamage: return !playerWasDamaged;
-            case ThemisRuleKind.FinishUnderSeconds: return (Time.time - startedAt) <= rule.timeLimitSeconds;
-            case ThemisRuleKind.CollectMinimumObols: return obolsCollected >= rule.targetCount;
-            case ThemisRuleKind.MaximumTransformations: return transformations <= rule.targetCount;
-            case ThemisRuleKind.MinimumVoidsDefeated: return defeatedVoids >= rule.targetCount;
-            case ThemisRuleKind.MaximumSourcesDepleted: return depletedSources <= rule.targetCount;
+            case ThemisRuleKind.FinishUnderSeconds: return (Time.unscaledTime - startedAt) <= rule.timeLimitSeconds;
             default: return false;
         }
     }

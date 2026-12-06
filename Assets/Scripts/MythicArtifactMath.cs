@@ -66,20 +66,26 @@ public static class MythicArtifactMath
                 sums[type] = existing + Mathf.Max(0f, roll.value);
             }
         }
-        if (count == 5 && sameGod && !string.IsNullOrWhiteSpace(god))
-        {
-            setBonus = catalog.FindSetBonus(god);
-            if (setBonus == null) setBonus = DefaultSetBonus(god);
-            if (setBonus != null)
-            {
-                var type = Normalize(setBonus.stat);
-                float existing; sums.TryGetValue(type, out existing);
-                sums[type] = existing + Mathf.Max(0f, setBonus.bonus);
-            }
-        }
-        // Cap across all gear; keeps the game beatable without runaway scaling.
+        // Limit individual gear totals before adding the fixed divine set reward.
         var keys = new List<MythicArtifactStat>(sums.Keys);
         foreach (var key in keys) sums[key] = Mathf.Min(.65f, sums[key]);
+        if (count == 5 && sameGod && !string.IsNullOrWhiteSpace(god))
+        {
+            var fixedStats = SetStats(god);
+            foreach (var pair in fixedStats)
+            {
+                float existing; sums.TryGetValue(pair.Key, out existing);
+                sums[pair.Key] = existing + pair.Value;
+            }
+            var primary = DefaultSetBonus(god);
+            setBonus = new MythicArtifactSetBonusDefinition
+            {
+                godName = god,
+                stat = primary.stat,
+                bonus = primary.bonus,
+                description = SetDescription(god)
+            };
+        }
         return sums;
     }
     public static float Value(Dictionary<MythicArtifactStat, float> stats, MythicArtifactStat type)
@@ -102,7 +108,55 @@ public static class MythicArtifactMath
                "JUMP   " + (jump * (1f + Value(sums, MythicArtifactStat.JumpStrength))).ToString("0.0") + "\n" +
                "SKILL    +" + (100f * Value(sums, MythicArtifactStat.SkillDamage)).ToString("0.0") + "%\n" +
                "ULT      +" + (100f * Value(sums, MythicArtifactStat.UltimateDamage)).ToString("0.0") + "%\n" +
+               "CHARGE  +" + (100f * Value(sums, MythicArtifactStat.HeavyCharge)).ToString("0.0") + "%\n" +
                (set != null ? "\n5/5 " + god + " SET\n" + set.description : "\nSET BONUS: equip 5 from one god");
+    }
+    // Call exactly once in the purchase/award creation path, BEFORE saving.
+    // Never call this on load, equip, preview, or existing inventory.
+    public static void RandomizeNewArtifact(MythicArtifactInstance copy)
+    {
+        if (copy == null || copy.rolls == null) return;
+        var pool = new List<MythicArtifactStat> {
+            MythicArtifactStat.Attack, MythicArtifactStat.MaxHP,
+            MythicArtifactStat.MovementSpeed, MythicArtifactStat.JumpStrength,
+            MythicArtifactStat.SkillDamage, MythicArtifactStat.UltimateDamage,
+            MythicArtifactStat.HeavyCharge
+        };
+        int index = 0;
+        foreach (var roll in copy.rolls)
+        {
+            if (roll == null) continue;
+            if (pool.Count == 0) break;
+            int pick = UnityEngine.Random.Range(0, pool.Count);
+            roll.stat = pool[pick]; pool.RemoveAt(pick);
+            roll.value = index == 0 ? UnityEngine.Random.Range(.08f, .12f) : UnityEngine.Random.Range(.02f, .05f);
+            index++;
+        }
+    }
+    public static Dictionary<MythicArtifactStat, float> SetStats(string god)
+    {
+        var primary = DefaultSetBonus(god ?? "");
+        var stats = new Dictionary<MythicArtifactStat, float> { { Normalize(primary.stat), primary.bonus } };
+        switch ((god ?? "").ToUpperInvariant())
+        {
+            case "DEMETER": stats[MythicArtifactStat.SkillDamage] = .12f; stats[MythicArtifactStat.Attack] = .08f; break;
+            case "ZEUS": stats[MythicArtifactStat.UltimateDamage] = .15f; stats[MythicArtifactStat.MovementSpeed] = .10f; break;
+            case "POSEIDON": stats[MythicArtifactStat.MaxHP] = .15f; stats[MythicArtifactStat.SkillDamage] = .12f; break;
+            case "HADES": stats[MythicArtifactStat.HeavyCharge] = .15f; stats[MythicArtifactStat.MaxHP] = .10f; break;
+            case "ARTEMIS": stats[MythicArtifactStat.Attack] = .12f; stats[MythicArtifactStat.SkillDamage] = .10f; break;
+            case "APOLLO": stats[MythicArtifactStat.SkillDamage] = .12f; stats[MythicArtifactStat.Attack] = .10f; break;
+            case "ATHENA": stats[MythicArtifactStat.HeavyCharge] = .15f; stats[MythicArtifactStat.Attack] = .08f; break;
+            case "NYX": stats[MythicArtifactStat.MovementSpeed] = .15f; stats[MythicArtifactStat.UltimateDamage] = .10f; break;
+            case "DIONYSUS": stats[MythicArtifactStat.MaxHP] = .15f; stats[MythicArtifactStat.UltimateDamage] = .12f; break;
+            case "ERIS": stats[MythicArtifactStat.Attack] = .15f; stats[MythicArtifactStat.SkillDamage] = .10f; break;
+        }
+        return stats;
+    }
+    public static string SetDescription(string god)
+    {
+        var lines = new List<string>();
+        foreach (var pair in SetStats(god)) lines.Add(Label(pair.Key) + " +" + (pair.Value * 100f).ToString("0") + "%");
+        return string.Join("\n", lines);
     }
     static MythicArtifactSetBonusDefinition DefaultSetBonus(string god)
     {

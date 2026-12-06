@@ -217,26 +217,25 @@ public static class MythicHubSave
             definitionId = definition.id,
             acquiredFrom = source
         };
-        float value = Mathf.Clamp(definition.bonus * UnityEngine.Random.Range(.72f, 1.65f), .012f, .30f);
-        value = Mathf.Round(value * 1000f) / 1000f;
-        copy.rolls.Add(new MythicArtifactRoll { stat = definition.stat, value = value });
+        // Every relic can roll any main or secondary stat, independently of its definition.
         var pool = new List<MythicArtifactStat> {
             MythicArtifactStat.Attack, MythicArtifactStat.MaxHP,
             MythicArtifactStat.MovementSpeed, MythicArtifactStat.JumpStrength,
             MythicArtifactStat.SkillDamage, MythicArtifactStat.UltimateDamage,
             MythicArtifactStat.HeavyCharge
         };
-        pool.Remove(definition.stat);
-        if (definition.stat == MythicArtifactStat.PhysicalDamage) pool.Remove(MythicArtifactStat.Attack);
-        int substatCount = UnityEngine.Random.value < .22f ? 3 : 2;
-        for (int i = 0; i < substatCount && pool.Count > 0; i++)
+        for (int i = 0; i < 3; i++)
         {
             int choice = UnityEngine.Random.Range(0, pool.Count);
-            MythicArtifactStat stat = pool[choice]; pool.RemoveAt(choice);
-            float subValue = Mathf.Round(UnityEngine.Random.Range(.014f, .058f) * 1000f) / 1000f;
-            copy.rolls.Add(new MythicArtifactRoll { stat = stat, value = subValue });
+            var stat = pool[choice];
+            pool.RemoveAt(choice);
+            float amount = i == 0 ? UnityEngine.Random.Range(.08f, .12f)
+                                  : UnityEngine.Random.Range(.02f, .05f);
+            amount = Mathf.Round(amount * 1000f) / 1000f;
+            copy.rolls.Add(new MythicArtifactRoll { stat = stat, value = amount });
         }
-        copy.rarity = value >= definition.bonus * 1.4f ? 5 : value >= definition.bonus * 1.15f ? 4 : 3;
+        float main = copy.rolls[0].value;
+        copy.rarity = main >= .115f ? 5 : main >= .10f ? 4 : 3;
         return copy;
     }
 
