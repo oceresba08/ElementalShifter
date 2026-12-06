@@ -1,0 +1,276 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5498bdd0d2614d46bd2b63c085b1bda, type: 3}
+  m_Name: Forest_Decor_Profile
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorProfile
+  groups:
+  - groupName: CanopyTrees
+    enabled: 1
+    kind: 0
+    placementMode: 0
+    count: 400
+    allowedZoneId: 
+    useClusters: 1
+    clusterCount: 10
+    clusterRadius: 25
+    maximumSlopeDegrees: 45.4
+    extraSpacing: 0.25
+    ambientElement: 2
+    elementalTouchChance: 0.446
+    touchElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    elementalParticlePrefab: {fileID: 4065387530247541668, guid: 5bfe9e4a4c4ce904884f46eefda0e1af, type: 3}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 3
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 2477102748388642983, guid: 777e06245e0ccbd42855b1a6b819005a, type: 3}
+      weight: 27
+      footprintRadius: 2
+      uniformScale: {x: 0, y: 0}
+      verticalOffset: 0
+      randomYaw: 0
+      alignToSlope: 0
+    - prefab: {fileID: 5136939930835287271, guid: 5fe7276c3e2444841ad3ffa484067024, type: 3}
+      weight: 44
+      footprintRadius: 2
+      uniformScale: {x: 0, y: 0}
+      verticalOffset: 0
+      randomYaw: 0
+      alignToSlope: 0
+    - prefab: {fileID: 8788050869538574208, guid: 409c40cb4ff286846997c6b110940ae4, type: 3}
+      weight: 33
+      footprintRadius: 2
+      uniformScale: {x: 0, y: 0}
+      verticalOffset: 0
+      randomYaw: 0
+      alignToSlope: 0
+  - groupName: BushesFerns
+    enabled: 1
+    kind: 0
+    placementMode: 0
+    count: 160
+    allowedZoneId: 
+    useClusters: 1
+    clusterCount: 12
+    clusterRadius: 18
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: LogsAndRocks
+    enabled: 1
+    kind: 0
+    placementMode: 0
+    count: 65
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 1
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: MajorLandmarks
+    enabled: 1
+    kind: 0
+    placementMode: 0
+    count: 5
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 1
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: NatureMushrooms
+    enabled: 1
+    kind: 1
+    placementMode: 1
+    count: 35
+    allowedZoneId: 
+    useClusters: 1
+    clusterCount: 5
+    clusterRadius: 12
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: WindWisps
+    enabled: 1
+    kind: 1
+    placementMode: 1
+    count: 15
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 1
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 4
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: FireEmbers
+    enabled: 1
+    kind: 1
+    placementMode: 1
+    count: 12
+    allowedZoneId: 
+    useClusters: 1
+    clusterCount: 4
+    clusterRadius: 12
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 0
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: WaterDetails
+    enabled: 1
+    kind: 1
+    placementMode: 1
+    count: 10
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 1
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 1
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: EarthCrystals
+    enabled: 1
+    kind: 1
+    placementMode: 1
+    count: 10
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 1
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 3
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []
+  - groupName: OPTIONAL_RealElementSources
+    enabled: 0
+    kind: 2
+    placementMode: 0
+    count: 8
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 1
+    maximumSlopeDegrees: 28
+    extraSpacing: 0.25
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs: []

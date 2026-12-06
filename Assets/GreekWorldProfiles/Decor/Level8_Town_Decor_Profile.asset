@@ -1,0 +1,295 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5498bdd0d2614d46bd2b63c085b1bda, type: 3}
+  m_Name: Level8_Town_Decor_Profile
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorProfile
+  groups:
+  - groupName: RuinedGreekHousesAndStoas
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 30
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 15
+    extraSpacing: 3
+    waterPlacement: 0
+    extraWaterClearance: 4
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 6
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: CrumblingColumnsAndPorticoes
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 40
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 3
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: ClayAmphoraeAndMarketStalls
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 45
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 1.6
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: DarkFountainsAndWells
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 7
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 15
+    extraSpacing: 3
+    waterPlacement: 0
+    extraWaterClearance: 4
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 5.5
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: CypressAndTwistedOlives
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 28
+    allowedZoneId: 
+    useClusters: 1
+    clusterCount: 7
+    clusterRadius: 18
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 3
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: StarEngravedVotiveStones
+    enabled: 0
+    kind: 1
+    placementMode: 1
+    count: 26
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 3
+    elementalTouchChance: 0.2
+    touchElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 1.2
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: ShadowMotesAndMidnightMist
+    enabled: 0
+    kind: 1
+    placementMode: 1
+    count: 30
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 4
+    elementalTouchChance: 0.15
+    touchElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 0.6
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: DarkVinesAndNightBlooms
+    enabled: 0
+    kind: 1
+    placementMode: 1
+    count: 26
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0.25
+    touchElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0

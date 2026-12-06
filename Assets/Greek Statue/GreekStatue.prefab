@@ -359,6 +359,7 @@ GameObject:
   - component: {fileID: 7069918631508426034}
   - component: {fileID: 2614192390163335747}
   - component: {fileID: 5774128084659704387}
+  - component: {fileID: 1201612613254393768}
   m_Layer: 0
   m_Name: GreekStatue
   m_TagString: Untagged
@@ -424,17 +425,35 @@ MonoBehaviour:
   intactVisual: {fileID: 8342218127480944819}
   crackedVisual: {fileID: 3929006542123251954}
   ruinedVisual: {fileID: 8228704499948325818}
-  tintRenderers: []
   calmColor: {r: 0.85, g: 0.85, b: 0.8, a: 1}
   uneasyColor: {r: 0.3773585, g: 0.23573525, b: 0.1975792, a: 1}
   wrathColor: {r: 0.2924528, g: 0.028969381, b: 0.028969381, a: 1}
-  dustFX: {fileID: 0}
-  wrathLight: {fileID: 0}
   crackedThreshold: 0.35
   ruinedThreshold: 0.75
   shakeWhenWrathActive: 1
   shakeAmount: 2.28
   shakeSpeed: 8
+  dustFX: {fileID: 0}
+  wrathLight: {fileID: 0}
+  logStageChanges: 0
+--- !u!114 &1201612613254393768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7590453392888686472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349b3560ba033d043af5777102f43f66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PermanentGodStatueClearing
+  forestTerrain: {fileID: 0}
+  centerWhenGeneratingEditorDecor: 1
+  baseHeightOffset: 0
+  clearanceRadius: 28
+  showClearingGizmo: 1
+  gizmoColor: {r: 0.4, g: 0.95, b: 0.62, a: 0.85}
 --- !u!1 &8228704499948325818
 GameObject:
   m_ObjectHideFlags: 0

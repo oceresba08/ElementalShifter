@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu_Level.unity
+    guid: 2a0add562bbf8d3409426cdb110d2e94
+  - enabled: 1
     path: Assets/Scenes/Level1_Forest.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
@@ -15,8 +18,26 @@ EditorBuildSettings:
     path: Assets/Scenes/Level3_Island.unity
     guid: 666432584542ce54cac54ed66bc5ea26
   - enabled: 1
-    path: Assets/Scenes/MainMenu_Level.unity
-    guid: 2a0add562bbf8d3409426cdb110d2e94
+    path: Assets/Scenes/Level4_Underworld.unity
+    guid: a1e44541bada8eb43ab3e8a2123461d3
+  - enabled: 1
+    path: Assets/Scenes/Level5_Field.unity
+    guid: bf986cc4e15ceda47b3e4b9c006201a0
+  - enabled: 1
+    path: Assets/Scenes/Level6_Abode.unity
+    guid: c417995e93a1a354a8a30f4391e8651a
+  - enabled: 1
+    path: Assets/Scenes/Level7_Labyrinth.unity
+    guid: 43c052e01c7e64444b381ae881456306
+  - enabled: 1
+    path: Assets/Scenes/Level8_Town.unity
+    guid: ff0e5ba550f25004ea01b88d9f7580e8
+  - enabled: 1
+    path: Assets/Scenes/Level9_Vineyard.unity
+    guid: 876c44a407bb4ae47a21df358173fdbf
+  - enabled: 1
+    path: Assets/Scenes/Level10_Colosseum.unity
+    guid: 18dcc0c55b237864ea789e656c5dc1ba
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

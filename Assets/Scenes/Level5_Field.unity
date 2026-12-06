@@ -11357,6 +11357,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c58829182f121f24aa5317a22823ca57, type: 3}
+--- !u!4 &274304068 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7069918631508426034, guid: c58829182f121f24aa5317a22823ca57, type: 3}
+  m_PrefabInstance: {fileID: 274304067}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &285831424
 GameObject:
   m_ObjectHideFlags: 0
@@ -12443,6 +12448,55 @@ Transform:
   - {fileID: 1214299257}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &424766233
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 424766235}
+  - component: {fileID: 424766234}
+  m_Layer: 0
+  m_Name: WorldPlacement
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &424766234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424766233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142c086be970bba4cafc41507ef37d91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldPlacementCoordinator
+  waterEdgeSafety: 1
+  generatedDecorSafety: 1
+  statueExtraSafety: 0
+  ignoreOceansForPlacement: 1
+  logDiagnostics: 0
+--- !u!4 &424766235
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424766233}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.69, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &431615393
 GameObject:
   m_ObjectHideFlags: 0
@@ -12477,6 +12531,8 @@ Transform:
   - {fileID: 446887975}
   - {fileID: 1099010991}
   - {fileID: 30681741}
+  - {fileID: 424766235}
+  - {fileID: 1827231977}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &435047120
@@ -12678,6 +12734,38 @@ MonoBehaviour:
   followTarget: {fileID: 1714861631}
   followPlayer: 1
   followOffset: {x: 0, y: 9, z: 0}
+--- !u!1 &468825992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 468825993}
+  m_Layer: 0
+  m_Name: WaterSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &468825993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468825992}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1380455527}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &510224215
 GameObject:
   m_ObjectHideFlags: 0
@@ -25096,6 +25184,83 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1373735410}
   m_CullTransparentMesh: 1
+--- !u!1 &1380455526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1380455527}
+  - component: {fileID: 1380455528}
+  m_Layer: 0
+  m_Name: RandomPonds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1380455527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380455526}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 468825993}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1380455528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380455526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33842ad45f271f14393b4c36c5c98c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalRandomPondSpawner
+  waterProfile: {fileID: 11400000, guid: 4d1a8e3e8b4e3004988bec183932407e, type: 2}
+  useWaterProfile: 1
+  placementCoordinator: {fileID: 424766234}
+  terrain: {fileID: 1332902934}
+  waterMaterial: {fileID: 2100000, guid: 7d53f22039b5eba47b74dccdc78bc951, type: 2}
+  pondCount: 3
+  radiusRange: {x: 4, y: 9}
+  surfaceOffset: 0.08
+  maximumHeightDifferenceAcrossPond: 0.45
+  playerSpawn: {fileID: 1714861631}
+  playerClearance: 18
+  sourceClearance: 7
+  addedStatueClearance: 8
+  protectedGodStatue: {fileID: 274304068}
+  autoFindGodStatue: 1
+  fallbackStatueClearingRadius: 30
+  avoidPermanentWater: 1
+  permanentWaterEdgeClearance: 4
+  decorationClearance: 1.5
+  minimumPondSeparation: 8
+  terrainBorderPadding: 10
+  attemptsPerPond: 80
+  waterRules: {fileID: 11400000, guid: f771568818af42e47aca21e98f679946, type: 2}
+  enableWaterGameplayOnPonds: 1
+  grantsPerPondOverride: 0
+  driftPondsDuringPlay: 0
+  driftRadius: 0.8
+  driftSpeed: 0.4
+  generateOnStart: 1
+  newSeedEachPlay: 1
+  fixedSeed: 54321
+  printSummary: 1
+  spawnedPonds: 0
 --- !u!114 &1382575397 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 191851624064733849, guid: cc06c317728dd874881773b8e0b4f1c1, type: 3}
@@ -32557,6 +32722,78 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1827231976
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1827231977}
+  - component: {fileID: 1827231978}
+  m_Layer: 0
+  m_Name: WorldDecoration
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1827231977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827231976}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.69, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1827231978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827231976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48eeea937db42e549866604c85b78c3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorGenerator
+  profile: {fileID: 11400000, guid: 423e8da30ad2bf542867af51e73bfb05, type: 2}
+  surfaceMode: 0
+  targetTerrain: {fileID: 1332902934}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  areaCenter: {fileID: 0}
+  physicsAreaHalfExtents: {x: 150, y: 150}
+  raycastHeight: 75
+  borderPadding: 8
+  playerSpawn: {fileID: 1714861631}
+  playerSpawnClearance: 17
+  existingSourceClearance: 5
+  globalSpacing: 0.15
+  blockingObjectMask:
+    serializedVersion: 2
+    m_Bits: 0
+  maxPlacementAttemptsPerObject: 55
+  safetyMaximumObjects: 2000
+  protectPermanentStatues: 1
+  editorSeed: 12345
+  generateRuntimeCosmeticsOnStart: 1
+  newRuntimeSeedEveryPlay: 1
+  fixedRuntimeSeed: 54321
+  printPlacementSummary: 1
+  editorGeneratedRoot: {fileID: 0}
+  runtimeGeneratedRoot: {fileID: 0}
+  placementCoordinator: {fileID: 424766234}
 --- !u!1 &1843456168
 GameObject:
   m_ObjectHideFlags: 0
@@ -37574,3 +37811,4 @@ SceneRoots:
   - {fileID: 1332902935}
   - {fileID: 1610382028}
   - {fileID: 274304067}
+  - {fileID: 468825993}

@@ -72975,6 +72975,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c58829182f121f24aa5317a22823ca57, type: 3}
+--- !u!4 &274304068 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7069918631508426034, guid: c58829182f121f24aa5317a22823ca57, type: 3}
+  m_PrefabInstance: {fileID: 274304067}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &274477118
 GameObject:
   m_ObjectHideFlags: 0
@@ -113277,6 +113282,9 @@ Transform:
   - {fileID: 592309415}
   - {fileID: 446887975}
   - {fileID: 1099010991}
+  - {fileID: 1361183866}
+  - {fileID: 1982405690}
+  - {fileID: 1323693443}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &432219632
@@ -257069,6 +257077,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1019516060}
   m_Mesh: {fileID: 4300000, guid: b996e3a7eccf8764b912d73aa2e5baf2, type: 2}
+--- !u!1 &1020125749
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1020125750}
+  m_Layer: 0
+  m_Name: WaterSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1020125750
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020125749}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1587391406}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1021027366
 GameObject:
   m_ObjectHideFlags: 0
@@ -336453,6 +336493,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323185945}
   m_Mesh: {fileID: 4300000, guid: b996e3a7eccf8764b912d73aa2e5baf2, type: 2}
+--- !u!1 &1323693442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1323693443}
+  - component: {fileID: 1323693444}
+  m_Layer: 0
+  m_Name: AthenaTileDecorSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1323693443
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323693442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1323693444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323693442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d5f77305ef9f040bc27ac929d1c46e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaTileDecorSpawner
+  tileManager: {fileID: 1151626047}
+  profile: {fileID: 11400000, guid: 21c872642d6374249a74ea5be8a9f304, type: 2}
+  generateOnStart: 1
+  framesAfterTilesFound: 5
+  maxWaitFrames: 180
+  printSummary: 1
+  floorSpawned: 0
+  wallSpawned: 0
+  ceilingSpawned: 0
 --- !u!1 &1324003428
 GameObject:
   m_ObjectHideFlags: 0
@@ -344391,6 +344484,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1360972157}
   m_Mesh: {fileID: 4300000, guid: b996e3a7eccf8764b912d73aa2e5baf2, type: 2}
+--- !u!1 &1361183864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1361183866}
+  - component: {fileID: 1361183865}
+  m_Layer: 0
+  m_Name: WorldPlacement
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1361183865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361183864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142c086be970bba4cafc41507ef37d91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldPlacementCoordinator
+  waterEdgeSafety: 1
+  generatedDecorSafety: 1
+  statueExtraSafety: 0
+  ignoreOceansForPlacement: 1
+  logDiagnostics: 0
+--- !u!4 &1361183866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361183864}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.69, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1361620226
 GameObject:
   m_ObjectHideFlags: 0
@@ -400157,6 +400299,83 @@ Transform:
   - {fileID: 337438476}
   m_Father: {fileID: 1303752504}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1587391405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1587391406}
+  - component: {fileID: 1587391407}
+  m_Layer: 0
+  m_Name: RandomPonds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1587391406
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587391405}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1020125750}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1587391407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587391405}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33842ad45f271f14393b4c36c5c98c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalRandomPondSpawner
+  waterProfile: {fileID: 11400000, guid: 1d5f19cad242e0c438cbdc62243d2140, type: 2}
+  useWaterProfile: 1
+  placementCoordinator: {fileID: 1361183865}
+  terrain: {fileID: 1332902934}
+  waterMaterial: {fileID: 2100000, guid: 7d53f22039b5eba47b74dccdc78bc951, type: 2}
+  pondCount: 0
+  radiusRange: {x: 4, y: 9}
+  surfaceOffset: 0.08
+  maximumHeightDifferenceAcrossPond: 0.45
+  playerSpawn: {fileID: 1714861631}
+  playerClearance: 18
+  sourceClearance: 7
+  addedStatueClearance: 8
+  protectedGodStatue: {fileID: 274304068}
+  autoFindGodStatue: 1
+  fallbackStatueClearingRadius: 30
+  avoidPermanentWater: 1
+  permanentWaterEdgeClearance: 4
+  decorationClearance: 1.5
+  minimumPondSeparation: 8
+  terrainBorderPadding: 10
+  attemptsPerPond: 80
+  waterRules: {fileID: 11400000, guid: f771568818af42e47aca21e98f679946, type: 2}
+  enableWaterGameplayOnPonds: 1
+  grantsPerPondOverride: 0
+  driftPondsDuringPlay: 0
+  driftRadius: 0.8
+  driftSpeed: 0.4
+  generateOnStart: 0
+  newSeedEachPlay: 1
+  fixedSeed: 54321
+  printSummary: 1
+  spawnedPonds: 0
 --- !u!1 &1589686574
 GameObject:
   m_ObjectHideFlags: 0
@@ -496068,6 +496287,78 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 4, z: 18.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1982405689
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1982405690}
+  - component: {fileID: 1982405691}
+  m_Layer: 0
+  m_Name: WorldDecoration
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1982405690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982405689}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.69, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 431615394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1982405691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982405689}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48eeea937db42e549866604c85b78c3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorGenerator
+  profile: {fileID: 11400000, guid: 0b25b59fa9e7ba64292b70b4e855b868, type: 2}
+  surfaceMode: 0
+  targetTerrain: {fileID: 1332902934}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  areaCenter: {fileID: 0}
+  physicsAreaHalfExtents: {x: 150, y: 150}
+  raycastHeight: 75
+  borderPadding: 8
+  playerSpawn: {fileID: 1714861631}
+  playerSpawnClearance: 17
+  existingSourceClearance: 5
+  globalSpacing: 0.15
+  blockingObjectMask:
+    serializedVersion: 2
+    m_Bits: 0
+  maxPlacementAttemptsPerObject: 55
+  safetyMaximumObjects: 2000
+  protectPermanentStatues: 1
+  editorSeed: 12345
+  generateRuntimeCosmeticsOnStart: 1
+  newRuntimeSeedEveryPlay: 1
+  fixedRuntimeSeed: 54321
+  printPlacementSummary: 1
+  editorGeneratedRoot: {fileID: 0}
+  runtimeGeneratedRoot: {fileID: 0}
+  placementCoordinator: {fileID: 1361183865}
 --- !u!1 &1982856569
 GameObject:
   m_ObjectHideFlags: 0
@@ -536712,3 +537003,4 @@ SceneRoots:
   - {fileID: 1610382028}
   - {fileID: 274304067}
   - {fileID: 1154783355}
+  - {fileID: 1020125750}

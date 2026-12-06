@@ -1,0 +1,295 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5498bdd0d2614d46bd2b63c085b1bda, type: 3}
+  m_Name: Level10_Colosseum_Decor_Profile
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorProfile
+  groups:
+  - groupName: ArenaStoneSeatingAndSteps
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 18
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 15
+    extraSpacing: 3
+    waterPlacement: 0
+    extraWaterClearance: 4
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 6
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: BrokenDoricColumnsAndCapitals
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 25
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 3
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: ShatteredGodStatues
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 10
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 15
+    extraSpacing: 3
+    waterPlacement: 0
+    extraWaterClearance: 4
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 4
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: GreekShieldSpearAndHelmetDebris
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 46
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 1.1
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: OfferingBraziersAndStoneAltars
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 16
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 2
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: CrackedMarbleAndMosaicFragments
+    enabled: 0
+    kind: 0
+    placementMode: 0
+    count: 48
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 2
+    elementalTouchChance: 0
+    touchElement: {fileID: 0}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: DiscordCrystalsAndBrokenStelae
+    enabled: 0
+    kind: 1
+    placementMode: 1
+    count: 24
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 9
+    elementalTouchChance: 0.18
+    touchElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 0.9
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: ScatteredVotiveRibbonsAndAsh
+    enabled: 0
+    kind: 1
+    placementMode: 1
+    count: 24
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    ambientElement: 4
+    elementalTouchChance: 0.16
+    touchElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
+    elementalParticlePrefab: {fileID: 0}
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    touchMaxGrants: 1
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      footprintRadius: 0.7
+      uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0

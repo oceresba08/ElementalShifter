@@ -1,0 +1,202 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f50ab70c540907459592ef28c087b60, type: 3}
+  m_Name: Athena_Tile_Decor_Profile
+  m_EditorClassIdentifier: Assembly-CSharp::AthenaTileDecorProfile
+  groups:
+  - groupName: FloorMosaicInlays
+    enabled: 0
+    face: 0
+    chancePerTile: 0.16
+    maxObjects: 16
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: FloorAmphoraeAndOfferingBowls
+    enabled: 0
+    face: 0
+    chancePerTile: 0.12
+    maxObjects: 10
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 1
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: FloorOliveSprigsAndPapyri
+    enabled: 0
+    face: 0
+    chancePerTile: 0.18
+    maxObjects: 14
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 1
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: WallDoricFriezesAndMeanders
+    enabled: 0
+    face: 1
+    chancePerTile: 0.2
+    maxObjects: 20
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: WallOwlReliefsAndAegisShields
+    enabled: 0
+    face: 1
+    chancePerTile: 0.13
+    maxObjects: 12
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: WallBronzeSconcesAndLanterns
+    enabled: 0
+    face: 1
+    chancePerTile: 0.1
+    maxObjects: 10
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: CeilingHangingOilLamps
+    enabled: 0
+    face: 2
+    chancePerTile: 0.1
+    maxObjects: 8
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  - groupName: CeilingGlowingWisdomGlyphs
+    enabled: 0
+    face: 2
+    chancePerTile: 0.12
+    maxObjects: 10
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 0}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+  newSeedEachPlay: 1
+  fixedSeed: 7107
+  onlyOneDecorPerTile: 1
