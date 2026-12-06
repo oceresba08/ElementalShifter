@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/MainMenu_Level.unity
-    guid: 2a0add562bbf8d3409426cdb110d2e94
+    path: Assets/Scenes/MainMenu.unity
+    guid: d3990a2be23d8b84bb04d9d04f890785
   - enabled: 1
     path: Assets/Scenes/Level1_Forest.unity
     guid: 99c9720ab356a0642a771bea13969a05
@@ -38,6 +38,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level10_Colosseum.unity
     guid: 18dcc0c55b237864ea789e656c5dc1ba
+  - enabled: 1
+    path: Assets/Scenes/MainMenu_Level.unity
+    guid: 2a0add562bbf8d3409426cdb110d2e94
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

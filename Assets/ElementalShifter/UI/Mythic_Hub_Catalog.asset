@@ -1,0 +1,1211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a192ebeec65ad684bbb8009732238d4c, type: 3}
+  m_Name: Mythic_Hub_Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::MythicHubCatalog
+  mainMenuScene: MainMenu
+  sharedAudioMixer: {fileID: 0}
+  themisPortrait: {fileID: 0}
+  tychePortrait: {fileID: 0}
+  prologue: 'When the world began to lose its elements, the gods called it a mortal failing. Forests thinned, seas stirred, and the heavens themselves grew restless.
+
+
+    You are the small vessel sent between their domains: a sphere capable of carrying each element without belonging to any. To restore balance, you must face ten divine trials. Yet every power borrowed from the world leaves a trace behind.
+
+
+    The first trial belongs to Demeter.'
+  epilogue: 'Eris''s discord finally quiets. The storms settle, and the stolen elements begin to find their way home.
+
+
+    The gods have witnessed what their trials demanded of the world. Balance is not a trophy one may keep; it is a promise renewed with every choice.
+
+
+    Your journey has ended, but the world''s restoration has only begun.'
+  levels:
+  - number: 1
+    sceneName: Level1_Forest
+    chapterTitle: Demeter's Forest
+    godName: DEMETER
+    godPortrait: {fileID: 0}
+    story: Among Demeter's groves, the elements are disappearing. Follow their traces before the forest's guardian turns against you.
+    godsWrath: Explosive flowers and a forest's mounting anger threaten any who exhaust its gifts.
+    availableElements:
+    - {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
+    - {fileID: 11400000, guid: f0173f90dad52a84bbf9c0967e7e72a2, type: 2}
+    - {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    - {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
+    firstClearObols: 30
+    replayClearObols: 10
+    rules:
+    - id: no-water-1
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-1
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 2
+    sceneName: Level2_Mountain
+    chapterTitle: Zeus's Mountain
+    godName: ZEUS
+    godPortrait: {fileID: 0}
+    story: Climb the mountain where Zeus commands the sky. Even the air may become a trial beneath his watchful thunder.
+    godsWrath: Thunder and lightning turn the mountain into a perilous ascent.
+    availableElements: []
+    firstClearObols: 35
+    replayClearObols: 10
+    rules:
+    - id: no-water-2
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-2
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 3
+    sceneName: Level3_Island
+    chapterTitle: Poseidon's Islands
+    godName: POSEIDON
+    godPortrait: {fileID: 0}
+    story: The scattered islands shelter a wrecked Greek ship. Seek a path through tides, broken hulls, and Poseidon's temper.
+    godsWrath: Powerful waves sweep across the islands, washing away exposed travelers.
+    availableElements: []
+    firstClearObols: 40
+    replayClearObols: 10
+    rules:
+    - id: no-water-3
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-3
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 4
+    sceneName: Level4_Underworld
+    chapterTitle: Hades's Underworld
+    godName: HADES
+    godPortrait: {fileID: 0}
+    story: Descend beyond the living world. Hades guards the dead, and his buried halls remember every trespass.
+    godsWrath: The dead reach upward as the Underworld becomes a graveyard of grasping hands.
+    availableElements: []
+    firstClearObols: 45
+    replayClearObols: 10
+    rules:
+    - id: no-water-4
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-4
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 5
+    sceneName: Level5_Field
+    chapterTitle: Artemis's Fields
+    godName: ARTEMIS
+    godPortrait: {fileID: 0}
+    story: Cross Artemis's open fields beneath the moon. The hunt is never one-sided.
+    godsWrath: Precision strikes punish anyone who ignores the hunter's warning.
+    availableElements: []
+    firstClearObols: 50
+    replayClearObols: 10
+    rules:
+    - id: no-water-5
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-5
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 6
+    sceneName: Level6_Abode
+    chapterTitle: Apollo's Abode
+    godName: APOLLO
+    godPortrait: {fileID: 0}
+    story: Enter Apollo's radiant sanctuary, where a beautiful sky can conceal a punishing rain of fire.
+    godsWrath: Fiery celestial impacts descend from above.
+    availableElements: []
+    firstClearObols: 55
+    replayClearObols: 10
+    rules:
+    - id: no-water-6
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-6
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 7
+    sceneName: Level7_Labyrinth
+    chapterTitle: Athena's Labyrinth
+    godName: ATHENA
+    godPortrait: {fileID: 0}
+    story: Athena's trial is a moving labyrinth. Floors rise, walls shift, and the path itself tests your judgment.
+    godsWrath: Moving walls, floors, ceilings, and spreading spikes alter the battlefield.
+    availableElements: []
+    firstClearObols: 60
+    replayClearObols: 10
+    rules:
+    - id: no-water-7
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-7
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 8
+    sceneName: Level8_Town
+    chapterTitle: Nyx's Ruined Town
+    godName: NYX
+    godPortrait: {fileID: 0}
+    story: Under Nyx's darkness, a ruined Greek town hides traps and strange shapes at the edge of the light.
+    godsWrath: Shadows deepen, holes appear, and pendulums swing through darkness.
+    availableElements: []
+    firstClearObols: 65
+    replayClearObols: 10
+    rules:
+    - id: no-water-8
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-8
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 9
+    sceneName: Level9_Vineyard
+    chapterTitle: Dionysus's Vineyard
+    godName: DIONYSUS
+    godPortrait: {fileID: 0}
+    story: Dionysus welcomes you into a vineyard of shifting colors and uncertain senses. Trust your instincts carefully.
+    godsWrath: Control reversals and uncanny color shifts cloud your senses.
+    availableElements: []
+    firstClearObols: 70
+    replayClearObols: 10
+    rules:
+    - id: no-water-9
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-9
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 300 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 300
+      targetCount: 3
+  - number: 10
+    sceneName: Level10_Colosseum
+    chapterTitle: Eris's Colosseum
+    godName: ERIS
+    godPortrait: {fileID: 0}
+    story: In the final colosseum, Eris turns discord into a weapon, borrowing the wrath of every god you have faced.
+    godsWrath: Eris summons reinforcements and imitates three other gods' Wraths.
+    availableElements: []
+    firstClearObols: 75
+    replayClearObols: 10
+    rules:
+    - id: no-water-10
+      title: Respect the Waters
+      description: Complete this trial without absorbing any Water ElementSource.
+      kind: 0
+      bonusObols: 16
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: wrath-10
+      title: Witness Divine Wrath
+      description: Allow this god's Wrath to begin and survive until victory.
+      kind: 1
+      bonusObols: 22
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 3
+    - id: coins-5
+      title: Charon's Offering
+      description: Collect at least five obols during the trial.
+      kind: 4
+      bonusObols: 10
+      failurePenaltyObols: 0
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: shift-5
+      title: The Measured Vessel
+      description: Complete the trial with no more than five transformations.
+      kind: 5
+      bonusObols: 12
+      failurePenaltyObols: 3
+      timeLimitSeconds: 240
+      targetCount: 5
+    - id: voids-2
+      title: The Hunter's Tally
+      description: Defeat at least two elemental Voids.
+      kind: 6
+      bonusObols: 10
+      failurePenaltyObols: 2
+      timeLimitSeconds: 240
+      targetCount: 2
+    - id: preserve-sources
+      title: Keeper of Balance
+      description: Finish with no elemental sources completely depleted.
+      kind: 7
+      bonusObols: 14
+      failurePenaltyObols: 4
+      timeLimitSeconds: 240
+      targetCount: 0
+    - id: swift-judgment
+      title: Swift Judgment
+      description: Finish the trial in 340 seconds or less.
+      kind: 3
+      bonusObols: 15
+      failurePenaltyObols: 4
+      timeLimitSeconds: 340
+      targetCount: 3
+  codex:
+  - id: element-fire
+    type: 0
+    displayName: Fire
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A swift offensive form. Flare Rush charges forward; Inferno Nova releases repeated fire pulses.
+    foundInObjects: Campfires, burning braziers, elemental flames
+  - id: object-fire
+    type: 2
+    displayName: Fire objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Fire. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Campfires, burning braziers, elemental flames
+  - id: element-water
+    type: 0
+    displayName: Water
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: f0173f90dad52a84bbf9c0967e7e72a2, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A restorative form. Restorative Jet heals and attacks; Tidal Regenesis provides wider restorative waves.
+    foundInObjects: Water pools, fountains, rivers, lakes, oceans
+  - id: object-water
+    type: 2
+    displayName: Water objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: f0173f90dad52a84bbf9c0967e7e72a2, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Water. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Water pools, fountains, rivers, lakes, oceans
+  - id: element-earth
+    type: 0
+    displayName: Earth
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A heavy form focused on force and stagger. Stone Crash and Titan Quake punish nearby enemies.
+    foundInObjects: Stone outcrops, crystals, earthen decorations
+  - id: object-earth
+    type: 2
+    displayName: Earth objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Earth. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Stone outcrops, crystals, earthen decorations
+  - id: element-nature
+    type: 0
+    displayName: Nature
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A healing form. Root Renewal and Living Sanctuary sustain the player amid danger.
+    foundInObjects: Glowing bushes, magical plants, woodland flowers
+  - id: object-nature
+    type: 2
+    displayName: Nature objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Nature. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Glowing bushes, magical plants, woodland flowers
+  - id: element-wind
+    type: 0
+    displayName: Wind
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A ranged form. Air Cutter and Tempest Fan launch cutting wind projectiles.
+    foundInObjects: Wind wisps, gusts, updrafts
+  - id: object-wind
+    type: 2
+    displayName: Wind objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Wind. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Wind wisps, gusts, updrafts
+  - id: element-paper
+    type: 0
+    displayName: Paper
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: de1a5f1929d7d2540a1d5433cc73106e, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: An agile trickster form. Razor Pages and Paper Cyclone strike with enchanted paper.
+    foundInObjects: Enchanted paper, scrolls and banners
+  - id: object-paper
+    type: 2
+    displayName: Paper objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: de1a5f1929d7d2540a1d5433cc73106e, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Paper. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Enchanted paper, scrolls and banners
+  - id: element-mud
+    type: 0
+    displayName: Mud
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 9f59a4c563611664b9aeb03afa723d3a, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A fused form that slows enemies with Mud Trap and Quagmire.
+    foundInObjects: Mud patches and rain-soaked earth
+  - id: object-mud
+    type: 2
+    displayName: Mud objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 9f59a4c563611664b9aeb03afa723d3a, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Mud. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Mud patches and rain-soaked earth
+  - id: element-steam
+    type: 0
+    displayName: Steam
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 5433ff3e4042bf44e9a67899d1fe0663, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A fused form using Steam Screen and Pressure Release for close-area attacks.
+    foundInObjects: Steam vents, hot springs, heated water
+  - id: object-steam
+    type: 2
+    displayName: Steam objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 5433ff3e4042bf44e9a67899d1fe0663, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Steam. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Steam vents, hot springs, heated water
+  - id: element-bloom
+    type: 0
+    displayName: Bloom
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 9a30e8de6427e3a4d9e6fe871d4d2ce8, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A fused form balancing healing and damage with Bloom Burst and Spring Awakening.
+    foundInObjects: Magical blossoms and flowering plants
+  - id: object-bloom
+    type: 2
+    displayName: Bloom objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 9a30e8de6427e3a4d9e6fe871d4d2ce8, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Bloom. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Magical blossoms and flowering plants
+  - id: element-lightning
+    type: 0
+    displayName: Lightning
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A storm-dependent form using Chain Lightning and Thunder Judgment.
+    foundInObjects: Lightning hazards during storm weather
+  - id: object-lightning
+    type: 2
+    displayName: Lightning objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Lightning. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Lightning hazards during storm weather
+  - id: element-ice
+    type: 0
+    displayName: Ice
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 36505a14e64aae04b9b021c0400cfe53, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: A snow-dependent form using Frost Lock and Absolute Zero.
+    foundInObjects: Snow-weather frozen water and ice crystals
+  - id: object-ice
+    type: 2
+    displayName: Ice objects
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 36505a14e64aae04b9b021c0400cfe53, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Objects that can grant Ice. Some are ordinary scenery, others glow and deplete when collected.
+    foundInObjects: Snow-weather frozen water and ice crystals
+  - id: fusion-mud
+    type: 1
+    displayName: Mud
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 9f59a4c563611664b9aeb03afa723d3a, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Assign ingredient A and B using the actual ElementDatabase fusion table. Do not guess the recipe.
+    foundInObjects: 
+  - id: fusion-steam
+    type: 1
+    displayName: Steam
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 5433ff3e4042bf44e9a67899d1fe0663, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Assign ingredient A and B using the actual ElementDatabase fusion table. Do not guess the recipe.
+    foundInObjects: 
+  - id: fusion-bloom
+    type: 1
+    displayName: Bloom
+    icon: {fileID: 0}
+    resultElement: {fileID: 11400000, guid: 9a30e8de6427e3a4d9e6fe871d4d2ce8, type: 2}
+    ingredientA: {fileID: 0}
+    ingredientB: {fileID: 0}
+    description: Assign ingredient A and B using the actual ElementDatabase fusion table. Do not guess the recipe.
+    foundInObjects: 
+  shopItems:
+  - id: bronze-ball
+    displayName: Bronze Sphere
+    description: A polished ancient bronze ball finish (visual asset to assign later).
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 35
+  - id: marble-ball
+    displayName: Marble Sphere
+    description: A marble-pattern finish inspired by Greek sanctuaries.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 55
+  - id: laurel-trail
+    displayName: Laurel Trail
+    description: A trail of laurel leaves (effect asset to assign later).
+    icon: {fileID: 0}
+    slot: 2
+    priceObols: 45
+  - id: aegis-hands
+    displayName: Aegis Gloves
+    description: Bronze and blue hand cosmetics (mesh/material asset to assign later).
+    icon: {fileID: 0}
+    slot: 1
+    priceObols: 60
+  artifactSpinCost: 30
+  artifactDirectPrice: 115
+  marketOfferCount: 4
+  firstRefreshCost: 8
+  refreshCostIncrease: 7
+  maxRefreshCost: 100
+  artifactSetBonuses:
+  - godName: DEMETER
+    stat: 7
+    bonus: 0.2
+    description: 'Harvest''s Blessing: +20% HP.'
+  - godName: ZEUS
+    stat: 1
+    bonus: 0.18
+    description: 'Sky Sovereign: +18% jump.'
+  - godName: POSEIDON
+    stat: 0
+    bonus: 0.15
+    description: 'Tidecaller: +15% move speed.'
+  - godName: HADES
+    stat: 6
+    bonus: 0.17
+    description: 'Underworld''s Toll: +17% ATK.'
+  - godName: ARTEMIS
+    stat: 0
+    bonus: 0.17
+    description: 'Moon Hunt: +17% move speed.'
+  - godName: APOLLO
+    stat: 4
+    bonus: 0.18
+    description: 'Radiant Hymn: +18% ultimate damage.'
+  - godName: ATHENA
+    stat: 7
+    bonus: 0.23
+    description: 'Aegis Protection: +23% HP.'
+  - godName: NYX
+    stat: 1
+    bonus: 0.2
+    description: 'Nightfall Step: +20% jump.'
+  - godName: DIONYSUS
+    stat: 3
+    bonus: 0.17
+    description: 'Revelry''s Gift: +17% skill damage.'
+  - godName: ERIS
+    stat: 5
+    bonus: 0.23
+    description: 'Discordant Impact: +23% charge damage.'
+  ballPreviewSprite: {fileID: 21300000, guid: 89a65f57331384846a9899ec7b57628d, type: 3}
+  previewBaseHP: 100
+  previewBaseAttack: 17
+  previewBaseSpeed: 8
+  previewBaseJump: 12
+  artifacts:
+  - id: demeter-seed
+    displayName: Seed of Persephone
+    godName: DEMETER
+    setName: The Verdant Covenant
+    description: Spring's renewal sharpens elemental attacks.
+    icon: {fileID: 0}
+    stat: 3
+    bonus: 0.09
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: demeter-sickle
+    displayName: Golden Wheat Clasp
+    godName: DEMETER
+    setName: The Verdant Covenant
+    description: A harvest charm carried through the fields.
+    icon: {fileID: 0}
+    stat: 0
+    bonus: 0.07
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: zeus-feather
+    displayName: Aetos Feather
+    godName: ZEUS
+    setName: Regalia of the Storm-King
+    description: A feather from Zeus's sacred eagle.
+    icon: {fileID: 0}
+    stat: 1
+    bonus: 0.1
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: zeus-bolt
+    displayName: Thunder-Bronze Brooch
+    godName: ZEUS
+    setName: Regalia of the Storm-King
+    description: Bronze that hums with distant thunder.
+    icon: {fileID: 0}
+    stat: 4
+    bonus: 0.09
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: poseidon-conch
+    displayName: Triton's Conch
+    godName: POSEIDON
+    setName: The Tidebound Treasury
+    description: A conch polished by the relentless sea.
+    icon: {fileID: 0}
+    stat: 0
+    bonus: 0.08
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: poseidon-knot
+    displayName: Seafarer's Knot
+    godName: POSEIDON
+    setName: The Tidebound Treasury
+    description: A sailor's braided charm for enduring rough waters.
+    icon: {fileID: 0}
+    stat: 5
+    bonus: 0.1
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: hades-obol
+    displayName: Charon's Dark Obol
+    godName: HADES
+    setName: Stygian Inheritance
+    description: A coin said to have crossed the river below.
+    icon: {fileID: 0}
+    stat: 2
+    bonus: 0.1
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: hades-gem
+    displayName: Pomegranate Garnet
+    godName: HADES
+    setName: Stygian Inheritance
+    description: A jewel of the queen of the Underworld.
+    icon: {fileID: 0}
+    stat: 3
+    bonus: 0.07
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: artemis-arrow
+    displayName: Silver Arrowhead
+    godName: ARTEMIS
+    setName: The Moon-Hunt Reliquary
+    description: A silent hunter never wastes a step.
+    icon: {fileID: 0}
+    stat: 0
+    bonus: 0.1
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: artemis-moon
+    displayName: Crescent Hairpin
+    godName: ARTEMIS
+    setName: The Moon-Hunt Reliquary
+    description: A sliver of moonlight caught in silver.
+    icon: {fileID: 0}
+    stat: 1
+    bonus: 0.08
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: apollo-lyre
+    displayName: Lyre String of Dawn
+    godName: APOLLO
+    setName: Laurels of the Oracle
+    description: Its tension follows the rhythm of sunlight.
+    icon: {fileID: 0}
+    stat: 4
+    bonus: 0.1
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: apollo-laurel
+    displayName: Delphic Laurel Pin
+    godName: APOLLO
+    setName: Laurels of the Oracle
+    description: A leaf from a sacred laurel branch.
+    icon: {fileID: 0}
+    stat: 3
+    bonus: 0.09
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: athena-owl
+    displayName: Owl's Bronze Eye
+    godName: ATHENA
+    setName: The Aegis Archive
+    description: An emblem of strategy and clear sight.
+    icon: {fileID: 0}
+    stat: 2
+    bonus: 0.08
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: athena-aegis
+    displayName: Aegis Scale
+    godName: ATHENA
+    setName: The Aegis Archive
+    description: A sliver from a legendary guardian's shield.
+    icon: {fileID: 0}
+    stat: 5
+    bonus: 0.09
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: nyx-veil
+    displayName: Night-Veil Clasp
+    godName: NYX
+    setName: Keepsakes of the First Night
+    description: A cold clasp that conceals a shadow's edge.
+    icon: {fileID: 0}
+    stat: 1
+    bonus: 0.09
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: nyx-star
+    displayName: Fallen Star Pin
+    godName: NYX
+    setName: Keepsakes of the First Night
+    description: One quiet spark from the primordial night.
+    icon: {fileID: 0}
+    stat: 4
+    bonus: 0.08
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: dionysus-ivy
+    displayName: Ivy-Wound Thyrsus
+    godName: DIONYSUS
+    setName: The Reveler's Curios
+    description: A vine-wrapped token from an endless procession.
+    icon: {fileID: 0}
+    stat: 0
+    bonus: 0.09
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: dionysus-mask
+    displayName: Satyr's Laughing Mask
+    godName: DIONYSUS
+    setName: The Reveler's Curios
+    description: A festival mask that invites daring decisions.
+    icon: {fileID: 0}
+    stat: 3
+    bonus: 0.1
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: eris-apple
+    displayName: Apple of Discord
+    godName: ERIS
+    setName: The Discordant Hoard
+    description: A gilded apple that once divided the divine.
+    icon: {fileID: 0}
+    stat: 2
+    bonus: 0.12
+    wheelWeight: 10
+    directPriceObols: 0
+  - id: eris-shard
+    displayName: Fractured Oath Ring
+    godName: ERIS
+    setName: The Discordant Hoard
+    description: A broken ring that refuses to hold one shape.
+    icon: {fileID: 0}
+    stat: 5
+    bonus: 0.12
+    wheelWeight: 10
+    directPriceObols: 0
