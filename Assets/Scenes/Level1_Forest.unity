@@ -7298,7 +7298,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &103949105
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27937,6 +27937,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeatherManager
   startingWeather: 0
+  backgroundWeather: 0
+  wrathOverrideActive: 0
+  wrathWeather: 0
+  cloudOverrideActive: 0
+  cloudWeather: 0
+  cloudSecondsRemaining: 0
 --- !u!114 &446887977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47188,6 +47194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomLightningDecor
   decorGenerator: {fileID: 817023764}
+  useAthenaTiles: 0
   lightningElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
   yellowLightningParticles: {fileID: 3119905368383410075, guid: 36969a665ae1e9349b4805c62b33fd31, type: 3}
   eligibleGroupNames:
@@ -49852,6 +49859,14 @@ MonoBehaviour:
   newWeather: 3
   lastsSeconds: 45
   pickupCooldown: 2
+  startingCharges: 3
+  countAsResource: 1
+  countForPreferredWrath: 0
+  persistentRenderers: []
+  effectObjects: []
+  depletedColor: {r: 0, g: 0, b: 0, a: 1}
+  logCharges: 1
+  remainingCharges: 0
 --- !u!135 &877679884
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -78576,6 +78591,14 @@ MonoBehaviour:
   newWeather: 1
   lastsSeconds: 45
   pickupCooldown: 2
+  startingCharges: 3
+  countAsResource: 1
+  countForPreferredWrath: 0
+  persistentRenderers: []
+  effectObjects: []
+  depletedColor: {r: 0, g: 0, b: 0, a: 1}
+  logCharges: 1
+  remainingCharges: 0
 --- !u!135 &1480494204
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -87537,7 +87560,7 @@ MonoBehaviour:
   maxJumps: 2
   jumpStrength: 9
   airJumpStrengthMultiplier: 0.95
-  jumpWithSpace: 0
+  jumpWithSpace: 1
   jumpCooldown: 0.18
   coyoteTime: 0.12
   jumpBufferTime: 0.15
@@ -87545,7 +87568,7 @@ MonoBehaviour:
   takeoffGroundIgnoreSeconds: 0.17
   jumpGroundMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8
   extraGroundDistance: 0.18
   minimumGroundNormalY: 0.55
   showGroundCheck: 0
@@ -98258,6 +98281,14 @@ MonoBehaviour:
   newWeather: 2
   lastsSeconds: 45
   pickupCooldown: 2
+  startingCharges: 3
+  countAsResource: 1
+  countForPreferredWrath: 0
+  persistentRenderers: []
+  effectObjects: []
+  depletedColor: {r: 0, g: 0, b: 0, a: 1}
+  logCharges: 1
+  remainingCharges: 0
 --- !u!135 &1896845859
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -59,7 +59,15 @@ public class AthenaVoidContactDamage : MonoBehaviour
         if (movement != null && movement.IsCharging)
             damage *= chargeDamageMultiplier;
 
-        player.TakeDamage(damage, Vector3.zero);
+        EnemyLayers layers = GetComponentInParent<EnemyLayers>();
+
+        player.TakeElementalDamage(
+            damage,
+            Vector3.zero,
+            layers != null ? layers.CurrentLayer : null,
+            0.85f,
+            true
+        );
 
         nextDamageTime =
             Time.time + damageCooldown;
