@@ -7,7 +7,14 @@ public class ZeusLightningSpawner : MonoBehaviour
     [Header("References")]
     public ZeusLightningStrike lightningPrefab;
     public Transform player;
+    public EnvironmentWrathDirector environmentDirector;
+
+    // Retained for compatibility with old scripts.
+    // No longer used to control spawning.
+    [HideInInspector]
     public ZeusWrathController zeusWrath;
+
+    [HideInInspector]
     public MountainWrathDirector levelDirector;
 
     [Header("Activation")]
@@ -49,6 +56,11 @@ public class ZeusLightningSpawner : MonoBehaviour
     [Header("Debug")]
     public bool logStrikes = false;
 
+    [SerializeField]
+    private bool wrathActive;
+
+    public bool WrathActive => wrathActive;
+
     private float nextStrikeTime;
     private bool wasSpawning;
 
@@ -68,38 +80,100 @@ public class ZeusLightningSpawner : MonoBehaviour
                 player = found.transform;
         }
 
-        if (zeusWrath == null)
-            zeusWrath =
-                FindFirstObjectByType<ZeusWrathController>();
-
-        if (levelDirector == null)
-            levelDirector =
-    FindFirstObjectByType<MountainWrathDirector>();
+        if (environmentDirector == null)
+        {
+            environmentDirector =
+                FindFirstObjectByType<
+                    EnvironmentWrathDirector>();
+        }
     }
+
+    // ==========================================
+    // UNIVERSAL WRATH EVENTS
+    // ==========================================
+
+    public void StartSpawning()
+    {
+        if (wrathActive)
+            return;
+
+        FindReferences();
+
+        if (environmentDirector != null &&
+            environmentDirector.Finished)
+        {
+            return;
+        }
+
+        wrathActive = true;
+        wasSpawning = false;
+
+        if (logStrikes)
+        {
+            Debug.Log(
+                "[ZEUS] Lightning spawning activated.",
+                this
+            );
+        }
+    }
+
+    public void StopSpawning()
+    {
+        wrathActive = false;
+        wasSpawning = false;
+
+        if (logStrikes)
+        {
+            Debug.Log(
+                "[ZEUS] Lightning spawning stopped.",
+                this
+            );
+        }
+    }
+
+    // Optional alternative event names.
+
+    public void BeginWrath()
+    {
+        StartSpawning();
+    }
+
+    public void StopWrath()
+    {
+        StopSpawning();
+    }
+
+    // ==========================================
+    // SPAWNING LOOP
+    // ==========================================
 
     private void Update()
     {
         if (player == null || lightningPrefab == null)
             return;
 
-        if (levelDirector != null &&
-            levelDirector.Finished)
+        if (environmentDirector != null &&
+            environmentDirector.Finished)
         {
-            wasSpawning = false;
+            if (wrathActive || wasSpawning)
+                StopSpawning();
+
             return;
         }
 
         bool canSpawn =
             testSpawningImmediately ||
             !onlySpawnDuringWrath ||
-            (zeusWrath != null &&
-             zeusWrath.WrathActive);
+            wrathActive;
 
         if (!canSpawn)
         {
             wasSpawning = false;
             return;
         }
+
+        if (Time.timeScale <= 0f)
+            return;
 
         if (!wasSpawning)
         {
@@ -130,8 +204,21 @@ public class ZeusLightningSpawner : MonoBehaviour
             Time.time + Random.Range(minimum, maximum);
     }
 
+    // ==========================================
+    // LIGHTNING WAVES
+    // ==========================================
+
     private void SpawnWave()
     {
+        if (player == null || lightningPrefab == null)
+            return;
+
+        if (environmentDirector != null &&
+            environmentDirector.Finished)
+        {
+            return;
+        }
+
         List<Vector3> positions =
             new List<Vector3>();
 
@@ -162,6 +249,10 @@ public class ZeusLightningSpawner : MonoBehaviour
             }
         }
     }
+
+    // ==========================================
+    // RANDOM GROUND PLACEMENT
+    // ==========================================
 
     private bool TryFindStrikePosition(
         List<Vector3> existingPositions,
@@ -259,13 +350,17 @@ public class ZeusLightningSpawner : MonoBehaviour
         return false;
     }
 
+    // ==========================================
+    // TESTING
+    // ==========================================
+
     [ContextMenu("TEST: Spawn Lightning Wave")]
     public void TestSpawnWave()
     {
         if (!Application.isPlaying)
         {
             Debug.LogWarning(
-                "Enter Play mode first.",
+                "Enter Play Mode first.",
                 this
             );
             return;
@@ -283,5 +378,25 @@ public class ZeusLightningSpawner : MonoBehaviour
         }
 
         SpawnWave();
+    }
+
+    [ContextMenu("TEST: Start Lightning Wrath")]
+    private void TestStartWrath()
+    {
+        if (Application.isPlaying)
+            StartSpawning();
+    }
+
+    [ContextMenu("TEST: Stop Lightning Wrath")]
+    private void TestStopWrath()
+    {
+        if (Application.isPlaying)
+            StopSpawning();
+    }
+
+    private void OnDisable()
+    {
+        wrathActive = false;
+        wasSpawning = false;
     }
 }

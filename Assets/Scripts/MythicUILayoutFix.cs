@@ -121,6 +121,13 @@ public class MythicUILayoutFix : MonoBehaviour
             if (!Cursor.visible) Cursor.visible = true;
             if (Time.timeScale == 0f) Time.timeScale = 1f;
         }
+        if (cachedHub != null)
+        {
+            var resultRoot = Ref(cachedHub, "resultsPanel");
+            if (resultRoot != null) MythicResultFade.Prepare(resultRoot.gameObject);
+            // Resolve the heading before the first visible frame of the fade.
+            if (fixDefeatScreen && Visible(resultRoot)) FixDefeat();
+        }
         if (escapeOpensHubSettings) HandleHubEscape();
         // The original pause controller still owns visibility and Escape.
         if (relicOverlay != null && (!fixPauseArtifacts || !Visible(relicOriginalTitle)))
@@ -156,7 +163,7 @@ public class MythicUILayoutFix : MonoBehaviour
         if (fixShop) FixShop();
         if (fixPauseArtifacts) FixPause();
         if (fixPreviewArtifacts || addStoryReplay) FixPreview();
-        if (fixDefeatScreen) FixDefeat();
+        // Defeat heading is resolved each LateUpdate before the result fade.
     }
 
     void FixShop()
@@ -606,17 +613,23 @@ public class MythicUILayoutFix : MonoBehaviour
         if (!Visible(panel)) panel = Named(root, "V2_DefeatResults");
         if (!Visible(panel)) panel = root;
         var labels = Labels(panel);
-        var title = First(Named(panel, "V2_DefeatHeading", "V4_DefeatHeading", "DefeatHeading"), FindLabel(labels, t => t == "THE TRIAL ENDURES" || t == "TRIAL FAILED" || t == "DEFEAT"), Ref(hub, "resultsHeading"));
-        var reason = First(Ref(hub, "defeatReasonText"), Named(panel, "V2_DefeatReason", "V4_DefeatReason", "DefeatReason"));
+        var title = First(Named(panel, "V2_DefeatHeading", "V4_DefeatHeading", "DefeatHeading"),
+            FindLabel(labels, t => t == "THE TRIAL ENDURES" || t == "TRIAL FAILED" || t == "DEFEAT" || t == "CONSUMED BY THE VOID"), Ref(hub, "resultsHeading"));
+        var reason = First(Ref(hub, "defeatReasonText"), Named(panel, "V2_DefeatReason", "V4_DefeatReason", "DefeatReason"), Named(panel, Prefix + "DefeatReason"));
         string raw = MythicHubSession.lastResult.defeatReason;
         if (string.IsNullOrWhiteSpace(raw)) raw = MythicHubRunTracker.LastDefeatReason;
-        string god = MythicHubRunTracker.LastDefeatGod;
         string upper = (raw ?? "").ToUpperInvariant();
-        string text = "THE TRIAL ENDURES";
+        string text = "ELEMENTAL CONNECTION LOST";
         if (upper.Contains("SOURCE") && (upper.Contains("EXHAUST") || upper.Contains("DEPLET"))) text = "THE WORLD RUNS DRY";
-        else if (upper.Contains("TIME'S UP") || upper.Contains("TIME LIMIT") || upper.Contains("TIME EXPIRED")) text = "TIME HAS RUN OUT";
-        else if (upper.Contains("WRATH") || upper.Contains("DIVINE JUDGMENT") || (!string.IsNullOrWhiteSpace(god) && upper.Contains(god.ToUpperInvariant()))) text = string.IsNullOrWhiteSpace(god) ? "STRUCK BY DIVINE WRATH" : god.ToUpperInvariant() + "'S WRATH";
-        else if (upper.Contains("VOID") || upper.Contains("ELEMENTAL CONNECTION LOST")) text = "CONSUMED BY THE VOID";
+        else if (upper.Contains("TIME'S UP") || upper.Contains("TIME LIMIT") || upper.Contains("TIME EXPIRED") || upper.Contains("TIME OUT") || upper.Contains("TIMEOUT") || upper.Contains("TIME HAS RUN OUT")) text = "TIME HAS RUN OUT";
+        else if (upper.Contains("WRATH") || upper.Contains("DIVINE JUDGMENT"))
+        {
+            text = "STRUCK BY DIVINE WRATH";
+            foreach (string god in new[] { "DEMETER", "ZEUS", "POSEIDON", "HADES", "ARTEMIS", "APOLLO", "ATHENA", "NYX", "DIONYSUS", "ERIS" })
+                if (upper.Contains(god)) { text = god + "'S WRATH"; break; }
+        }
+        else if (upper.Contains("VOID")) text = "CONSUMED BY THE VOID";
+        else if (!string.IsNullOrWhiteSpace(raw) && upper != "ELEMENTAL CONNECTION LOST" && upper != "THE TRIAL ENDED.") text = "THE TRIAL ENDS";
         SetText(title, text);
         if (!string.IsNullOrWhiteSpace(raw))
         {

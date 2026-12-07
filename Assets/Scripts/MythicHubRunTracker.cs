@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
@@ -28,6 +29,10 @@ public class MythicHubRunTracker : MonoBehaviour
 
     float startedAt;
     bool finished;
+    public bool RunFinished => finished || defeatPending;
+    bool defeatPending;
+    string pendingDefeatReason;
+    PlayerDeathCauseTracker deathCause;
     readonly Dictionary<ElementSource, Delegate> sourceHandlers = new Dictionary<ElementSource, Delegate>();
     EventInfo collectedEvent;
     // Each event delegate carries its source identity. This distinguishes an
@@ -55,6 +60,15 @@ public class MythicHubRunTracker : MonoBehaviour
         Time.timeScale = 1f;
         startedAt = Time.unscaledTime;
         EnsurePauseMenu();
+        var codex = FindFirstObjectByType<MythicPauseCodex>(FindObjectsInactive.Include);
+        if (codex == null) codex = gameObject.AddComponent<MythicPauseCodex>();
+        if (codex.catalog == null) codex.catalog = catalog;
+        var health = FindFirstObjectByType<PlayerDurability>();
+        if (health != null)
+        {
+            deathCause = health.GetComponent<PlayerDeathCauseTracker>();
+            if (deathCause == null) deathCause = health.gameObject.AddComponent<PlayerDeathCauseTracker>();
+        }
         collectedEvent = typeof(ElementSource).GetEvent("CollectedByPlayer", BindingFlags.Instance | BindingFlags.Public);
         if (collectedEvent == null)
             Debug.LogWarning("[THEMIS] ElementSource.CollectedByPlayer not found. Water-source-only challenge requires the optional ElementSource event hook (see README).", this);
@@ -66,6 +80,19 @@ public class MythicHubRunTracker : MonoBehaviour
         if (forest != null) { forest.GameWon += ReportVictory; forest.GameLost += OnForestLost; forest.WrathBegan += NotifyWrathStarted; }
         environment = FindFirstObjectByType<EnvironmentWrathDirector>();
         if (environment != null) { environment.GameWon += ReportVictory; environment.GameLost += OnEnvironmentLost; }
+        PrepareLocalPanels(forest);
+        PrepareLocalPanels(environment);
+    }
+    void PrepareLocalPanels(MonoBehaviour director)
+    {
+        if (director == null || returnToHubAfterResults) return;
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        foreach (string name in new[] { "gameOverPanel", "voidDeathPanel", "godWrathPanel", "sourcesDepletedPanel", "victoryPanel" })
+        {
+            var field = director.GetType().GetField(name, flags);
+            if (field != null && field.GetValue(director) is GameObject panel)
+                MythicResultFade.Prepare(panel);
+        }
     }
     void EnsurePauseMenu()
     {
@@ -93,7 +120,7 @@ public class MythicHubRunTracker : MonoBehaviour
     }
     void Update()
     {
-        if (finished) return;
+        if (RunFinished) return;
         // EnvironmentWrathDirector exposes WrathActive, not a WrathBegan event.
         // Detect the first active frame so Themis's wrath challenge still works.
         if (environment != null && environment.WrathActive && !witnessedWrath)
@@ -152,18 +179,55 @@ public class MythicHubRunTracker : MonoBehaviour
     public void NotifyWaterSourceCollected() => waterSourceCollected = true; // Manual fallback if old ElementSource lacks CollectedByPlayer.
     public void RegisterObols(int amount)
     {
-        if (finished || amount <= 0) return;
+        if (RunFinished || amount <= 0) return;
         obolsCollected += amount;
         MythicHubSave.AdjustObols(amount); // bank immediately; do not lose collected coins on death.
     }
-    public void ReportVictory() => CompleteRun(true);
-    public void ReportDefeat() => ReportDefeatWithReason("The trial ended.");
+    public void ReportVictory() { if (!defeatPending) CompleteRun(true); }
+    public void ReportDefeat() => ReportDefeatWithReason("ELEMENTAL CONNECTION LOST");
+
+    static bool GenericReason(string reason)
+    {
+        string r = (reason ?? "").Trim().ToUpperInvariant();
+        return r == "" || r == "THE TRIAL ENDED." || r == "ELEMENTAL CONNECTION LOST" || r == "DEFEAT";
+    }
     public void ReportDefeatWithReason(string reason)
     {
         if (finished) return;
-        LastDefeatReason = string.IsNullOrWhiteSpace(reason) ? "The trial ended." : reason;
+        // Preserve explicit director reasons. Only look at a recorded damage source
+        // when the original reason is generic, and only on this damage frame.
+        if (GenericReason(reason) && deathCause != null)
+        {
+            if (deathCause.WasJustDamagedByGod()) reason = deathCause.GetGodDefeatReason();
+            else if (deathCause.WasJustDamagedByVoid()) reason = "DEFEATED BY AN ELEMENTAL VOID";
+        }
+        if (!defeatPending || (GenericReason(pendingDefeatReason) && !GenericReason(reason)))
+            pendingDefeatReason = reason;
+        if (defeatPending) return;
+        defeatPending = true;
+        StartCoroutine(FinishDefeatNextFrame());
+    }
+    IEnumerator FinishDefeatNextFrame()
+    {
+        // Let all listeners finish processing this death before changing scenes.
+        yield return null;
+        if (finished) yield break;
+        // Dionysus has a separate death presentation, which may resolve the cause
+        // after the level director's callback. Use its explicit flag, not WrathActive.
+        if (GenericReason(pendingDefeatReason))
+        {
+            foreach (var component in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+            {
+                if (component.GetType().Name != "DionysusDivineDeath") continue;
+                var property = component.GetType().GetProperty("IsDivineDeath");
+                if (property != null && property.GetValue(component) is bool divine && divine)
+                    pendingDefeatReason = "DIONYSUS'S WRATH";
+            }
+        }
+        LastDefeatReason = GenericReason(pendingDefeatReason) ? "ELEMENTAL CONNECTION LOST" : pendingDefeatReason;
         var level = catalog != null ? catalog.Level(chapter) : null;
         LastDefeatGod = level != null ? level.godName : "";
+        Debug.Log("[HUB] Defeat reason: " + LastDefeatReason, this);
         CompleteRun(false);
     }
     void CompleteRun(bool won)

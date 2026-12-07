@@ -110963,10 +110963,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
@@ -110985,6 +110991,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 422114014}
   tintWhenWet: 0
   normalColor: {r: 0.8661598, g: 1, b: 0, a: 1}
@@ -110994,7 +111001,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.5884239, g: 0.6, b: 0.38039216, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -115639,6 +115649,7 @@ GameObject:
   - component: {fileID: 446887975}
   - component: {fileID: 446887976}
   - component: {fileID: 446887977}
+  - component: {fileID: 446887978}
   m_Layer: 0
   m_Name: WeatherSystem
   m_TagString: Untagged
@@ -115675,6 +115686,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeatherManager
   startingWeather: 0
+  backgroundWeather: 0
+  wrathOverrideActive: 0
+  wrathWeather: 0
+  cloudOverrideActive: 0
+  cloudWeather: 0
+  cloudSecondsRemaining: 0
 --- !u!114 &446887977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115694,6 +115711,42 @@ MonoBehaviour:
   followTarget: {fileID: 1714861631}
   followPlayer: 1
   followOffset: {x: 0, y: 9, z: 0}
+--- !u!114 &446887978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446887974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d18a0712c84be24bb084f52f1d8110e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelWeatherForecast
+  godWrath: {fileID: 1151626048}
+  levelDirector: {fileID: 592309416}
+  runForecast: 1
+  startingWeather:
+    clear: 35
+    rain: 15
+    storm: 50
+    snow: 0
+  laterWeather:
+    clear: 45
+    rain: 30
+    storm: 20
+    snow: 5
+  changeChancePercent: 35
+  minSecondsBetweenChecks: 60
+  maxSecondsBetweenChecks: 100
+  forceStormDuringZeusWrath: 1
+  pauseForecastDuringOtherWrath: 1
+  logForecast: 1
+  lastForecast: 0
+  secondsUntilNextCheck: 0
+  cloudOverrideActive: 0
+  cloudSecondsRemaining: 0
+  defaultCloudSeconds: 15
 --- !u!1 &447322835
 GameObject:
   m_ObjectHideFlags: 0
@@ -151631,6 +151684,7 @@ MonoBehaviour:
   levelSeconds: 360
   loseWhenAllSourcesDepleted: 1
   winWhenAllVoidsDefeated: 1
+  resourceLedger: {fileID: 0}
   godWrath: {fileID: 1151626048}
   timerText: {fileID: 895586115}
   sourcesText: {fileID: 1224135078}
@@ -287348,6 +287402,8 @@ MonoBehaviour:
   triggerFromSourceDepletion: 1
   wrathSourceTypes: 05000000i
   sourcesToTriggerWrath: 1
+  triggerFromOverallDepletion: 1
+  overallDepletionFraction: 0.5
   triggerFromTime: 1
   wrathAtSecondsRemaining: 60
   godStatue: {fileID: 410903650}
@@ -287388,6 +287444,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   logEvents: 1
+  totalTrackedSources: 0
+  depletedWrathSources: 0
+  totalLevelSources: 0
+  depletedLevelSources: 0
+  overallWrathThreshold: 0
+  wrathTriggerReason: None
 --- !u!114 &1151626049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -470768,19 +470830,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MythicAthenaTileObolSpawner
   obolPrefab: {fileID: 4257606424525719424, guid: 68005e48f5b9f8a4188711fd229af042, type: 3}
-  maximumCoins: 22
-  floorChance: 0.29
-  wallChance: 0.13
-  ceilingChance: 0.09
-  faceOffset: 0.55
-  edgeMargin: 0.65
-  skipTilesThatCanBecomeSpiked: 1
-  skipTilesWithElementSources: 1
-  generateOnStart: 1
-  newSeedEachPlay: 1
-  fixedSeed: 82173
-  logResults: 1
-  lastSpawnedCount: 0
+  tilesRoot: {fileID: 0}
+  anchorName: ObolAnchor
+  minimumObols: 20
+  maximumObols: 35
+  surfaceOffset: 0.6
+  minimumSpacing: 1.5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  obstacleCheckRadius: 0.4
+  spawnOnStart: 1
+  generationDelay: 1
+  anchorWaitTimeout: 10
 --- !u!4 &1873500898
 Transform:
   m_ObjectHideFlags: 0
@@ -476559,10 +476621,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
@@ -476581,6 +476649,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 1897649471}
   tintWhenWet: 0
   normalColor: {r: 0, g: 0.2537744, b: 1, a: 1}
@@ -476590,7 +476659,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -495975,7 +496047,10 @@ MonoBehaviour:
   maxPlacementAttemptsPerObject: 55
   safetyMaximumObjects: 2000
   protectPermanentStatues: 1
+  generateAllDecorInEditor: 1
+  randomizeEditorSeedEveryGeneration: 1
   editorSeed: 12345
+  allowClusterFallback: 1
   generateRuntimeCosmeticsOnStart: 1
   newRuntimeSeedEveryPlay: 1
   fixedRuntimeSeed: 54321

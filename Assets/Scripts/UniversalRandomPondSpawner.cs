@@ -142,7 +142,7 @@ public class UniversalRandomPondSpawner : MonoBehaviour
         Debug.Log("[WATER] Copied current pond spawner settings into " + waterProfile.name, this);
     }
 
-    [ContextMenu("GENERATE: Reroll Shallow Ponds (Play Mode)")]
+    [ContextMenu("GENERATE: Shallow Ponds (Once Per Run)")]
     public void GeneratePonds()
     {
         if (useWaterProfile && waterProfile != null) ApplyWaterProfile();
@@ -164,7 +164,11 @@ public class UniversalRandomPondSpawner : MonoBehaviour
             Debug.LogError("[WATER] Assign a Terrain to the pond spawner.", this);
             return;
         }
-        if (generatedRoot != null) Destroy(generatedRoot.gameObject);
+        if (generatedRoot != null)
+        {
+            Debug.LogWarning("[WATER] Ponds are generated once per run to preserve the resource pool. Restart the level for a new random layout.", this);
+            return;
+        }
         GameObject root = new GameObject("_RandomShallowPonds_Runtime");
         root.transform.SetParent(transform, false);
         generatedRoot = root.transform;
@@ -273,7 +277,7 @@ public class UniversalRandomPondSpawner : MonoBehaviour
     private float SampleTerrainWorldHeight(float x, float z)
     {
         Vector3 p = new Vector3(x, terrain.transform.position.y + 1000f, z);
-        return terrain.SampleHeight(p) + terrain.transform.position.y;
+        return terrain.transform.position.y + terrain.terrainData.GetInterpolatedHeight((x - terrain.transform.position.x) / terrain.terrainData.size.x, (z - terrain.transform.position.z) / terrain.terrainData.size.z);
     }
 
     private bool IsBlocked(Vector3 p, float radius,

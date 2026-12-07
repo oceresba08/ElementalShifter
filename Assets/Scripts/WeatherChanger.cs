@@ -12,10 +12,12 @@ public class WeatherChanger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        WeatherManager manager = WeatherManager.Instance;
         if (other.GetComponentInParent<PlayerElements>() == null ||
-            Time.time < nextAllowedTime || WeatherManager.Instance == null) return;
+            Time.time < nextAllowedTime || manager == null) return;
 
-        nextAllowedTime = Time.time + pickupCooldown;
-        WeatherManager.Instance.ChangeWeather(newWeather, lastsSeconds);
+        nextAllowedTime = Time.time + Mathf.Max(0.05f, pickupCooldown);
+        // Clouds always use the temporary layer, even if Duration was accidentally set to zero.
+        manager.SetCloudOverride(newWeather, lastsSeconds > 0f ? lastsSeconds : 15f);
     }
 }

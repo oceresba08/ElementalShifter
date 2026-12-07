@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Universal, scene-safe decoration generator. EditorStatic groups are built once
-/// in Edit Mode (bake the NavMesh AFTER generating). RuntimeCosmetic groups are
-/// independently rerolled each Play session. Does not edit TerrainData, existing
+/// Universal, scene-safe decoration generator. By default all enabled groups
+/// are built in Edit Mode (bake the NavMesh AFTER generating). Optional runtime
+/// scenery rerolls remain available when the all-editor option is disabled. Does not edit TerrainData, existing
 /// ElementSources, god statues, enemies, paths, or the NavMesh.
 /// </summary>
 public class UniversalDecorGenerator : MonoBehaviour
@@ -44,7 +44,13 @@ public class UniversalDecorGenerator : MonoBehaviour
     public bool protectPermanentStatues = true;
 
     [Header("Seeds")]
+    [Tooltip("Generate every enabled group in Edit Mode, regardless of its old Placement Mode. Prevents duplicate runtime scenery.")]
+    public bool generateAllDecorInEditor = true;
+    [Tooltip("Reroll all enabled groups every time Generate All Decor is selected. Disable to reproduce Editor Seed.")]
+    public bool randomizeEditorSeedEveryGeneration = true;
     public int editorSeed = 12345;
+    [Tooltip("If a cluster runs out of room, try other valid positions instead of silently underfilling it.")]
+    public bool allowClusterFallback = true;
     public bool generateRuntimeCosmeticsOnStart = true;
     public bool newRuntimeSeedEveryPlay = true;
     public int fixedRuntimeSeed = 54321;
@@ -61,7 +67,8 @@ public class UniversalDecorGenerator : MonoBehaviour
     private readonly List<UniversalDecorZone> zones = new List<UniversalDecorZone>();
     private readonly List<Vector3> fixedSourcePositions = new List<Vector3>();
     private readonly List<PermanentGodStatueClearing> permanentStatues = new List<PermanentGodStatueClearing>();
-    private readonly HashSet<string> loggedTouchWarnings = new HashSet<string>();
+    private readonly Dictionary<UniversalDecorPrefabOption, List<Vector3>> meshCorners = new Dictionary<UniversalDecorPrefabOption, List<Vector3>>();
+    private readonly HashSet<string> loggedWarnings = new HashSet<string>();
     [Header("Shared Placement (optional scene reference)")]
     [Tooltip("Assign WorldPlacementCoordinator from Systems/WorldPlacement. Auto-find if empty.")]
     public WorldPlacementCoordinator placementCoordinator;
@@ -77,11 +84,27 @@ public class UniversalDecorGenerator : MonoBehaviour
 
     private void Start()
     {
-        if (generateRuntimeCosmeticsOnStart)
+        if (!generateAllDecorInEditor && generateRuntimeCosmeticsOnStart)
             GenerateRuntimeDetails();
     }
 
-    [ContextMenu("GENERATE: Static Decor In Editor")]
+    [ContextMenu("GENERATE: All Decor In Editor")]
+    public void GenerateAllEditorLayout()
+    {
+        if (Application.isPlaying)
+        {
+            Debug.LogWarning("[DECOR] Exit Play Mode before generating all scenery.", this);
+            return;
+        }
+        if (!Validate()) return;
+#if UNITY_EDITOR
+        UnityEditor.Undo.RecordObject(this, "Enable all-editor decor generation");
+#endif
+        generateAllDecorInEditor = true;
+        GenerateEditorLayout();
+    }
+
+    [ContextMenu("GENERATE: Editor Layout (Use Current Settings)")]
     public void GenerateEditorLayout()
     {
         if (Application.isPlaying)
@@ -90,17 +113,30 @@ public class UniversalDecorGenerator : MonoBehaviour
             return;
         }
         if (!Validate()) return;
+#if UNITY_EDITOR
+        UnityEditor.Undo.RecordObject(this, "Change decor generation seed");
+#endif
+        if (randomizeEditorSeedEveryGeneration)
+        {
+            int newSeed;
+            do { newSeed = Guid.NewGuid().GetHashCode(); } while (newSeed == editorSeed);
+            editorSeed = newSeed;
+        }
         ClearEditorLayout();
+        if (generateAllDecorInEditor)
+            DestroyGeneratedRoot(ref runtimeGeneratedRoot, RuntimeRootName);
+        Physics.SyncTransforms();
         editorGeneratedRoot = CreateRoot(EditorRootName);
+        Debug.Log($"[DECOR] Generating profile '{profile.name}', seed {editorSeed}, all groups={generateAllDecorInEditor}", this);
         Prepare(editorSeed, false);
-        int placed = GenerateGroups(UniversalDecorPlacementMode.EditorStatic, editorGeneratedRoot);
-        if (printPlacementSummary) Debug.Log("[DECOR] Editor layout created: " + placed + " objects. Save scene, then rebake NavMesh if paths changed.", this);
+        int placed = GenerateGroups(UniversalDecorPlacementMode.EditorStatic, editorGeneratedRoot, generateAllDecorInEditor);
+        Debug.Log("[DECOR] Editor layout created: " + placed + " objects; seed " + editorSeed + ". Save scene, then rebake NavMesh.", this);
 #if UNITY_EDITOR
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
 #endif
     }
 
-    [ContextMenu("CLEAR: Static Decor ONLY")]
+    [ContextMenu("CLEAR: Generated Editor Decor")]
     public void ClearEditorLayout()
     {
         if (Application.isPlaying) return;
@@ -115,7 +151,12 @@ public class UniversalDecorGenerator : MonoBehaviour
     {
         if (!Application.isPlaying)
         {
-            Debug.LogWarning("[DECOR] Runtime detail rerolls happen during Play Mode. Use Generate Static Decor in Edit Mode for trees/ruins.", this);
+            Debug.LogWarning("[DECOR] Runtime detail rerolls happen during Play Mode. Use Generate All Decor In Editor for the complete layout.", this);
+            return;
+        }
+        if (generateAllDecorInEditor)
+        {
+            Debug.Log("[DECOR] All groups are baked in Edit Mode. Runtime generation is disabled to avoid duplicates.", this);
             return;
         }
         if (!Validate()) return;
@@ -129,7 +170,7 @@ public class UniversalDecorGenerator : MonoBehaviour
 
     private bool Validate()
     {
-        if (profile == null)
+        if (profile == null || profile.groups == null)
         {
             Debug.LogError("[DECOR] Assign a UniversalDecorProfile asset.", this);
             return false;
@@ -154,13 +195,13 @@ public class UniversalDecorGenerator : MonoBehaviour
                 if (candidate != null && candidate.gameObject.scene == gameObject.scene)
                 { placementCoordinator = candidate; break; }
         }
-        if (placementCoordinator != null) placementCoordinator.RefreshCache();
         rng = new System.Random(seed);
         used.Clear();
         zones.Clear();
         fixedSourcePositions.Clear();
         permanentStatues.Clear();
-        loggedTouchWarnings.Clear();
+        loggedWarnings.Clear();
+        meshCorners.Clear();
         if (protectPermanentStatues)
         {
             foreach (PermanentGodStatueClearing landmark in
@@ -177,6 +218,8 @@ public class UniversalDecorGenerator : MonoBehaviour
                 permanentStatues.Add(landmark);
             }
         }
+        Physics.SyncTransforms();
+        if (placementCoordinator != null) placementCoordinator.RefreshCache();
         foreach (UniversalDecorZone zone in FindObjectsByType<UniversalDecorZone>(FindObjectsSortMode.None))
             if (zone != null && zone.gameObject.scene == gameObject.scene) zones.Add(zone);
         foreach (ElementSource source in FindObjectsByType<ElementSource>(FindObjectsSortMode.None))
@@ -191,38 +234,67 @@ public class UniversalDecorGenerator : MonoBehaviour
         }
     }
 
-    private int GenerateGroups(UniversalDecorPlacementMode mode, Transform parent)
+    private int GenerateGroups(UniversalDecorPlacementMode mode, Transform parent, bool includeAllGroups = false)
     {
-        if (parent == null || profile == null) return 0;
+        if (parent == null || profile == null || profile.groups == null) return 0;
         int total = 0;
         foreach (UniversalDecorGroup group in profile.groups)
         {
-            if (group == null || !group.enabled || group.placementMode != mode || group.count <= 0) continue;
-            if (group.kind == UniversalDecorKind.FunctionalElementSource && mode != UniversalDecorPlacementMode.EditorStatic)
+            if (group == null || !group.enabled) continue;
+            // Functional sources always exist in Edit Mode, even if an older asset
+            // still has RuntimeCosmetic selected. No runtime source registration race.
+            UniversalDecorPlacementMode groupMode = group.IsSource
+                ? UniversalDecorPlacementMode.EditorStatic : group.placementMode;
+            if (!includeAllGroups && groupMode != mode) continue;
+            if (group.count <= 0)
             {
-                Debug.LogWarning("[DECOR] Functional ElementSources may only be generated in Edit Mode, before level directors count them. Skipping " + group.groupName, this);
+                if (printPlacementSummary) Debug.Log($"[DECOR] {group.groupName}: 0/0 (count is zero).", this);
                 continue;
             }
+            if (!group.IsSource && (group.elementalTouchChance > 0f || group.kind == UniversalDecorKind.AmbientElemental))
+                WarnOnce(group.groupName, "Legacy touch settings are ignored. Choose Elemental Source for genuine resources.");
             List<UniversalDecorPrefabOption> valid = new List<UniversalDecorPrefabOption>();
+            if (group.prefabs == null) { WarnOnce(group.groupName, "No prefab list; requested " + group.count); continue; }
             foreach (UniversalDecorPrefabOption option in group.prefabs)
             {
                 if (option == null || option.prefab == null || option.weight <= 0) continue;
-                bool hasSource = option.prefab.GetComponentInChildren<ElementSource>(true) != null;
-                if (group.kind == UniversalDecorKind.FunctionalElementSource && !hasSource)
+                ElementSource[] sources = option.prefab.GetComponentsInChildren<ElementSource>(true);
+                if (!option.prefab.activeSelf)
                 {
-                    Debug.LogWarning("[DECOR] Functional source prefab lacks ElementSource: " + option.prefab.name, option.prefab);
+                    WarnOnce(group.groupName, "Inactive prefab: " + option.prefab.name);
                     continue;
                 }
-                if (group.kind != UniversalDecorKind.FunctionalElementSource && hasSource)
+                if (option.prefab.GetComponentInChildren<ElementalDecorTouch>(true) != null ||
+                    option.prefab.GetComponentInChildren<ElementalAmbientProp>(true) != null)
                 {
-                    Debug.LogWarning("[DECOR] Decorative prefab carries ElementSource and would affect God Wrath: " + option.prefab.name + ". Use a source-free decorative variant.", option.prefab);
+                    WarnOnce(group.groupName, "Legacy elemental component on " + option.prefab.name + ". Use its plain visual prefab instead.");
                     continue;
                 }
+                if (!group.IsSource && sources.Length > 0)
+                {
+                    WarnOnce(group.groupName, "Normal scenery cannot contain ElementSource: " + option.prefab.name);
+                    continue;
+                }
+                if (group.IsSource && sources.Length == 0)
+                {
+                    if (group.touchElement == null)
+                    {
+                        WarnOnce(group.groupName, "Assign an ElementData asset in Element before generating " + option.prefab.name);
+                        continue;
+                    }
+                    if (group.elementalParticlePrefab == null && group.touchElement.loopingAuraPrefab == null)
+                    {
+                        WarnOnce(group.groupName, "Assign a visible Particle Prefab (or an ElementData looping aura) for " + option.prefab.name);
+                        continue;
+                    }
+                }
+                if (group.IsSource && sources.Length > 0)
+                    WarnOnce(group.groupName, "Existing ElementSource prefab keeps its own source settings: " + option.prefab.name);
                 valid.Add(option);
             }
             if (valid.Count == 0)
             {
-                Debug.LogWarning("[DECOR] Group '" + group.groupName + "' has no usable prefab options.", this);
+                Debug.LogWarning("[DECOR] Group '" + group.groupName + "': placed 0/" + group.count + " requested (no usable prefab options).", this);
                 continue;
             }
             List<UniversalDecorZone> allowedZones = new List<UniversalDecorZone>();
@@ -232,7 +304,7 @@ public class UniversalDecorGenerator : MonoBehaviour
                     if (!zone.blockAllDecoration && zone.zoneId == group.allowedZoneId) allowedZones.Add(zone);
                 if (allowedZones.Count == 0)
                 {
-                    Debug.LogWarning("[DECOR] No allowed zone found with ID '" + group.allowedZoneId + "' for " + group.groupName, this);
+                    Debug.LogWarning("[DECOR] " + group.groupName + ": placed 0/" + group.count + " requested; no allowed zone found with ID '" + group.allowedZoneId + "'", this);
                     continue;
                 }
             }
@@ -242,129 +314,259 @@ public class UniversalDecorGenerator : MonoBehaviour
                     clusters.Add(RandomXZ(allowedZones));
 
             int completed = 0;
-            int wanted = Mathf.Min(group.count, Mathf.Max(0, safetyMaximumObjects - total));
+            int requested = Mathf.Max(0, group.count);
+            int wanted = Mathf.Min(requested, Mathf.Max(0, safetyMaximumObjects - total));
+            int surfaceRejected = 0, slopeRejected = 0, spacingRejected = 0, waterRejected = 0;
+            int attempts = Mathf.Max(1, maxPlacementAttemptsPerObject);
             for (int i = 0; i < wanted; i++)
             {
-                bool success = false;
-                for (int attempt = 0; attempt < maxPlacementAttemptsPerObject; attempt++)
+                for (int attempt = 0; attempt < attempts; attempt++)
                 {
                     UniversalDecorPrefabOption chosen = WeightedChoice(valid);
                     float scale = Mathf.Lerp(chosen.uniformScale.x, chosen.uniformScale.y, (float)rng.NextDouble());
                     scale = Mathf.Max(.05f, scale);
-                    float footprint = Mathf.Max(.1f, chosen.footprintRadius * scale);
-                    Vector3 point = group.useClusters && clusters.Count > 0
-                        ? ClusterCandidate(clusters, group.clusterRadius)
-                        : RandomXZ(allowedZones);
-                    if (!InAllowedZones(point, allowedZones) || !TrySurface(point, out Vector3 groundPoint, out Vector3 normal)) continue;
-                    if (Vector3.Angle(normal, Vector3.up) > group.maximumSlopeDegrees) continue;
-                    if (IsBlocked(groundPoint, footprint + group.extraSpacing)) continue;
+                    bool tryCluster = group.useClusters && clusters.Count > 0 &&
+                        (!allowClusterFallback || attempt < Mathf.CeilToInt(attempts * .6f));
+                    Vector3 point = tryCluster ? ClusterCandidate(clusters, group.clusterRadius) : RandomXZ(allowedZones);
+                    if (!InAllowedZones(point, allowedZones) || !TrySurface(point, out Vector3 groundPoint, out Vector3 normal)) { surfaceRejected++; continue; }
+                    if (Vector3.Angle(normal, Vector3.up) > group.maximumSlopeDegrees) { slopeRejected++; continue; }
+                    float yaw = chosen.randomYaw ? (float)rng.NextDouble() * 360f : 0f;
+                    Quaternion rotation = (chosen.alignToSlope ? Quaternion.FromToRotation(Vector3.up, normal) : Quaternion.identity)
+                        * Quaternion.Euler(0f, yaw, 0f) * chosen.prefab.transform.rotation;
+                    float footprint = CalculateFootprint(chosen, group, rotation, scale);
+                    float reserved = footprint + Mathf.Max(0f, group.extraSpacing);
+                    if (IsBlocked(groundPoint, reserved)) { spacingRejected++; continue; }
                     if (placementCoordinator != null &&
-                        !placementCoordinator.CanPlaceDecor(groundPoint, footprint + group.extraSpacing,
+                        !placementCoordinator.CanPlaceDecor(groundPoint, reserved,
                             group.waterPlacement, group.extraWaterClearance,
-                            group.shorelineMinDistance, group.shorelineMaxDistance)) continue;
-                    GameObject spawned = Spawn(chosen, group, groundPoint, normal, scale, parent);
+                            group.shorelineMinDistance, group.shorelineMaxDistance)) { waterRejected++; continue; }
+                    GameObject spawned = Spawn(chosen, group, groundPoint, rotation, scale, reserved, parent);
                     if (spawned == null) continue;
-                    used.Add(new Placed(groundPoint, footprint + group.extraSpacing));
-                    success = true;
+                    used.Add(new Placed(groundPoint, reserved));
                     completed++;
                     total++;
                     break;
                 }
-                if (!success && i == wanted - 1)
-                    Debug.LogWarning("[DECOR] '" + group.groupName + "' couldn't fit its last object. Try fewer items, smaller footprints, or wider zones.", this);
+
             }
-            if (printPlacementSummary)
-                Debug.Log("[DECOR] " + group.groupName + ": " + completed + "/" + wanted + " placed (" + mode + ")", this);
+            if (completed < requested)
+                Debug.LogWarning($"[DECOR] {group.groupName}: placed {completed}/{requested} requested. " +
+                    $"Safety-cap allowance={wanted}; rejected attempts: ground/zone={surfaceRejected}, slope={slopeRejected}, " +
+                    $"spacing/obstacles/clearings={spacingRejected}, water={waterRejected}. " +
+                    "Try more attempts, fewer objects, wider zones, or smaller accurate footprints; raise the safety cap only if needed.", this);
+            else if (printPlacementSummary)
+                Debug.Log($"[DECOR] {group.groupName}: placed {completed}/{requested} requested ({mode}).", this);
         }
         return total;
     }
 
-    private GameObject Spawn(UniversalDecorPrefabOption option, UniversalDecorGroup group,
-                             Vector3 point, Vector3 normal, float scale, Transform parent)
+    // Measure the corners of real renderer bounds once per prefab option.
+    // The candidate rotation and scale are then applied before the spacing check.
+    private List<Vector3> GetMeshCorners(UniversalDecorPrefabOption option)
     {
+        if (meshCorners.TryGetValue(option, out List<Vector3> cached)) return cached;
+        var corners = new List<Vector3>();
+        Transform root = option.prefab.transform;
+        foreach (Renderer renderer in option.prefab.GetComponentsInChildren<Renderer>(true))
+        {
+            if (!IsPhysicalRenderer(renderer, root)) continue;
+            Bounds bounds = renderer.localBounds;
+            Matrix4x4 relative = root.worldToLocalMatrix * renderer.localToWorldMatrix;
+            for (int x = -1; x <= 1; x += 2)
+                for (int y = -1; y <= 1; y += 2)
+                    for (int z = -1; z <= 1; z += 2)
+                    {
+                        Vector3 local = bounds.center + Vector3.Scale(bounds.extents, new Vector3(x, y, z));
+                        corners.Add(Vector3.Scale(relative.MultiplyPoint3x4(local), root.localScale));
+                    }
+        }
+        meshCorners[option] = corners;
+        return corners;
+    }
+
+    private static bool IsPhysicalRenderer(Renderer renderer, Transform root)
+    {
+        if (renderer == null || !renderer.enabled ||
+            !(renderer is MeshRenderer || renderer is SkinnedMeshRenderer)) return false;
+        Transform cursor = renderer.transform;
+        while (cursor != null && cursor != root)
+        {
+            if (!cursor.gameObject.activeSelf) return false;
+            cursor = cursor.parent;
+        }
+        return true;
+    }
+
+    private float CalculateFootprint(UniversalDecorPrefabOption option, UniversalDecorGroup group,
+        Quaternion rotation, float scale)
+    {
+        float radius = Mathf.Max(.1f, option.footprintRadius * scale);
+        if (group.automaticFootprint)
+        {
+            var corners = GetMeshCorners(option);
+            if (corners.Count > 0)
+            {
+                float maxSquared = 0f;
+                foreach (Vector3 corner in corners)
+                {
+                    Vector3 v = rotation * (corner * scale);
+                    maxSquared = Mathf.Max(maxSquared, v.x * v.x + v.z * v.z);
+                }
+                radius = Mathf.Sqrt(maxSquared);
+            }
+        }
+        return Mathf.Max(.1f, radius * Mathf.Max(.1f, group.footprintMultiplier));
+    }
+
+    private GameObject Spawn(UniversalDecorPrefabOption option, UniversalDecorGroup group,
+                             Vector3 point, Quaternion rotation, float scale, float reservedRadius, Transform parent)
+    {
+        // An unscaled placement root keeps the model, collection trigger and aura independent.
+        // This also keeps the shared placement marker centered on the original ground point.
+        GameObject placement = new GameObject("Decor_" + group.groupName + "_" + option.prefab.name);
+        placement.transform.SetParent(parent, false);
+        placement.transform.position = point;
+        placement.transform.rotation = Quaternion.identity;
+        SetWorldScale(placement.transform, 1f);
         GameObject obj;
 #if UNITY_EDITOR
         if (!Application.isPlaying && UnityEditor.PrefabUtility.IsPartOfPrefabAsset(option.prefab))
-            obj = UnityEditor.PrefabUtility.InstantiatePrefab(option.prefab, parent) as GameObject;
+            obj = UnityEditor.PrefabUtility.InstantiatePrefab(option.prefab, placement.transform) as GameObject;
         else
 #endif
-        obj = Instantiate(option.prefab, parent);
-        if (obj == null) return null;
-        obj.name = "Decor_" + group.groupName + "_" + option.prefab.name;
-        obj.transform.position = point + Vector3.up * option.verticalOffset;
-        float yaw = option.randomYaw ? (float)rng.NextDouble() * 360f : 0f;
-        obj.transform.rotation = (option.alignToSlope ? Quaternion.FromToRotation(Vector3.up, normal) : Quaternion.identity)
-                                 * Quaternion.Euler(0f, yaw, 0f) * option.prefab.transform.rotation;
-        obj.transform.localScale = option.prefab.transform.localScale * scale;
-        DecorGeneratedFootprint footprint = obj.GetComponent<DecorGeneratedFootprint>();
-        if (footprint == null) footprint = obj.AddComponent<DecorGeneratedFootprint>();
-        footprint.radius = Mathf.Max(.1f, option.footprintRadius * scale);
-        footprint.kind = group.kind;
-        if (group.kind == UniversalDecorKind.AmbientElemental)
+        obj = Instantiate(option.prefab, placement.transform);
+        if (obj == null)
         {
-            ElementalAmbientProp ambient = obj.GetComponent<ElementalAmbientProp>();
-            if (ambient == null) ambient = obj.AddComponent<ElementalAmbientProp>();
-            ambient.element = group.ambientElement;
+            if (Application.isPlaying) Destroy(placement); else DestroyImmediate(placement);
+            return null;
         }
-        TryMakeElementalTouchVariant(obj, group);
-        return obj;
+        obj.transform.position = point + Vector3.up * option.verticalOffset;
+        obj.transform.rotation = rotation;
+        obj.transform.localScale = option.prefab.transform.localScale * scale;
+        if (group.snapBottomToGround)
+            SnapBottomToGround(obj, point.y + option.verticalOffset);
+
+        DecorGeneratedFootprint footprint = placement.AddComponent<DecorGeneratedFootprint>();
+        footprint.radius = reservedRadius;
+        footprint.kind = group.IsSource ? UniversalDecorKind.FunctionalElementSource : UniversalDecorKind.NormalScenery;
+        // Remove duplicate marker components inherited from a template, on this copy only.
+        foreach (DecorGeneratedFootprint old in obj.GetComponentsInChildren<DecorGeneratedFootprint>(true))
+        {
+            if (Application.isPlaying) Destroy(old); else DestroyImmediate(old);
+        }
+        if (group.IsSource)
+        {
+            ElementSource[] existing = obj.GetComponentsInChildren<ElementSource>(true);
+            if (existing.Length == 0)
+                CreateFunctionalSource(placement, obj, group, point);
+            else if (existing.Length == 1)
+                BindSourceModelVisuals(existing[0], obj);
+            else WarnOnce(group.groupName, "Multi-source prefab needs separate Persistent Renderers and embedded effect assignments for each source: " + option.prefab.name);
+        }
+        return placement;
     }
 
-    // Turns a random fraction of ordinary decorations into glowing, touchable
-    // elemental props. No ElementSource is created, so enemy siphoning and source
-    // depletion continue to use the actual ElementSource objects in the scene.
-    private void TryMakeElementalTouchVariant(GameObject obj, UniversalDecorGroup group)
+    private static void SetWorldScale(Transform transform, float size)
     {
-        if (obj == null || group.elementalTouchChance <= 0f ||
-            rng.NextDouble() >= Mathf.Clamp01(group.elementalTouchChance)) return;
-        if (group.touchElement == null)
-        {
-            WarnTouchOnce(group.groupName, "Touch Element is empty. Assign an ElementData asset.");
-            return;
-        }
+        Vector3 p = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
+        transform.localScale = new Vector3(size / Mathf.Max(.0001f, Mathf.Abs(p.x)),
+            size / Mathf.Max(.0001f, Mathf.Abs(p.y)), size / Mathf.Max(.0001f, Mathf.Abs(p.z)));
+    }
 
-        // Avoid invisible touch-to-transform objects. A prefab with its own
-        // particles works too; otherwise supply a particle effect prefab.
-        bool hasParticles = obj.GetComponentInChildren<ParticleSystem>(true) != null;
-        if (!hasParticles && group.elementalParticlePrefab == null)
-        {
-            WarnTouchOnce(group.groupName, "No ParticleSystem found. Assign Elemental Particle Prefab (or use a prefab that already has particles).");
-            return;
-        }
+    private static void SnapBottomToGround(GameObject obj, float groundY)
+    {
+        float minY = float.PositiveInfinity;
+        foreach (Renderer renderer in obj.GetComponentsInChildren<Renderer>(true))
+            if (IsPhysicalRenderer(renderer, obj.transform)) minY = Mathf.Min(minY, renderer.bounds.min.y);
+        if (!float.IsInfinity(minY)) obj.transform.position += Vector3.up * (groundY - minY);
+    }
 
-        GameObject triggerObject = new GameObject("ElementalTouch_" + group.touchElement.name);
-        triggerObject.transform.SetParent(obj.transform, false);
-        triggerObject.transform.localPosition = new Vector3(0f, group.touchHeight, 0f);
+    private void CreateFunctionalSource(GameObject placement, GameObject model, UniversalDecorGroup group, Vector3 point)
+    {
+        // Only called during editor generation. All fields are serialized before Awake runs.
+        if (group.disableEmbeddedSourceEffects)
+        {
+            foreach (ParticleSystem ps in model.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main; main.playOnAwake = false;
+                var emission = ps.emission; emission.enabled = false;
+                ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ParticleSystemRenderer renderer = ps.GetComponent<ParticleSystemRenderer>();
+                if (renderer != null) renderer.enabled = false;
+            }
+            foreach (Light light in model.GetComponentsInChildren<Light>(true)) light.enabled = false;
+        }
+        if (group.sourcePassThrough)
+        {
+            foreach (Collider col in model.GetComponentsInChildren<Collider>(true)) col.enabled = false;
+            foreach (Rigidbody rb in model.GetComponentsInChildren<Rigidbody>(true))
+            { rb.isKinematic = true; rb.useGravity = false; }
+        }
+        GameObject triggerObject = new GameObject("Source_" + group.touchElement.name);
+        triggerObject.transform.SetParent(placement.transform, false);
+        triggerObject.transform.position = point + Vector3.up * group.touchHeight;
+        SetWorldScale(triggerObject.transform, 1f);
         SphereCollider trigger = triggerObject.AddComponent<SphereCollider>();
         trigger.isTrigger = true;
-        trigger.radius = Mathf.Max(0.1f, group.touchRadius);
+        trigger.radius = Mathf.Max(.1f, group.touchRadius);
 
-        if (group.elementalParticlePrefab != null)
-        {
-            GameObject particles = Instantiate(group.elementalParticlePrefab, triggerObject.transform);
-            particles.name = "ElementalParticles";
-            particles.transform.localPosition = Vector3.zero;
-            particles.transform.localRotation = Quaternion.identity;
-        }
+        GameObject effects = new GameObject("SourceEffectsAnchor");
+        effects.transform.SetParent(placement.transform, false);
+        effects.transform.position = point + Vector3.up * group.elementalParticleHeight;
+        SetWorldScale(effects.transform, Mathf.Max(.1f, group.elementalParticleScale));
 
-        ElementalDecorTouch touch = triggerObject.AddComponent<ElementalDecorTouch>();
-        touch.elementToGrant = group.touchElement;
-        touch.cooldownSeconds = Mathf.Max(0f, group.touchReuseSeconds);
-        touch.requireParticleSystem = true;
-        touch.onlyOncePerVisit = true;
-        touch.visualRoot = obj.transform;
-        touch.maximumSuccessfulGrants = Mathf.Max(1, group.touchMaxGrants);
-        touch.turnBlackWhenDepleted = group.turnBlackWhenDepleted;
-        touch.depletedColor = group.depletedColor;
-        touch.stopParticlesWhenDepleted = group.stopParticlesWhenDepleted;
-        touch.disableLightsWhenDepleted = group.disableLightsWhenDepleted;
-        touch.InitializeRuntimeState();
+        ElementSource source = triggerObject.AddComponent<ElementSource>();
+        source.grantsElement = group.touchElement;
+        source.startingCharges = Mathf.Max(1, group.touchMaxGrants);
+        source.absorbCooldown = Mathf.Max(0f, group.touchReuseSeconds);
+        source.countsForWrath = group.sourceCountsForWrath;
+        source.requiresWeather = group.sourceRequiresWeather;
+        source.onlyDuring = group.sourceRequiredWeather;
+        // Fire always extinguishes in rain, snow and storm for auto-generated sources.
+        source.extinguishedByRainOrSnow = group.extinguishDuringWetWeather || group.touchElement.id == ElementId.Fire;
+        source.effectsAnchor = effects.transform;
+        source.defaultAuraPrefab = group.elementalParticlePrefab;
+        source.unavailableEffectPrefab = group.unavailableEffectPrefab;
+        source.forceHierarchyParticleScaling = true;
+        source.tintWhenDepleted = true;
+        source.tintAllPersistentRenderersOnDepletion = true;
+        source.depletedColor = Color.black;
+        var meshes = new List<Renderer>();
+        foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            if (IsPhysicalRenderer(renderer, model.transform)) meshes.Add(renderer);
+        source.persistentRenderers = meshes.ToArray();
+        source.tintRenderer = null; // keep original material colors while available
+        BindSourceModelVisuals(source, model);
     }
 
-    private void WarnTouchOnce(string groupName, string issue)
+    // Bind the whole model and its embedded effects for single-source prefabs.
+    // Multiple independent sources retain their own explicit visual assignments.
+    private static void BindSourceModelVisuals(ElementSource source, GameObject model)
     {
-        string key = groupName + ":" + issue;
-        if (loggedTouchWarnings.Add(key))
+        if (source == null) return;
+        source.tintWhenDepleted = true;
+        source.tintAllPersistentRenderersOnDepletion = true;
+        source.depletedColor = Color.black;
+        var meshes = new List<Renderer>();
+        if (source.persistentRenderers != null) meshes.AddRange(source.persistentRenderers);
+        foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            if (IsPhysicalRenderer(renderer, model.transform) && !meshes.Contains(renderer)) meshes.Add(renderer);
+        source.persistentRenderers = meshes.ToArray();
+        var particles = new List<ParticleSystem>();
+        if (source.embeddedFireParticles != null) particles.AddRange(source.embeddedFireParticles);
+        foreach (var ps in model.GetComponentsInChildren<ParticleSystem>(true))
+            if (!particles.Contains(ps)) particles.Add(ps);
+        source.embeddedFireParticles = particles.ToArray();
+        var lights = new List<Light>();
+        if (source.embeddedFireLights != null) lights.AddRange(source.embeddedFireLights);
+        foreach (var light in model.GetComponentsInChildren<Light>(true))
+            if (!lights.Contains(light)) lights.Add(light);
+        source.embeddedFireLights = lights.ToArray();
+    }
+
+    private void WarnOnce(string groupName, string issue)
+    {
+        if (loggedWarnings.Add(groupName + ":" + issue))
             Debug.LogWarning("[DECOR] " + groupName + ": " + issue, this);
     }
 
@@ -404,10 +606,10 @@ public class UniversalDecorGenerator : MonoBehaviour
                         valid++;
             }
             Debug.Log("[DECOR CHECK] " + group.groupName + ": Count=" + group.count +
-                ", Placement=" + group.placementMode +
+                ", Placement=" + (generateAllDecorInEditor || group.IsSource ? UniversalDecorPlacementMode.EditorStatic : group.placementMode) +
                 ", ValidPrefabOptions=" + valid +
-                ", ElementalChance=" + Mathf.RoundToInt(group.elementalTouchChance * 100f) +
-                "%, WaterPlacement=" + group.waterPlacement, this);
+                ", Kind=" + (group.IsSource ? "Elemental Source" : "Normal Scenery") +
+                ", WaterPlacement=" + group.waterPlacement, this);
         }
     }
 
@@ -467,17 +669,25 @@ public class UniversalDecorGenerator : MonoBehaviour
             float nx = (sample.x - p.x) / s.x;
             float nz = (sample.z - p.z) / s.z;
             if (nx < 0f || nx > 1f || nz < 0f || nz > 1f) return false;
-            hitPoint.y = targetTerrain.SampleHeight(sample); // WORLD Y in Unity 6.
+            hitPoint.y = p.y + targetTerrain.terrainData.GetInterpolatedHeight(nx, nz);
             normal = targetTerrain.terrainData.GetInterpolatedNormal(nx, nz).normalized;
             return true;
         }
         Vector3 center = areaCenter != null ? areaCenter.position : transform.position;
         Vector3 origin = new Vector3(sample.x, center.y + raycastHeight, sample.z);
-        if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit,
-                raycastHeight * 2f + 50f, groundMask, QueryTriggerInteraction.Ignore)) return false;
-        hitPoint = hit.point;
-        normal = hit.normal;
-        return normal.y > .2f;
+        // Do not place new decorations on top of previously generated props.
+        RaycastHit[] hits = Physics.RaycastAll(origin, Vector3.down,
+            raycastHeight * 2f + 50f, groundMask, QueryTriggerInteraction.Ignore);
+        Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.collider == null || hit.collider.GetComponentInParent<DecorGeneratedFootprint>() != null) continue;
+            if (hit.normal.y <= .2f) continue;
+            hitPoint = hit.point;
+            normal = hit.normal;
+            return true;
+        }
+        return false;
     }
 
     private Vector3 RandomXZ(List<UniversalDecorZone> allowedZones)
@@ -540,10 +750,18 @@ public class UniversalDecorGenerator : MonoBehaviour
 
     private void DestroyGeneratedRoot(ref Transform cached, string expectedName)
     {
-        Transform actual = FindRoot(expectedName);
-        if (actual != null)
+        // Remove every exact generated root, including duplicates left by older versions.
+        // Never remove manually authored objects outside these reserved roots.
+        for (int i = transform.childCount - 1; i >= 0; i--)
         {
-            if (Application.isPlaying) Destroy(actual.gameObject);
+            Transform actual = transform.GetChild(i);
+            if (actual.name != expectedName) continue;
+            if (Application.isPlaying)
+            {
+                actual.gameObject.SetActive(false);
+                actual.name = expectedName + "_PendingDestroy";
+                Destroy(actual.gameObject);
+            }
             else DestroyImmediate(actual.gameObject);
         }
         cached = null;

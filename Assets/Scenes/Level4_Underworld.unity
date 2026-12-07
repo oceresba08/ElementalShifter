@@ -11764,19 +11764,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1332902935}
+    m_TransformParent: {fileID: 1728501751}
     m_Modifications:
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 314.0078
+      value: 139.00781
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.24144998
+      value: -0.39855
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 266.08038
+      value: 91.08038
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11784,15 +11784,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 562178163621658691, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -11814,6 +11814,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1743240812}
+    - target: {fileID: 2793040114322926367, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7241046414426712154, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 98.2
@@ -11862,6 +11866,10 @@ PrefabInstance:
       propertyPath: 'riverPoints.Array.data[8]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 9098254980811263775, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2756130951611634177, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
@@ -11899,7 +11907,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1164516914127637463, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1979602262}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5671077270998831944, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 224695394}
   m_SourcePrefab: {fileID: 100100000, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
 --- !u!4 &224695390 stripped
 Transform:
@@ -11911,6 +11922,57 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1164516914127637463, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
   m_PrefabInstance: {fileID: 224695389}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &224695392 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5671077270998831944, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
+  m_PrefabInstance: {fileID: 224695389}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &224695393 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8851392077577866547, guid: 263f625b352180c419de8a4ded756ba9, type: 3}
+  m_PrefabInstance: {fileID: 224695389}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224695392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26a8b815181db52438f33dee3150877b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalWaterBody
+--- !u!114 &224695394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224695392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f78c1c89eb6383438c54c4731d9a8b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HadesRiverOfSouls
+  river: {fileID: 224695393}
+  player: {fileID: 1714861632}
+  playerBodyCollider: {fileID: 8560594564453106493}
+  ballVisual: {fileID: 1714861631}
+  handPrefab: {fileID: 8612033256735028451, guid: f468fc81057f4a443a01466f34442949, type: 3}
+  soulRiverMaterial: {fileID: 2100000, guid: 33fd571bbd8dc24409beb9a14897e26a, type: 2}
+  runTracker: {fileID: 228343277}
+  environmentDirector: {fileID: 592309416}
+  onRiverDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  contactTolerance: 0.06
+  depthBelowSurface: 8
+  fallbackBallRadius: 0.5
+  sweepStep: 0.25
+  riseSeconds: 0.45
+  dragSeconds: 1.25
+  handHiddenDepth: 2.5
+  sinkDistance: 4
+  handScaleMultiplier: 1
+  handGrabOffset: {x: 0, y: 0.15, z: 0}
+  defeatReason: HADES'S WRATH - DRAGGED INTO THE RIVER OF SOULS
+  logEvents: 1
 --- !u!1 &228343276
 GameObject:
   m_ObjectHideFlags: 0
@@ -13651,10 +13713,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
@@ -13673,6 +13741,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 422114014}
   tintWhenWet: 0
   normalColor: {r: 0.8661598, g: 1, b: 0, a: 1}
@@ -13682,7 +13751,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.5884239, g: 0.6, b: 0.38039216, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -13963,6 +14035,7 @@ GameObject:
   - component: {fileID: 446887975}
   - component: {fileID: 446887976}
   - component: {fileID: 446887977}
+  - component: {fileID: 446887978}
   m_Layer: 0
   m_Name: WeatherSystem
   m_TagString: Untagged
@@ -13999,6 +14072,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeatherManager
   startingWeather: 0
+  backgroundWeather: 0
+  wrathOverrideActive: 0
+  wrathWeather: 0
+  cloudOverrideActive: 0
+  cloudWeather: 0
+  cloudSecondsRemaining: 0
 --- !u!114 &446887977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14018,6 +14097,42 @@ MonoBehaviour:
   followTarget: {fileID: 1714861631}
   followPlayer: 1
   followOffset: {x: 0, y: 9, z: 0}
+--- !u!114 &446887978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446887974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d18a0712c84be24bb084f52f1d8110e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelWeatherForecast
+  godWrath: {fileID: 1891282667}
+  levelDirector: {fileID: 592309416}
+  runForecast: 1
+  startingWeather:
+    clear: 35
+    rain: 15
+    storm: 50
+    snow: 0
+  laterWeather:
+    clear: 45
+    rain: 30
+    storm: 20
+    snow: 5
+  changeChancePercent: 35
+  minSecondsBetweenChecks: 60
+  maxSecondsBetweenChecks: 100
+  forceStormDuringZeusWrath: 1
+  pauseForecastDuringOtherWrath: 1
+  logForecast: 1
+  lastForecast: 0
+  secondsUntilNextCheck: 0
+  cloudOverrideActive: 0
+  cloudSecondsRemaining: 0
+  defaultCloudSeconds: 15
 --- !u!1001 &471142652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14576,7 +14691,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 592309415}
-  - component: {fileID: 592309418}
+  - component: {fileID: 592309416}
   m_Layer: 0
   m_Name: UnderworldWrathSystem
   m_TagString: Untagged
@@ -14599,7 +14714,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 431615394}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &592309418
+--- !u!114 &592309416
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -14608,21 +14723,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 592309414}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5622d8f32de3cb34f8f7ccf451b09bea, type: 3}
+  m_Script: {fileID: 11500000, guid: 87e8978897bdd4c44a601f9d0ad01087, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnderworldWrathDirector
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentWrathDirector
+  levelName: DIVINE DOMAIN
   levelSeconds: 360
-  lossWhenAllSourcesDepleted: 1
-  victoryWhenAllVoidsDefeated: 1
-  hadesWrath: {fileID: 1891282665}
+  loseWhenAllSourcesDepleted: 1
+  winWhenAllVoidsDefeated: 1
+  resourceLedger: {fileID: 0}
+  godWrath: {fileID: 1891282667}
   timerText: {fileID: 895586115}
-  remainingEnemiesText: {fileID: 94017420}
-  remainingSourcesText: {fileID: 1224135078}
+  sourcesText: {fileID: 1224135078}
+  voidsText: {fileID: 94017420}
+  resultText: {fileID: 0}
   voidDeathPanel: {fileID: 603284520}
   godWrathPanel: {fileID: 698867961}
   sourcesDepletedPanel: {fileID: 701364020}
   victoryPanel: {fileID: 160367422}
-  resultText: {fileID: 0}
   godWrathReasonText: {fileID: 0}
   pauseOnFinish: 1
   logEvents: 1
@@ -21270,6 +21387,7 @@ GameObject:
   m_Component:
   - component: {fileID: 944989338}
   - component: {fileID: 944989339}
+  - component: {fileID: 944989340}
   m_Layer: 0
   m_Name: WorldDecoration
   m_TagString: Untagged
@@ -21324,7 +21442,10 @@ MonoBehaviour:
   maxPlacementAttemptsPerObject: 55
   safetyMaximumObjects: 2000
   protectPermanentStatues: 1
+  generateAllDecorInEditor: 1
+  randomizeEditorSeedEveryGeneration: 1
   editorSeed: 12345
+  allowClusterFallback: 1
   generateRuntimeCosmeticsOnStart: 1
   newRuntimeSeedEveryPlay: 1
   fixedRuntimeSeed: 54321
@@ -21332,6 +21453,38 @@ MonoBehaviour:
   editorGeneratedRoot: {fileID: 0}
   runtimeGeneratedRoot: {fileID: 0}
   placementCoordinator: {fileID: 111423161}
+--- !u!114 &944989340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944989337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a5d99a24535b844db17e3e21ebe6279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomLightningDecor
+  decorGenerator: {fileID: 944989339}
+  lightningElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
+  yellowLightningParticles: {fileID: 3119905368383410075, guid: 36969a665ae1e9349b4805c62b33fd31, type: 3}
+  eligibleGroupNames:
+  - LogsAndRocks
+  - BushesFerns
+  lightningSourceCount: 6
+  chargesPerSource: 3
+  countsForWrath: 1
+  makeSourcesPassThrough: 0
+  collectionRadius: 1.2
+  collectionHeight: 0.6
+  absorbCooldown: 0.8
+  particleScale: 2.5
+  particleHeight: 1.2
+  addYellowLight: 1
+  glowColor: {r: 1, g: 0.83, b: 0.12, a: 1}
+  lightIntensity: 2
+  lightRange: 4
+  actualLightningSources: 0
 --- !u!1 &953187374
 GameObject:
   m_ObjectHideFlags: 0
@@ -26923,8 +27076,7 @@ Transform:
   m_LocalPosition: {x: -175, y: -0.64, z: -175}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 224695390}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1337749482
@@ -31721,6 +31873,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 821614781}
+  - {fileID: 224695390}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1736250098
@@ -32824,10 +32977,10 @@ MonoBehaviour:
   playerHealth: {fileID: 1714861632}
   playerCombat: {fileID: 1714861624}
   abilities: {fileID: 1714861633}
-  levelDirector: {fileID: 0}
+  levelDirector: {fileID: 592309416}
   autoFindLevelDirector: 1
   forestDirector: {fileID: 0}
-  godWrathController: {fileID: 0}
+  godWrathController: {fileID: 1891282667}
   levelDisplayName: REALM OF HADES
   godName: HADES
   useDirectorLevelName: 1
@@ -35983,7 +36136,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1891282664}
   - component: {fileID: 1891282666}
-  - component: {fileID: 1891282665}
+  - component: {fileID: 1891282667}
   m_Layer: 0
   m_Name: HadesSoulSpawner
   m_TagString: Untagged
@@ -36006,28 +36159,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 431615394}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1891282665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1891282662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d6288406cd9f4d4190e397ec145f1d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HadesWrathController
-  levelDirector: {fileID: 592309418}
-  soulSpawner: {fileID: 1891282666}
-  godStatue: {fileID: 410903650}
-  wrathSourceTypes: 00000000i
-  sourcesToTriggerWrath: 1
-  triggerFromTime: 1
-  wrathAtSecondsRemaining: 60
-  wrathEffects:
-  - {fileID: 9174021880318085337, guid: 6315d4eaa1a58714f86105fcbdcd75c1, type: 3}
-  logEvents: 1
 --- !u!114 &1891282666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36056,6 +36187,73 @@ MonoBehaviour:
   raycastHeight: 30
   raycastDistance: 80
   logSpawns: 0
+--- !u!114 &1891282667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891282662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9340918557a5ea844ae8e5e2f3fd4607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GodWrathController
+  god: 3
+  customGodName: UNKNOWN GOD
+  levelDirector: {fileID: 592309416}
+  triggerFromSourceDepletion: 1
+  wrathSourceTypes: 00000000i
+  sourcesToTriggerWrath: 2
+  triggerFromOverallDepletion: 1
+  overallDepletionFraction: 0.5
+  triggerFromTime: 1
+  wrathAtSecondsRemaining: 60
+  godStatue: {fileID: 410903650}
+  wrathEffects:
+  - {fileID: 9174021880318085337, guid: 6315d4eaa1a58714f86105fcbdcd75c1, type: 3}
+  directionalLight: {fileID: 953187376}
+  wrathLightIntensity: 0.45
+  wrathLightColor: {r: 0.65, g: 0.7, b: 0.9, a: 1}
+  changeSkyboxOnWrath: 0
+  wrathSkybox: {fileID: 0}
+  onWrathStarted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1891282666}
+        m_TargetAssemblyTypeName: HadesSoulSpawner, Assembly-CSharp
+        m_MethodName: StartSpawning
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathStopped:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1891282666}
+        m_TargetAssemblyTypeName: HadesSoulSpawner, Assembly-CSharp
+        m_MethodName: StopSpawning
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  logEvents: 1
+  totalTrackedSources: 0
+  depletedWrathSources: 0
+  totalLevelSources: 0
+  depletedLevelSources: 0
+  overallWrathThreshold: 0
+  wrathTriggerReason: None
 --- !u!1 &1896845857
 GameObject:
   m_ObjectHideFlags: 0
@@ -36232,10 +36430,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
@@ -36254,6 +36458,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 1897649471}
   tintWhenWet: 0
   normalColor: {r: 0, g: 0.2537744, b: 1, a: 1}
@@ -36263,7 +36468,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -40842,6 +41050,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+--- !u!135 &8560594564453106493 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 4213355077556417569, guid: af66b5b80c947644d84f733ce0d000cd, type: 3}
+  m_PrefabInstance: {fileID: 8560594564453106492}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

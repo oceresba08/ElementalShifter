@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -14,6 +13,9 @@ public class EnvironmentWrathDirector : MonoBehaviour
     [Header("Level Rules")]
     public bool loseWhenAllSourcesDepleted = true;
     public bool winWhenAllVoidsDefeated = true;
+
+    [Header("Weighted resources (land and water)")]
+    public ResourceDepletionLedger resourceLedger;
 
     [Header("God Controller")]
     public GodWrathController godWrath;
@@ -45,8 +47,8 @@ public class EnvironmentWrathDirector : MonoBehaviour
     public bool WrathActive =>
         godWrath != null && godWrath.WrathActive;
 
-    public int TotalSources => sources.Count;
-    public int RemainingSources => CountRemainingSources();
+    public int TotalSources => resourceLedger != null && resourceLedger.Ready ? resourceLedger.TotalSources : sources.Count;
+    public int RemainingSources => resourceLedger != null && resourceLedger.Ready ? resourceLedger.RemainingSources : CountRemainingSources();
 
     public int RemainingEnemies { get; private set; }
 
@@ -80,8 +82,12 @@ public class EnvironmentWrathDirector : MonoBehaviour
             godWrath =
                 FindFirstObjectByType<GodWrathController>();
 
+        if (godWrath != null && godWrath.levelDirector == null) godWrath.levelDirector = this;
+
         RegisterSources();
         RegisterPlayers();
+        if (resourceLedger == null) resourceLedger = GetComponent<ResourceDepletionLedger>();
+        if (resourceLedger == null) resourceLedger = gameObject.AddComponent<ResourceDepletionLedger>();
 
         RemainingEnemies = CountAliveEnemies();
         hadEnemies = RemainingEnemies > 0;
@@ -110,13 +116,6 @@ public class EnvironmentWrathDirector : MonoBehaviour
             return;
         }
 
-        if (loseWhenAllSourcesDepleted &&
-            sources.Count > 0 &&
-            RemainingSources == 0)
-        {
-            Lose("ALL ELEMENT SOURCES EXHAUSTED");
-            return;
-        }
 
         if (Time.time >= nextEnemyCheck)
         {
@@ -183,15 +182,21 @@ public class EnvironmentWrathDirector : MonoBehaviour
 
     private void OnSourceDepleted(ElementSource source)
     {
-        if (Finished)
-            return;
+        // LateUpdate checks both water and land, including partial ocean depletion.
+        // Do not end the trial using the old land-only list.
+    }
 
-        if (loseWhenAllSourcesDepleted &&
-            sources.Count > 0 &&
-            RemainingSources == 0)
+    private void LateUpdate()
+    {
+        if (Finished || resourceLedger == null) return;
+        resourceLedger.RefreshCounts();
+        if (loseWhenAllSourcesDepleted && TotalSources > 0 && RemainingSources == 0)
         {
             Lose("ALL ELEMENT SOURCES EXHAUSTED");
+            return;
         }
+        if (godWrath != null) godWrath.EvaluateResourceWrath();
+        RefreshHUD();
     }
 
     // ==================================

@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
+using UnityEngine.AI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Adds non-ElementSource gameplay to UniversalWaterBody (pond, river, ocean):
+/// Water gameplay and one shared resource pool per UniversalWaterBody (pond, river, ocean):
 /// Water/Ice touch, finite energy, depleted tint, freeze/thaw, drag, buoyancy,
 /// swim-up and currents. No collider required to detect water contact.
 /// </summary>
@@ -28,6 +30,35 @@ public class UniversalWaterGameplay : MonoBehaviour
     public bool continueWaterPhysicsWhenDepleted = true;
     [Tooltip("Print a Console line whenever a successful absorption consumes water energy.")]
     public bool logEnergyOnSuccessfulAbsorption = true;
+
+    [Header("Shared Resource / Void Access")]
+    public bool excludeFromElementalResources = false;
+    public bool countsForWrath = true;
+    public bool allowVoidAbsorption = true;
+    [Tooltip("Optional accessible shore positions. If empty, sample the baked NavMesh near the water surface.")]
+    public Transform[] voidAccessPoints;
+    [Range(1, 24)] public int maximumVoidAccessPoints = 8;
+    [Min(.5f)] public float shoreSampleDistance = 4f;
+    [Min(.1f)] public float maximumShoreHeightDifference = 3f;
+    private readonly List<ElementSource> voidProxies = new List<ElementSource>();
+    private bool warnedNoAccess;
+    private static Material defaultBlackWaterMaterial;
+    public bool IsOcean => body != null && body.shape == UniversalWaterBody.WaterShape.Ocean;
+    public int ResourceChargesRemaining => initialized ? Mathf.Clamp(remainingGrants, 0, StartingGrants) : StartingGrants;
+    public bool IsSoulRiver
+    {
+        get
+        {
+            for (Transform t = transform; t != null; t = t.parent)
+                if (t.GetComponent("HadesRiverOfSouls") != null) return true;
+            return false;
+        }
+    }
+    public bool IsElementalResource => isActiveAndEnabled && !excludeFromElementalResources && !IsSoulRiver &&
+        giveElementOnContact && finiteElementEnergy && rules != null && rules.waterElement != null;
+    public ElementData OriginalWaterElement => rules != null ? rules.waterElement : null;
+    public ElementData CurrentWaterElement => rules == null ? null : isFrozen ? rules.iceElement : rules.waterElement;
+    public bool CanVoidDrain => IsElementalResource && allowVoidAbsorption && !isDepleted && ResourceChargesRemaining > 0 && CurrentWaterElement != null;
 
     [Header("Weather and ice")]
     public bool respondToWeather = true;
@@ -72,7 +103,10 @@ public class UniversalWaterGameplay : MonoBehaviour
     private float nextGrantTime;
     private float nextPlayerLookup;
     private float nextRendererLookup;
-    private bool weatherSubscribed;
+    private WeatherManager subscribedWeather;
+    private bool weatherInitialized;
+    private bool observedWeather;
+    private WeatherType lastObservedWeather;
     private bool cachedVisualSettings;
     private bool originalRipple;
     private bool originalScroll;
@@ -95,13 +129,19 @@ public class UniversalWaterGameplay : MonoBehaviour
 
     private void Start()
     {
+        if (IsSoulRiver) { enabled = false; return; }
         if (!initialized) InitializeRuntimeState();
+        // Water owns its charge pool. Legacy sources on this same body must not collect independently.
+        if (IsElementalResource)
+            foreach (ElementSource oldSource in GetComponentsInChildren<ElementSource>(true))
+                if (oldSource != null && !oldSource.IsWaterProxy) oldSource.enabled = false;
         FindPlayer();
         SubscribeWeather();
         if (respondToWeather && WeatherManager.Instance != null)
             ApplyWeather(WeatherManager.Instance.Current);
         pendingAppearance = true;
         RefreshAppearance();
+        BuildVoidAccessPoints();
     }
 
     /// <summary>Called by procedural pond spawner after serialized defaults are assigned.</summary>
@@ -117,20 +157,31 @@ public class UniversalWaterGameplay : MonoBehaviour
         nextGrantTime = 0f;
         pendingAppearance = true;
         if (Application.isPlaying) RefreshAppearance();
+        SyncVoidProxies();
     }
 
     private void SubscribeWeather()
     {
-        if (!Application.isPlaying || !respondToWeather || weatherSubscribed || WeatherManager.Instance == null) return;
-        WeatherManager.Instance.WeatherChanged += ApplyWeather;
-        weatherSubscribed = true;
+        if (!Application.isPlaying) return;
+        WeatherManager current = respondToWeather ? WeatherManager.Instance : null;
+        if (subscribedWeather != current || !weatherInitialized)
+        {
+            if (subscribedWeather != null) subscribedWeather.WeatherChanged -= ApplyWeather;
+            subscribedWeather = current;
+            if (subscribedWeather != null)
+            {
+                subscribedWeather.WeatherChanged += ApplyWeather;
+                if (initialized) ApplyWeather(subscribedWeather.Current);
+            }
+            weatherInitialized = true;
+        }
     }
 
     private void OnDisable()
     {
-        if (weatherSubscribed && WeatherManager.Instance != null)
-            WeatherManager.Instance.WeatherChanged -= ApplyWeather;
-        weatherSubscribed = false;
+        if (subscribedWeather != null) subscribedWeather.WeatherChanged -= ApplyWeather;
+        subscribedWeather = null;
+        weatherInitialized = false;
         playerInside = false;
         playerInDeepWater = false;
     }
@@ -138,6 +189,8 @@ public class UniversalWaterGameplay : MonoBehaviour
     private void ApplyWeather(WeatherType weather)
     {
         if (!respondToWeather || rules == null) return;
+        observedWeather = true;
+        lastObservedWeather = weather;
         if (weather == WeatherType.Snow && rules.freezeInSnow)
             SetFrozen(true);
         else if (weather != WeatherType.Snow && rules.thawInOtherWeather)
@@ -161,6 +214,7 @@ public class UniversalWaterGameplay : MonoBehaviour
         nextGrantTime = 0f;
         pendingAppearance = true;
         if (Application.isPlaying) RefreshAppearance();
+        SyncVoidProxies();
         FrozenChanged?.Invoke(this, isFrozen);
     }
 
@@ -170,7 +224,9 @@ public class UniversalWaterGameplay : MonoBehaviour
         Debug.Log("[WATER ENERGY] " + name + ": " + remainingGrants + "/" + StartingGrants +
             " grants left; Frozen=" + isFrozen + "; Depleted=" + isDepleted +
             "; Finite=" + finiteElementEnergy + "; OneGrantPerEntry=" + oneGrantPerEntry +
-            "; PlayerInside=" + playerInside, this);
+            "; PlayerInside=" + playerInside + "; Counted=" + IsElementalResource +
+            "; ResourceUnits=" + (IsElementalResource ? ResourceDepletionLedger.RemainingWaterUnits(this) : 0) + "/" +
+            (IsElementalResource ? ResourceDepletionLedger.TotalWaterUnits(this) : 0), this);
     }
 
     [ContextMenu("TEST: Apply Starting Grants Now (Play Mode)")]
@@ -203,6 +259,7 @@ public class UniversalWaterGameplay : MonoBehaviour
         nextGrantTime = 0f;
         pendingAppearance = true;
         if (Application.isPlaying) RefreshAppearance();
+        SyncVoidProxies();
     }
 
     private void SetDepleted()
@@ -211,6 +268,7 @@ public class UniversalWaterGameplay : MonoBehaviour
         isDepleted = true;
         pendingAppearance = true;
         RefreshAppearance();
+        SyncVoidProxies();
         Depleted?.Invoke(this);
     }
 
@@ -225,9 +283,16 @@ public class UniversalWaterGameplay : MonoBehaviour
 
     private void Update()
     {
-        if (!Application.isPlaying) return;
+        if (!Application.isPlaying || IsSoulRiver) return;
         if (!initialized) InitializeRuntimeState();
-        if (!weatherSubscribed && respondToWeather) SubscribeWeather();
+        SubscribeWeather();
+        if (respondToWeather && subscribedWeather != null && rules != null)
+        {
+            // Also handles managers that change Current without sending an event.
+            // Do not override the manual Freeze/Thaw test on every frame; only on actual weather changes.
+            if (!observedWeather || lastObservedWeather != subscribedWeather.Current)
+                ApplyWeather(subscribedWeather.Current);
+        }
         if (pendingAppearance && Time.unscaledTime >= nextRendererLookup)
         {
             nextRendererLookup = Time.unscaledTime + .5f;
@@ -262,7 +327,7 @@ public class UniversalWaterGameplay : MonoBehaviour
 
     private void TryGrantElement()
     {
-        if (!giveElementOnContact || isDepleted || player == null || rules == null) return;
+        if (!giveElementOnContact || excludeFromElementalResources || IsSoulRiver || isDepleted || player == null || rules == null) return;
         if (oneGrantPerEntry && grantedDuringEntry) return;
         if (Time.time < nextGrantTime) return;
         ElementData form = isFrozen ? rules.iceElement : rules.waterElement;
@@ -282,16 +347,140 @@ public class UniversalWaterGameplay : MonoBehaviour
         nextGrantTime = Time.time + (rules != null ? rules.touchCooldownSeconds : 1f);
         if (finiteElementEnergy)
         {
-            remainingGrants = Mathf.Max(0, remainingGrants - 1);
-            if (logEnergyOnSuccessfulAbsorption)
-                Debug.Log("[WATER ENERGY] " + name + ": " + remainingGrants + "/" + StartingGrants +
-                    " grants remain after " + (isFrozen ? "ICE" : "WATER") + " absorption.", this);
-            if (remainingGrants == 0) SetDepleted();
+            ConsumeResourceCharge("player");
         }
         else if (logEnergyOnSuccessfulAbsorption)
         {
             Debug.Log("[WATER ENERGY] " + name + " has infinite elemental energy (Finite Element Energy OFF).", this);
         }
+    }
+
+    // Both the player and all enemy access points consume this exact pool.
+    private bool ConsumeResourceCharge(string who)
+    {
+        if (!finiteElementEnergy || isDepleted || remainingGrants <= 0) return false;
+        remainingGrants = Mathf.Max(0, remainingGrants - 1);
+        if (logEnergyOnSuccessfulAbsorption)
+            Debug.Log($"[WATER ENERGY] {name}: {remainingGrants}/{StartingGrants} after {who} drained {CurrentWaterElement}.", this);
+        if (remainingGrants == 0) SetDepleted();
+        else SyncVoidProxies();
+        return true;
+    }
+    public bool TryDrainByVoid() => CanVoidDrain && ConsumeResourceCharge("Void");
+
+    [ContextMenu("TEST: Drain One Water Charge (Play Mode)")]
+    public void TestDrainOneWaterCharge()
+    {
+        if (!Application.isPlaying || !IsElementalResource) return;
+        if (!initialized) InitializeRuntimeState();
+        ConsumeResourceCharge("test");
+        PrintEnergyStatus();
+    }
+
+    private void SyncVoidProxies()
+    {
+        foreach (var proxy in voidProxies) if (proxy != null) proxy.SyncWaterProxy();
+    }
+
+    [ContextMenu("BUILD: Void Water Access Points (Play Mode)")]
+    public void BuildVoidAccessPoints()
+    {
+        if (!Application.isPlaying) return;
+        foreach (var proxy in voidProxies)
+            if (proxy != null) { proxy.gameObject.SetActive(false); Destroy(proxy.gameObject); }
+        voidProxies.Clear();
+        if (!IsElementalResource || !allowVoidAbsorption || body == null) return;
+        var candidates = new List<Vector3>();
+        if (voidAccessPoints != null && voidAccessPoints.Length > 0)
+        {
+            foreach (Transform marker in voidAccessPoints)
+                if (marker != null) AddDistinct(candidates, marker.position, .5f);
+        }
+        else
+        {
+            // Sample the actual walkable shore, not an arbitrary center of a deep ocean.
+            if (body.shape == UniversalWaterBody.WaterShape.River && body.riverPoints != null)
+            {
+                var points = body.riverPoints;
+                for (int i = 0; i + 1 < points.Length; i++)
+                {
+                    if (points[i] == null || points[i + 1] == null) continue;
+                    Vector3 a = points[i].position, b = points[i + 1].position;
+                    Vector3 tangent = b - a; tangent.y = 0;
+                    Vector3 side = Vector3.Cross(Vector3.up, tangent.normalized) * body.riverWidth * .45f;
+                    int steps = Mathf.Clamp(Mathf.CeilToInt(tangent.magnitude / 8f), 1, 48);
+                    for (int j = 0; j <= steps; j++)
+                    {
+                        Vector3 p = Vector3.Lerp(a, b, (float)j / steps);
+                        TryAddShore(candidates, p + side); TryAddShore(candidates, p - side);
+                    }
+                }
+            }
+            else if (!IsOcean)
+            {
+                for (int i = 0; i < 32; i++)
+                {
+                    float angle = i * Mathf.PI * 2f / 32f;
+                    Vector3 local = new Vector3(Mathf.Cos(angle) * body.pondRadii.x * .95f, body.surfaceHeightOffset, Mathf.Sin(angle) * body.pondRadii.y * .95f);
+                    TryAddShore(candidates, body.transform.TransformPoint(local));
+                }
+            }
+            else
+            {
+                // Oceans can surround islands; walkable geometry is a better candidate than the outer ocean border.
+                NavMeshTriangulation mesh = NavMesh.CalculateTriangulation();
+                var verts = mesh.vertices;
+                int stride = Mathf.Max(1, Mathf.CeilToInt(verts.Length / 8000f));
+                for (int i = 0; i < verts.Length; i += stride)
+                {
+                    if (!TryGetSurface(verts[i], out float y, out _) || Mathf.Abs(verts[i].y - y) > maximumShoreHeightDifference) continue;
+                    AddDistinct(candidates, verts[i], 3f);
+                }
+                // Sparse grid backup for broad NavMesh polygons.
+                for (int x = 0; x <= 16; x++) for (int z = 0; z <= 16; z++)
+                    TryAddShore(candidates, body.transform.TransformPoint(new Vector3((x / 16f - .5f) * body.oceanSize.x, body.surfaceHeightOffset, (z / 16f - .5f) * body.oceanSize.y)));
+            }
+        }
+        // Spread access points apart instead of crowding one corner. They all share a single pool.
+        var selected = new List<Vector3>();
+        while (candidates.Count > 0 && selected.Count < Mathf.Max(1, maximumVoidAccessPoints))
+        {
+            int best = 0; float bestDistance = -1f;
+            for (int i = 0; i < candidates.Count && selected.Count > 0; i++)
+            {
+                float nearest = float.PositiveInfinity;
+                foreach (Vector3 p in selected) nearest = Mathf.Min(nearest, (p - candidates[i]).sqrMagnitude);
+                if (nearest > bestDistance) { bestDistance = nearest; best = i; }
+            }
+            Vector3 position = candidates[best]; candidates.RemoveAt(best); selected.Add(position);
+            var go = new GameObject("WaterVoidAccess_" + (selected.Count));
+            go.SetActive(false);
+            go.transform.SetParent(transform, true); go.transform.position = position;
+            SphereCollider col = go.AddComponent<SphereCollider>(); col.isTrigger = true; col.enabled = false;
+            ElementSource proxy = go.AddComponent<ElementSource>();
+            proxy.ConfigureWaterProxy(this, selected.Count == 1);
+            voidProxies.Add(proxy); go.SetActive(true);
+        }
+        if (voidProxies.Count == 0 && !warnedNoAccess)
+        {
+            warnedNoAccess = true;
+            Debug.LogWarning("[WATER] No accessible shore for Voids: " + name + ". Assign Void Access Points at reachable shore positions. Water is still collectible by player and counted.", this);
+        }
+        else if (voidProxies.Count > 0) Debug.Log($"[WATER] {name}: {voidProxies.Count} Void access points, one shared pool.", this);
+    }
+    private void TryAddShore(List<Vector3> points, Vector3 candidate)
+    {
+        if (!TryGetSurface(candidate, out float y, out _)) return;
+        candidate.y = y;
+        if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, Mathf.Max(.5f, shoreSampleDistance), NavMesh.AllAreas)) return;
+        if (Mathf.Abs(hit.position.y - y) > maximumShoreHeightDifference) return;
+        AddDistinct(points, hit.position, 2f);
+    }
+    private static void AddDistinct(List<Vector3> points, Vector3 p, float distance)
+    {
+        float sq = distance * distance;
+        foreach (Vector3 other in points) if ((other - p).sqrMagnitude < sq) return;
+        points.Add(p);
     }
 
     private void FixedUpdate()
@@ -331,7 +520,7 @@ public class UniversalWaterGameplay : MonoBehaviour
         Vector3 local = worldPoint - t.transform.position;
         if (local.x < 0 || local.z < 0 || local.x > t.terrainData.size.x || local.z > t.terrainData.size.z)
             return Mathf.Max(0f, manualDepth);
-        float ground = t.SampleHeight(worldPoint) + t.transform.position.y;
+        float ground = t.transform.position.y + t.terrainData.GetInterpolatedHeight(local.x / t.terrainData.size.x, local.z / t.terrainData.size.z);
         return Mathf.Max(0f, surfaceLevel - ground);
     }
 
@@ -398,7 +587,25 @@ public class UniversalWaterGameplay : MonoBehaviour
         body.animateSurface = isFrozen ? false : originalRipple;
         body.scrollMaterialUVs = isFrozen ? false : originalScroll;
         Material desired = null;
-        if (isDepleted) desired = rules != null ? rules.depletedMaterial : null;
+        if (isDepleted)
+        {
+            desired = rules != null ? rules.depletedMaterial : null;
+            if (desired == null)
+            {
+                if (defaultBlackWaterMaterial == null)
+                {
+                    Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+                    if (shader == null) shader = Shader.Find("Unlit/Color");
+                    if (shader != null)
+                    {
+                        defaultBlackWaterMaterial = new Material(shader) { name = "Runtime_DepletedWater", hideFlags = HideFlags.DontSave };
+                        if (defaultBlackWaterMaterial.HasProperty("_BaseColor")) defaultBlackWaterMaterial.SetColor("_BaseColor", Color.black);
+                        if (defaultBlackWaterMaterial.HasProperty("_Color")) defaultBlackWaterMaterial.SetColor("_Color", Color.black);
+                    }
+                }
+                desired = defaultBlackWaterMaterial;
+            }
+        }
         else if (isFrozen) desired = rules != null ? rules.iceMaterial : null;
         if (desired == null && rules != null && !isFrozen) desired = rules.liquidMaterial;
         if (desired == null) desired = body.waterMaterial;
@@ -409,7 +616,7 @@ public class UniversalWaterGameplay : MonoBehaviour
         // If an explicit depleted/ice material exists, let that material control its own color.
         if (isDepleted && (rules == null || rules.depletedMaterial == null))
         {
-            Color color = rules != null ? rules.depletedTint : new Color(.06f, .06f, .075f, 1f);
+            Color color = Color.black;
             colorBlock.SetColor("_BaseColor", color);
             colorBlock.SetColor("_Color", color);
         }

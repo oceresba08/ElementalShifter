@@ -1,137 +1,232 @@
 
 using UnityEngine;
+using UnityEngine.Serialization;
 
-[DisallowMultipleComponent]
 public class MythicObolPickup : MonoBehaviour
 {
     [Header("Currency")]
-    public int value = 1;
-    public string playerTag = "Player";
+    [FormerlySerializedAs("obolValue")]
+    [Min(1)]
+    public int value = 2;
 
-    [Header("Visuals")]
-    public Transform visual;
-    public float rotationSpeed = 90f;
-    public float floatHeight = 0.15f;
-    public float floatSpeed = 2f;
+    [Header("Collection")]
+    [Min(0.1f)]
+    public float pickupRadius = 0.8f;
 
-    [Header("Collection Effects")]
+    public bool disablePhysicalColliders = true;
+
+    [Header("Animation")]
+    public float spinSpeed = 90f;
+    public float bobHeight = 0.15f;
+    public float bobSpeed = 2f;
+
+    [Header("Pickup Effects")]
     public GameObject pickupEffect;
     public AudioClip pickupSound;
+
     [Range(0f, 1f)]
     public float pickupVolume = 0.7f;
 
+    [Header("Debug")]
+    public bool logCollection = true;
+
+    private PlayerElements player;
+    private Collider[] playerColliders;
+    private MythicHubRunTracker tracker;
+
+    private Vector3 startingLocalPosition;
+    private Quaternion startingLocalRotation;
+
+    private float animationTime;
     private bool collected;
-    private Vector3 visualStartPosition;
-    private float animationOffset;
+    private bool warned;
 
     private void Awake()
     {
-        // Prevent ALL physical collisions.
-        Collider[] colliders =
-            GetComponentsInChildren<Collider>(true);
-
-        foreach (Collider col in colliders)
+        if (disablePhysicalColliders)
         {
-            col.isTrigger = true;
-        }
+            // Coins should never physically block
+            // or push the player.
 
-        // Ensure there is a pickup trigger.
-        if (colliders.Length == 0)
-        {
-            SphereCollider trigger =
-                gameObject.AddComponent<SphereCollider>();
-
-            trigger.radius = 0.5f;
-            trigger.isTrigger = true;
+            foreach (Collider col in
+                GetComponentsInChildren<Collider>(true))
+            {
+                col.enabled = false;
+            }
         }
 
         Rigidbody rb = GetComponent<Rigidbody>();
 
-        if (rb == null)
-            rb = gameObject.AddComponent<Rigidbody>();
-
-        rb.useGravity = false;
-        rb.isKinematic = true;
-        rb.detectCollisions = true;
-
-        foreach (Rigidbody body in
-                 GetComponentsInChildren<Rigidbody>(true))
+        if (rb != null)
         {
-            body.useGravity = false;
-            body.isKinematic = true;
+            rb.isKinematic = true;
+            rb.useGravity = false;
+        }
+    }
+
+    private void Start()
+    {
+        // Store local coordinates so coins
+        // can follow Athena's moving tiles.
+
+        startingLocalPosition = transform.localPosition;
+        startingLocalRotation = transform.localRotation;
+
+        FindReferences();
+    }
+
+    private void FindReferences()
+    {
+        if (player == null)
+        {
+            player = FindFirstObjectByType<PlayerElements>();
+
+            if (player != null)
+            {
+                playerColliders =
+                    player.GetComponentsInChildren<Collider>(true);
+            }
         }
 
-        if (visual != null && visual != transform)
-            visualStartPosition = visual.localPosition;
-
-        animationOffset = Random.Range(0f, 6.28f);
+        if (tracker == null)
+        {
+            tracker =
+                FindFirstObjectByType<MythicHubRunTracker>();
+        }
     }
 
     private void Update()
     {
-        if (collected || visual == null ||
-            visual == transform)
+        if (collected || Time.timeScale <= 0f)
             return;
 
-        visual.Rotate(
-            Vector3.up,
-            rotationSpeed * Time.deltaTime,
-            Space.Self
-        );
+        AnimateCoin();
 
-        float offset = Mathf.Sin(
-            Time.time * floatSpeed + animationOffset
-        ) * floatHeight;
+        if (player == null || tracker == null)
+            FindReferences();
 
-        visual.localPosition =
-            visualStartPosition + Vector3.up * offset;
+        if (player == null || tracker == null)
+            return;
+
+        CheckPlayerDistance();
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void AnimateCoin()
     {
-        if (collected)
-            return;
+        animationTime += Time.deltaTime;
 
-        Transform current = other.transform;
+        float bob = Mathf.Sin(
+            animationTime * bobSpeed
+        ) * bobHeight;
 
-        // Supports colliders on player child objects.
-        while (current != null)
+        Vector3 bobDirection =
+            startingLocalRotation * Vector3.up;
+
+        transform.localPosition =
+            startingLocalPosition + bobDirection * bob;
+
+        transform.localRotation =
+            startingLocalRotation *
+            Quaternion.Euler(
+                0f,
+                animationTime * spinSpeed,
+                0f
+            );
+    }
+
+    private void CheckPlayerDistance()
+    {
+        Vector3 coinPosition = transform.position;
+
+        bool foundPhysicalCollider = false;
+
+        if (playerColliders != null)
         {
-            if (current.CompareTag(playerTag))
+            foreach (Collider col in playerColliders)
             {
-                Collect();
-                return;
-            }
+                if (col == null ||
+                    !col.enabled ||
+                    !col.gameObject.activeInHierarchy ||
+                    col.isTrigger)
+                {
+                    continue;
+                }
 
-            current = current.parent;
+                foundPhysicalCollider = true;
+
+                Vector3 closest =
+                    col.ClosestPoint(coinPosition);
+
+                float distance = Vector3.Distance(
+                    closest,
+                    coinPosition
+                );
+
+                if (distance <= pickupRadius)
+                {
+                    Collect();
+                    return;
+                }
+            }
+        }
+
+        // Fallback if the player has no
+        // usable physical collider.
+
+        if (!foundPhysicalCollider)
+        {
+            float distance = Vector3.Distance(
+                player.transform.position,
+                coinPosition
+            );
+
+            if (distance <= pickupRadius + 0.8f)
+                Collect();
         }
     }
-
 
     private void Collect()
     {
-        if (collected)
+        if (collected || tracker == null)
             return;
-
-        MythicHubRunTracker tracker =
-            FindFirstObjectByType<MythicHubRunTracker>();
-
-        if (tracker == null)
-        {
-            Debug.LogWarning("[OBOLS] Run tracker not found.");
-            return;
-        }
 
         collected = true;
 
-        tracker.RegisterObols(value);
+        int amount = Mathf.Max(1, value);
+
+        int previousAmount = tracker.CollectedThisRun;
+
+        // Updates both the current run tally
+        // and the persistent obol wallet.
+
+        tracker.RegisterObols(amount);
+
+        // Make sure the tracker accepted the coin.
+
+        if (tracker.CollectedThisRun <= previousAmount)
+        {
+            collected = false;
+
+            if (!warned)
+            {
+                Debug.LogWarning(
+                    "[OBOLS] The run tracker rejected collection. " +
+                    "Check whether the trial has already ended.",
+                    this
+                );
+
+                warned = true;
+            }
+
+            return;
+        }
 
         if (pickupEffect != null)
         {
             GameObject effect = Instantiate(
                 pickupEffect,
                 transform.position,
-                transform.rotation
+                Quaternion.identity
             );
 
             Destroy(effect, 5f);
@@ -146,8 +241,27 @@ public class MythicObolPickup : MonoBehaviour
             );
         }
 
+        if (logCollection)
+        {
+            Debug.Log(
+                "[OBOLS] Collected +" + amount +
+                " | Run total: " +
+                tracker.CollectedThisRun,
+                this
+            );
+        }
+
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
 
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireSphere(
+            transform.position,
+            pickupRadius
+        );
+    }
 }

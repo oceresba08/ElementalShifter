@@ -501,7 +501,7 @@ MonoBehaviour:
   depthTerrain: {fileID: 0}
   giveElementOnContact: 1
   finiteElementEnergy: 1
-  startingGrants: 3
+  startingGrants: 6
   oneGrantPerEntry: 1
   continueWaterPhysicsWhenDepleted: 1
   logEnergyOnSuccessfulAbsorption: 1
@@ -796,7 +796,7 @@ MonoBehaviour:
   depthTerrain: {fileID: 0}
   giveElementOnContact: 1
   finiteElementEnergy: 1
-  startingGrants: 8
+  startingGrants: 9
   oneGrantPerEntry: 1
   continueWaterPhysicsWhenDepleted: 1
   logEnergyOnSuccessfulAbsorption: 1

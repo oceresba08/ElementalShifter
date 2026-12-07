@@ -1075,10 +1075,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 0}
@@ -1097,6 +1103,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 83852167}
   tintWhenWet: 1
   normalColor: {r: 0.2302233, g: 0.5754717, b: 0.21444464, a: 1}
@@ -1106,7 +1113,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.0481043, g: 0.21698111, b: 0.095561355, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -14016,10 +14026,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
@@ -14038,6 +14054,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 422114014}
   tintWhenWet: 0
   normalColor: {r: 0.8661598, g: 1, b: 0, a: 1}
@@ -14047,7 +14064,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.5884239, g: 0.6, b: 0.38039216, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -14367,6 +14387,7 @@ GameObject:
   - component: {fileID: 446887975}
   - component: {fileID: 446887976}
   - component: {fileID: 446887977}
+  - component: {fileID: 446887978}
   m_Layer: 0
   m_Name: WeatherSystem
   m_TagString: Untagged
@@ -14403,6 +14424,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeatherManager
   startingWeather: 0
+  backgroundWeather: 0
+  wrathOverrideActive: 0
+  wrathWeather: 0
+  cloudOverrideActive: 0
+  cloudWeather: 0
+  cloudSecondsRemaining: 0
 --- !u!114 &446887977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14422,6 +14449,42 @@ MonoBehaviour:
   followTarget: {fileID: 1714861631}
   followPlayer: 1
   followOffset: {x: 0, y: 9, z: 0}
+--- !u!114 &446887978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446887974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d18a0712c84be24bb084f52f1d8110e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelWeatherForecast
+  godWrath: {fileID: 1236750110}
+  levelDirector: {fileID: 592309419}
+  runForecast: 1
+  startingWeather:
+    clear: 35
+    rain: 15
+    storm: 50
+    snow: 0
+  laterWeather:
+    clear: 45
+    rain: 30
+    storm: 20
+    snow: 5
+  changeChancePercent: 35
+  minSecondsBetweenChecks: 60
+  maxSecondsBetweenChecks: 100
+  forceStormDuringZeusWrath: 1
+  pauseForecastDuringOtherWrath: 1
+  logForecast: 1
+  lastForecast: 0
+  secondsUntilNextCheck: 0
+  cloudOverrideActive: 0
+  cloudSecondsRemaining: 0
+  defaultCloudSeconds: 15
 --- !u!1 &449438289
 GameObject:
   m_ObjectHideFlags: 0
@@ -15137,10 +15200,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
@@ -15159,6 +15228,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 576851621}
   tintWhenWet: 0
   normalColor: {r: 0.8661598, g: 1, b: 0, a: 1}
@@ -15168,7 +15238,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.5884239, g: 0.6, b: 0.38039216, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -15552,6 +15625,7 @@ GameObject:
   - component: {fileID: 592309415}
   - component: {fileID: 592309417}
   - component: {fileID: 592309418}
+  - component: {fileID: 592309419}
   m_Layer: 0
   m_Name: MountainWrathSystem
   m_TagString: Untagged
@@ -15581,7 +15655,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592309414}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40e95d352193ed04085fd14be682d788, type: 3}
   m_Name: 
@@ -15596,7 +15670,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592309414}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e27df14184a2484a97aa6790ea540be, type: 3}
   m_Name: 
@@ -15604,13 +15678,42 @@ MonoBehaviour:
   levelSeconds: 360
   lossWhenAllSourcesDepleted: 1
   victoryWhenAllVoidsDefeated: 1
-  zeusWrath: {fileID: 1236750110}
+  zeusWrath: {fileID: 0}
   timerText: {fileID: 895586115}
   remainingEnemiesText: {fileID: 94017420}
   remainingSourcesText: {fileID: 1224135078}
   resultText: {fileID: 0}
   gameOverPanel: {fileID: 701364020}
   victoryPanel: {fileID: 160367422}
+  pauseOnFinish: 1
+  logEvents: 1
+--- !u!114 &592309419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592309414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e8978897bdd4c44a601f9d0ad01087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentWrathDirector
+  levelName: DIVINE DOMAIN
+  levelSeconds: 360
+  loseWhenAllSourcesDepleted: 1
+  winWhenAllVoidsDefeated: 1
+  resourceLedger: {fileID: 0}
+  godWrath: {fileID: 1236750110}
+  timerText: {fileID: 895586115}
+  sourcesText: {fileID: 1224135078}
+  voidsText: {fileID: 94017420}
+  resultText: {fileID: 0}
+  voidDeathPanel: {fileID: 0}
+  godWrathPanel: {fileID: 0}
+  sourcesDepletedPanel: {fileID: 0}
+  victoryPanel: {fileID: 0}
+  godWrathReasonText: {fileID: 0}
   pauseOnFinish: 1
   logEvents: 1
 --- !u!1 &596166050
@@ -21584,10 +21687,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: de1a5f1929d7d2540a1d5433cc73106e, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 0}
@@ -21606,6 +21715,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 813286935}
   tintWhenWet: 1
   normalColor: {r: 0.9056604, g: 0.9056604, b: 0.9056604, a: 1}
@@ -21615,7 +21725,10 @@ MonoBehaviour:
   tintWhenStorm: 0
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -21746,10 +21859,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: f0173f90dad52a84bbf9c0967e7e72a2, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: f0173f90dad52a84bbf9c0967e7e72a2, type: 2}
@@ -21768,6 +21887,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 828517110}
   tintWhenWet: 0
   normalColor: {r: 0, g: 0.2537744, b: 1, a: 1}
@@ -21777,7 +21897,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -26426,7 +26549,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZeusLightningSpawner
   lightningPrefab: {fileID: 9104690534740471880, guid: 12705ac7bde151e489ac43a2597d618a, type: 3}
   player: {fileID: 1714861631}
-  zeusWrath: {fileID: 1236750110}
+  environmentDirector: {fileID: 592309419}
+  zeusWrath: {fileID: 0}
   levelDirector: {fileID: 592309418}
   onlySpawnDuringWrath: 1
   testSpawningImmediately: 0
@@ -26443,6 +26567,7 @@ MonoBehaviour:
   raycastHeight: 60
   raycastDistance: 150
   logStrikes: 0
+  wrathActive: 0
 --- !u!114 &1236750110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26452,24 +26577,63 @@ MonoBehaviour:
   m_GameObject: {fileID: 1236750107}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eda8ab90b20edc34c961ffa84c5e9bf0, type: 3}
+  m_Script: {fileID: 11500000, guid: 9340918557a5ea844ae8e5e2f3fd4607, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZeusWrathController
-  levelDirector: {fileID: 592309418}
-  lightningSourcesToTriggerWrath: 2
+  m_EditorClassIdentifier: Assembly-CSharp::GodWrathController
+  god: 1
+  customGodName: UNKNOWN GOD
+  levelDirector: {fileID: 592309419}
+  triggerFromSourceDepletion: 1
+  wrathSourceTypes: 09000000i
+  sourcesToTriggerWrath: 2
+  triggerFromOverallDepletion: 1
+  overallDepletionFraction: 0.5
   triggerFromTime: 1
   wrathAtSecondsRemaining: 60
-  stormObjects:
-  - {fileID: 286967791}
-  directionalLight: {fileID: 953187376}
-  stormLightIntensity: 0.769
-  stormLightColor: {r: 0.6, g: 0.65, b: 0.9, a: 1}
-  stormSkybox: {fileID: 2100000, guid: 7a8675eb396637d43b4ba0a69cc715a5, type: 2}
   godStatue: {fileID: 410903650}
+  wrathEffects: []
+  directionalLight: {fileID: 953187376}
+  wrathLightIntensity: 0.45
+  wrathLightColor: {r: 0.65, g: 0.7, b: 0.9, a: 1}
+  changeSkyboxOnWrath: 1
+  wrathSkybox: {fileID: 2100000, guid: 7a8675eb396637d43b4ba0a69cc715a5, type: 2}
   onWrathStarted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1236750109}
+        m_TargetAssemblyTypeName: ZeusLightningSpawner, Assembly-CSharp
+        m_MethodName: StartSpawning
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWrathStopped:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1236750109}
+        m_TargetAssemblyTypeName: ZeusLightningSpawner, Assembly-CSharp
+        m_MethodName: StopSpawning
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   logEvents: 1
+  totalTrackedSources: 0
+  depletedWrathSources: 0
+  totalLevelSources: 0
+  depletedLevelSources: 0
+  overallWrathThreshold: 0
+  wrathTriggerReason: None
 --- !u!1 &1245801712
 GameObject:
   m_ObjectHideFlags: 0
@@ -35312,10 +35476,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: 36505a14e64aae04b9b021c0400cfe53, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: 36505a14e64aae04b9b021c0400cfe53, type: 2}
@@ -35334,6 +35504,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 1621909342}
   tintWhenWet: 0
   normalColor: {r: 0.7688679, g: 0.97720927, b: 1, a: 1}
@@ -35343,7 +35514,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -35913,6 +36087,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1702671740}
   - component: {fileID: 1702671741}
+  - component: {fileID: 1702671742}
   m_Layer: 0
   m_Name: WorldDecoration
   m_TagString: Untagged
@@ -35967,7 +36142,10 @@ MonoBehaviour:
   maxPlacementAttemptsPerObject: 55
   safetyMaximumObjects: 2000
   protectPermanentStatues: 1
+  generateAllDecorInEditor: 1
+  randomizeEditorSeedEveryGeneration: 1
   editorSeed: 12345
+  allowClusterFallback: 1
   generateRuntimeCosmeticsOnStart: 1
   newRuntimeSeedEveryPlay: 1
   fixedRuntimeSeed: 54321
@@ -35975,6 +36153,38 @@ MonoBehaviour:
   editorGeneratedRoot: {fileID: 0}
   runtimeGeneratedRoot: {fileID: 0}
   placementCoordinator: {fileID: 985612021}
+--- !u!114 &1702671742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702671739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a5d99a24535b844db17e3e21ebe6279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomLightningDecor
+  decorGenerator: {fileID: 1702671741}
+  lightningElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
+  yellowLightningParticles: {fileID: 3119905368383410075, guid: 36969a665ae1e9349b4805c62b33fd31, type: 3}
+  eligibleGroupNames:
+  - LogsAndRocks
+  - BushesFerns
+  lightningSourceCount: 6
+  chargesPerSource: 3
+  countsForWrath: 1
+  makeSourcesPassThrough: 0
+  collectionRadius: 1.2
+  collectionHeight: 0.6
+  absorbCooldown: 0.8
+  particleScale: 2.5
+  particleHeight: 1.2
+  addYellowLight: 1
+  glowColor: {r: 1, g: 0.83, b: 0.12, a: 1}
+  lightIntensity: 2
+  lightRange: 4
+  actualLightningSources: 0
 --- !u!1 &1703152550
 GameObject:
   m_ObjectHideFlags: 0
@@ -36630,10 +36840,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 1
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 0}
@@ -36652,6 +36868,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 1719398754}
   tintWhenWet: 0
   normalColor: {r: 1, g: 0, b: 0, a: 1}
@@ -36661,7 +36878,10 @@ MonoBehaviour:
   tintWhenStorm: 0
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -37819,19 +38039,19 @@ MonoBehaviour:
   playerHealth: {fileID: 1714861632}
   playerCombat: {fileID: 1714861624}
   abilities: {fileID: 1714861633}
-  levelDirector: {fileID: 0}
+  levelDirector: {fileID: 592309417}
   autoFindLevelDirector: 1
   forestDirector: {fileID: 0}
-  godWrathController: {fileID: 0}
+  godWrathController: {fileID: 1236750110}
   levelDisplayName: DIVINE DOMAIN
   godName: ARTEMIS
   useDirectorLevelName: 1
   useControllerGodName: 1
-  levelTitleText: {fileID: 0}
-  godEmotionTitleText: {fileID: 0}
-  godEmotionStatusText: {fileID: 0}
-  godEmotionFill: {fileID: 0}
-  godEmotionPercentText: {fileID: 0}
+  levelTitleText: {fileID: 2110471035}
+  godEmotionTitleText: {fileID: 1552182042}
+  godEmotionStatusText: {fileID: 2100890286}
+  godEmotionFill: {fileID: 636628315}
+  godEmotionPercentText: {fileID: 1055963777}
   currentElementText: {fileID: 1742397578}
   healthText: {fileID: 295359016}
   healthFill: {fileID: 1245801714}
@@ -38179,10 +38399,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: 9f59a4c563611664b9aeb03afa723d3a, type: 2}
@@ -38201,6 +38427,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 0
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 1796556417}
   tintWhenWet: 1
   normalColor: {r: 0.6603774, g: 0.4627665, b: 0.38937345, a: 1}
@@ -38210,7 +38437,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.254717, g: 0.21229975, b: 0.19824672, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -41077,10 +41307,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 0}
@@ -41099,6 +41335,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 0}
   tintWhenWet: 0
   normalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -41108,7 +41345,10 @@ MonoBehaviour:
   tintWhenStorm: 0
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
@@ -41908,10 +42148,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0650d3cc0773ad498b25f4e295d5030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementSource
+  weatherTransformRules: {fileID: 0}
   grantsElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
   requiresWeather: 0
   onlyDuring: 3
   extinguishedByRainOrSnow: 0
+  automaticallyExtinguishFire: 1
+  embeddedFireParticles: []
+  embeddedFireLights: []
+  fireOnlyRenderers: []
+  autoFindEmbeddedFireVisuals: 1
   persistentRenderers: []
   renderersToHide: []
   wetReplacementElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
@@ -41930,6 +42176,7 @@ MonoBehaviour:
   unavailableEffectPrefab: {fileID: 0}
   collectibleMarkerPrefab: {fileID: 0}
   markerOnlyWhenAvailable: 1
+  forceHierarchyParticleScaling: 0
   tintRenderer: {fileID: 1897649471}
   tintWhenWet: 0
   normalColor: {r: 0, g: 0.2537744, b: 1, a: 1}
@@ -41939,7 +42186,10 @@ MonoBehaviour:
   tintWhenStorm: 1
   stormColor: {r: 0.38, g: 0.43, b: 0.6, a: 1}
   tintWhenDepleted: 1
+  tintAllPersistentRenderersOnDepletion: 0
   depletedColor: {r: 0.22, g: 0.22, b: 0.24, a: 1}
+  depletedBlackMaterial: {fileID: 0}
+  remainingChargesDebug: 0
   startingCharges: 3
   absorbCooldown: 0.8
   countsForWrath: 1
