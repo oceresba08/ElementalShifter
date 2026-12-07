@@ -23,7 +23,12 @@ public class DionysusRealWaterRecovery : MonoBehaviour
         new HashSet<DionysusWaterSourceRelay>();
     private float nextScan;
 
-    void OnEnable() { Scan(); }
+    void OnEnable() { UniversalWaterGameplay.PlayerAbsorbedWater += HandleWaterBody; Scan(); }
+    private void HandleWaterBody(UniversalWaterGameplay water, PlayerElements player, ElementData element)
+    {
+        if (water == null || water.gameObject.scene != gameObject.scene || !water.IsElementalResource) return;
+        Recover(player, element, water);
+    }
 
     void Update()
     {
@@ -39,7 +44,7 @@ public class DionysusRealWaterRecovery : MonoBehaviour
         foreach (ElementSource source in
             FindObjectsByType<ElementSource>(FindObjectsSortMode.None))
         {
-            if (source == null) continue;
+            if (source == null || source.gameObject.scene != gameObject.scene || source.IsWaterProxy) continue;
             DionysusWaterSourceRelay relay =
                 source.GetComponent<DionysusWaterSourceRelay>();
             if (relay == null)
@@ -53,7 +58,13 @@ public class DionysusRealWaterRecovery : MonoBehaviour
         PlayerElements player, ElementData element)
     {
         if (source == null || player == null || element == null) return;
-        if (source.GetComponent<DionysusFakeSource>() != null) return;
+        if (source.GetComponent<DionysusFakeSource>() != null || source.IsWaterProxy) return;
+        Recover(player, element, source);
+    }
+
+    private void Recover(PlayerElements player, ElementData element, Component source)
+    {
+        if (player == null || element == null) return;
         if (!string.Equals(element.id.ToString(), "Water",
                 System.StringComparison.OrdinalIgnoreCase)) return;
 
@@ -75,6 +86,7 @@ public class DionysusRealWaterRecovery : MonoBehaviour
 
     void OnDisable()
     {
+        UniversalWaterGameplay.PlayerAbsorbedWater -= HandleWaterBody;
         foreach (DionysusWaterSourceRelay relay in relays)
             if (relay != null) relay.RemoveOwner(this);
         relays.Clear();

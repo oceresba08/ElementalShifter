@@ -9,6 +9,7 @@ public class RandomLightningDecor : MonoBehaviour
 {
     [Header("References")]
     public UniversalDecorGenerator decorGenerator;
+    public bool useAthenaTiles = false;
     public ElementData lightningElement;
     public GameObject yellowLightningParticles;
 
@@ -33,7 +34,7 @@ public class RandomLightningDecor : MonoBehaviour
     [SerializeField] private int actualLightningSources;
     private bool prepared;
 
-    private void Awake() => PrepareSources();
+    private void Awake() { if (!useAthenaTiles) PrepareSources(); }
 
     private void PrepareSources()
     {
@@ -54,7 +55,7 @@ public class RandomLightningDecor : MonoBehaviour
         foreach (var marker in layout.GetComponentsInChildren<DecorGeneratedFootprint>())
         {
             if (marker == null || marker.kind != UniversalDecorKind.NormalScenery ||
-                marker.GetComponentInChildren<ElementSource>(true) != null || !Allowed(marker.name)) continue;
+                marker.GetComponentInChildren<ElementSource>(true) != null || marker.GetComponentInChildren<WeatherChanger>(true) != null || !Allowed(marker.name)) continue;
             bool hasMesh = marker.GetComponentInChildren<MeshRenderer>() != null || marker.GetComponentInChildren<SkinnedMeshRenderer>() != null;
             if (hasMesh) candidates.Add(marker);
         }
@@ -64,7 +65,8 @@ public class RandomLightningDecor : MonoBehaviour
         {
             int j = random.Next(i, candidates.Count);
             var item = candidates[j]; candidates[j] = candidates[i]; candidates[i] = item;
-            AddSource(item);
+            AddSource(item.transform, Vector3.up);
+            item.kind = UniversalDecorKind.FunctionalElementSource;
         }
         actualLightningSources = n;
         Debug.Log($"[LIGHTNING DECOR] Selected {n}/{lightningSourceCount} ordinary decorations. Dormant until storm or Zeus's Wrath.", this);
@@ -79,26 +81,50 @@ public class RandomLightningDecor : MonoBehaviour
         return false;
     }
 
-    private void AddSource(DecorGeneratedFootprint marker)
+    // Called once by AthenaGeneratedSurfaceSpawner after its tile props exist.
+    public void PrepareAthenaSources(List<Transform> objects)
+    {
+        if (!Application.isPlaying || !useAthenaTiles || prepared) return;
+        prepared = true;
+        if (lightningElement == null || lightningElement.id != ElementId.Lightning)
+        { Debug.LogWarning("[LIGHTNING DECOR] Assign Lightning ElementData.", this); return; }
+        var candidates = new List<Transform>();
+        foreach (var t in objects)
+            if (t != null && Allowed(t.name) && t.GetComponentInChildren<ElementSource>(true) == null &&
+                (t.GetComponentInChildren<MeshRenderer>() != null || t.GetComponentInChildren<SkinnedMeshRenderer>() != null)) candidates.Add(t);
+        int n = Mathf.Min(lightningSourceCount, candidates.Count);
+        var random = new System.Random(System.Guid.NewGuid().GetHashCode());
+        for (int i = 0; i < n; i++)
+        {
+            int j = random.Next(i, candidates.Count); var t = candidates[j]; candidates[j] = candidates[i]; candidates[i] = t;
+            // Parent is the surface anchor, so effects follow walls and ceilings.
+            AddSource(t, t.parent != null ? t.parent.up : t.up, t.parent);
+        }
+        actualLightningSources = n;
+        Debug.Log($"[LIGHTNING DECOR] Athena: {n}/{lightningSourceCount} tile props selected.", this);
+    }
+
+    private void AddSource(Transform marker, Vector3 up, Transform tileAnchor = null)
     {
         var meshes = new List<Renderer>();
         foreach (Renderer r in marker.GetComponentsInChildren<Renderer>())
             if (r is MeshRenderer || r is SkinnedMeshRenderer) meshes.Add(r);
         if (makeSourcesPassThrough)
             foreach (Collider c in marker.GetComponentsInChildren<Collider>()) if (!c.isTrigger) c.enabled = false;
-        Vector3 ground = marker.transform.position;
+        Transform parent = tileAnchor != null ? tileAnchor : marker;
+        Vector3 ground = parent.position;
         var root = new GameObject("RandomLightningSource");
         root.SetActive(false); // Assign all serialized fields BEFORE ElementSource.Awake.
-        root.transform.SetParent(marker.transform, false);
-        root.transform.position = ground + Vector3.up * collectionHeight;
-        root.transform.rotation = Quaternion.identity;
-        Vector3 p = marker.transform.lossyScale;
+        root.transform.SetParent(parent, false);
+        root.transform.position = ground + up * collectionHeight;
+        root.transform.rotation = Quaternion.FromToRotation(Vector3.up, up);
+        Vector3 p = parent.lossyScale;
         root.transform.localScale = new Vector3(1f / Mathf.Max(.0001f, Mathf.Abs(p.x)), 1f / Mathf.Max(.0001f, Mathf.Abs(p.y)), 1f / Mathf.Max(.0001f, Mathf.Abs(p.z)));
         var collider = root.AddComponent<SphereCollider>();
         collider.isTrigger = true; collider.radius = collectionRadius;
         var anchor = new GameObject("LightningEffects");
         anchor.transform.SetParent(root.transform, false);
-        anchor.transform.position = ground + Vector3.up * particleHeight;
+        anchor.transform.position = ground + up * particleHeight;
         anchor.transform.localScale = Vector3.one * particleScale;
         var source = root.AddComponent<ElementSource>();
         source.grantsElement = lightningElement;
@@ -121,7 +147,6 @@ public class RandomLightningDecor : MonoBehaviour
             light.shadows = LightShadows.None;
             source.embeddedFireLights = new[] { light };
         }
-        marker.kind = UniversalDecorKind.FunctionalElementSource;
         root.SetActive(true);
     }
 }

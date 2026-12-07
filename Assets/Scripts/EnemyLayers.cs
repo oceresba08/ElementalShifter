@@ -1,5 +1,5 @@
 using System;
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyLayers : MonoBehaviour
@@ -10,6 +10,14 @@ public class EnemyLayers : MonoBehaviour
     public ElementData[] allowedRandomElements;
     [Range(1, 5)] public int randomMinLayers = 1;
     [Range(1, 5)] public int randomMaxLayers = 3;
+
+    [Header("Starting variety / weather survival")]
+    [Tooltip("When two or more Voids would start with the same outer element, pick a different one from a randomized Void's allowed pool. Fixed setups remain fixed.")]
+    public bool ensureDiverseStartingElements = true;
+    [Tooltip("Rain, snow and storms can strip outer Fire layers but cannot defeat the final layer by themselves.")]
+    public bool protectFinalLayerFromWeather = true;
+    [Range(.05f, 1f)] public float wetFinalFireHealthFraction = .35f;
+    public bool logStartingElements = false;
 
     [Header("Stats")]
     public float defaultHealthPerLayer = 35f;
@@ -42,7 +50,10 @@ public class EnemyLayers : MonoBehaviour
     private float health, layerMaxHealth;
     private Vector3 initialRootScale;
     private Vector3 initialVisualScale;
-    private Coroutine rainRoutine;
+    private bool startingLayersPrepared, started;
+    private bool wetWeather, wetReactionApplied;
+    private float wetFireElapsed;
+    private WeatherManager subscribedWeather;
     private bool defeated;
 
     private void Awake()
@@ -53,16 +64,8 @@ public class EnemyLayers : MonoBehaviour
 
     private void Start()
     {
-        if (randomizeOnStart && allowedRandomElements != null &&
-            allowedRandomElements.Length > 0)
-        {
-            int min = Mathf.Clamp(randomMinLayers, 1, 5);
-            int max = Mathf.Clamp(randomMaxLayers, min, 5);
-            layers = new ElementData[UnityEngine.Random.Range(min, max + 1)];
-            for (int i = 0; i < layers.Length; i++)
-                layers[i] = allowedRandomElements[
-                    UnityEngine.Random.Range(0, allowedRandomElements.Length)];
-        }
+        if (!startingLayersPrepared) PrepareSceneStartingLayers();
+        started = true;
 
         if (layers == null || layers.Length == 0 || layers[0] == null)
         {
@@ -74,11 +77,90 @@ public class EnemyLayers : MonoBehaviour
         UpdateVisualSize();
         RefreshLayer();
 
-        if (WeatherManager.Instance != null)
+        if (logStartingElements)
+            Debug.Log($"[VOID] {name}: starting outer element {CurrentLayer.id}, {RemainingLayers} layers.", this);
+        BindWeather();
+    }
+
+    private void PrepareSceneStartingLayers()
+    {
+        var peers = new List<EnemyLayers>();
+        foreach (var enemy in FindObjectsByType<EnemyLayers>(FindObjectsSortMode.None))
         {
-            WeatherManager.Instance.WeatherChanged += OnWeatherChanged;
-            OnWeatherChanged(WeatherManager.Instance.Current);
+            if (enemy == null || enemy.defeated || !enemy.isActiveAndEnabled ||
+                enemy.gameObject.scene != gameObject.scene) continue;
+            peers.Add(enemy);
+            if (!enemy.startingLayersPrepared) enemy.PrepareOwnStartingLayers();
         }
+        if (!startingLayersPrepared) PrepareOwnStartingLayers();
+
+        // Plan the initial active group before any member finishes Start. Only a not-yet-started
+        // randomized member can be adjusted, so live combat and explicitly fixed layers are untouched.
+        ElementData first = null;
+        int valid = 0;
+        bool mixed = false;
+        foreach (var enemy in peers)
+        {
+            var outer = enemy.CurrentLayer;
+            if (outer == null) continue;
+            valid++;
+            if (first == null) first = outer;
+            else if (outer.id != first.id) mixed = true;
+        }
+        if (valid < 2 || mixed || first == null) return;
+        var eligible = new List<EnemyLayers>();
+        foreach (var enemy in peers)
+            if (!enemy.started && enemy.randomizeOnStart && enemy.ensureDiverseStartingElements &&
+                enemy.CurrentLayer != null && enemy.AlternativeElements(first.id).Count > 0)
+                eligible.Add(enemy);
+        if (eligible.Count == 0)
+        {
+            if (ensureDiverseStartingElements && logStartingElements)
+                Debug.LogWarning("[VOID] No distinct starting element available. Enable randomization and assign at least two different ElementData IDs to the allowed pool.", this);
+            return;
+        }
+        var chosen = eligible[UnityEngine.Random.Range(0, eligible.Count)];
+        var alternatives = chosen.AlternativeElements(first.id);
+        chosen.layers[0] = alternatives[UnityEngine.Random.Range(0, alternatives.Count)];
+        if (logStartingElements || chosen.logStartingElements)
+            Debug.Log($"[VOID] Diversity safeguard: {chosen.name} starts with {chosen.layers[0].id} instead of {first.id}.", chosen);
+    }
+
+    private List<ElementData> AlternativeElements(ElementId excluded)
+    {
+        var result = new List<ElementData>();
+        if (allowedRandomElements != null)
+            foreach (var e in allowedRandomElements)
+                if (e != null && e.id != excluded) result.Add(e);
+        return result;
+    }
+
+    private void PrepareOwnStartingLayers()
+    {
+        startingLayersPrepared = true;
+        if (!randomizeOnStart || allowedRandomElements == null) return;
+        var pool = new List<ElementData>();
+        foreach (var e in allowedRandomElements) if (e != null) pool.Add(e);
+        if (pool.Count == 0) return;
+        int min = Mathf.Clamp(randomMinLayers, 1, 5);
+        int max = Mathf.Clamp(randomMaxLayers, min, 5);
+        layers = new ElementData[UnityEngine.Random.Range(min, max + 1)];
+        for (int i = 0; i < layers.Length; i++)
+            layers[i] = pool[UnityEngine.Random.Range(0, pool.Count)];
+    }
+
+    private void BindWeather()
+    {
+        var manager = WeatherManager.Instance;
+        if (manager == subscribedWeather) return;
+        if (subscribedWeather != null) subscribedWeather.WeatherChanged -= OnWeatherChanged;
+        subscribedWeather = manager;
+        if (subscribedWeather != null)
+        {
+            subscribedWeather.WeatherChanged += OnWeatherChanged;
+            OnWeatherChanged(subscribedWeather.Current);
+        }
+        else OnWeatherChanged(WeatherType.Clear);
     }
 
     // Optional staggerSeconds = -1 preserves all existing projectile/skill callers.
@@ -161,6 +243,8 @@ public class EnemyLayers : MonoBehaviour
             ? CurrentLayer.enemyLayerHealth : defaultHealthPerLayer;
         layerMaxHealth = Mathf.Max(1f, layerMaxHealth);
         health = layerMaxHealth;
+        wetFireElapsed = 0f;
+        wetReactionApplied = false;
         if (bodyRenderer != null && CurrentLayer != null &&
             CurrentLayer.appearanceMaterial != null)
             bodyRenderer.sharedMaterial = CurrentLayer.appearanceMaterial;
@@ -169,28 +253,36 @@ public class EnemyLayers : MonoBehaviour
 
     private void OnWeatherChanged(WeatherType weather)
     {
-        if (rainRoutine != null) StopCoroutine(rainRoutine);
-        rainRoutine = null;
-        if (weather == WeatherType.Rain || weather == WeatherType.Snow ||
-            weather == WeatherType.Storm)
-            rainRoutine = StartCoroutine(WetFireReaction());
+        bool wet = weather == WeatherType.Rain || weather == WeatherType.Snow || weather == WeatherType.Storm;
+        if (wetWeather != wet)
+        {
+            wetFireElapsed = 0f;
+            wetReactionApplied = false;
+        }
+        wetWeather = wet;
     }
 
-    private IEnumerator WetFireReaction()
+    private void Update()
     {
-        while (!defeated)
+        if (!started || defeated) return;
+        BindWeather();
+        if (!wetWeather || wetReactionApplied || CurrentLayer == null ||
+            CurrentLayer.primaryFamily != ElementFamily.Fire) return;
+        wetFireElapsed += Time.deltaTime;
+        if (wetFireElapsed < Mathf.Max(.1f, wetFireLayerSeconds)) return;
+        if (RemainingLayers == 1 && protectFinalLayerFromWeather)
         {
-            yield return new WaitForSeconds(wetFireLayerSeconds);
-            if (CurrentLayer == null ||
-                CurrentLayer.primaryFamily != ElementFamily.Fire) break;
-            AdvanceLayer();
+            // Weather still weakens Fire, but cannot cause an effortless victory.
+            // Clamp instead of assigning HP so this never heals an injured enemy.
+            health = Mathf.Min(health, Mathf.Max(.01f, layerMaxHealth * Mathf.Clamp(wetFinalFireHealthFraction, .05f, 1f)));
+            wetReactionApplied = true;
+            LayerChanged?.Invoke(this);
         }
-        rainRoutine = null;
+        else AdvanceLayer();
     }
 
     private void OnDestroy()
     {
-        if (WeatherManager.Instance != null)
-            WeatherManager.Instance.WeatherChanged -= OnWeatherChanged;
+        if (subscribedWeather != null) subscribedWeather.WeatherChanged -= OnWeatherChanged;
     }
 }

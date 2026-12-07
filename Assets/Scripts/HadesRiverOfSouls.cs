@@ -12,6 +12,7 @@ public class HadesRiverOfSouls : MonoBehaviour
     public UniversalWaterBody river;
     public PlayerDurability player;
     public Collider playerBodyCollider;
+    [Tooltip("Optional grab-center reference. The entire Player root is moved during the cinematic even if this is empty.")]
     public Transform ballVisual;
     public HadesSoulHand handPrefab;
     public Material soulRiverMaterial;
@@ -44,6 +45,12 @@ public class HadesRiverOfSouls : MonoBehaviour
     private PlayerCombat combat;
     private Rigidbody rb;
     private bool motorWasEnabled, combatWasEnabled, oldKinematic;
+    private RigidbodyInterpolation oldInterpolation;
+    private bool oldDetectCollisions;
+    private Vector3 cinematicRootStart;
+    private bool hasCinematicRootStart;
+    private Vector3 cinematicRootPosition;
+    private bool pinCinematicRoot;
     private Behaviour orbit;
     private bool orbitWasEnabled;
 
@@ -157,10 +164,19 @@ public class HadesRiverOfSouls : MonoBehaviour
         if (motor != null) { motorWasEnabled = motor.enabled; motor.enabled = false; }
         combat = player.GetComponent<PlayerCombat>();
         if (combat != null) { combatWasEnabled = combat.enabled; combat.enabled = false; }
+        Vector3 initialBallCenter = playerBodyCollider != null && playerBodyCollider.enabled &&
+            playerBodyCollider.gameObject.activeInHierarchy
+            ? playerBodyCollider.bounds.center
+            : ballVisual != null ? ballVisual.position : player.transform.position;
         rb = player.GetComponent<Rigidbody>();
         if (rb != null)
         {
             oldKinematic = rb.isKinematic;
+            oldInterpolation = rb.interpolation;
+            oldDetectCollisions = rb.detectCollisions;
+            // A paused physics step must not interpolate the ball back to its old pose.
+            rb.interpolation = RigidbodyInterpolation.None;
+            rb.detectCollisions = false;
             if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
             rb.isKinematic = true;
         }
@@ -170,7 +186,13 @@ public class HadesRiverOfSouls : MonoBehaviour
             orbit = cam.GetComponent("OrbitCombatCamera") as Behaviour;
             if (orbit != null) { orbitWasEnabled = orbit.enabled; orbit.enabled = false; }
         }
-        Vector3 ballStart = ballVisual != null ? ballVisual.position : player.transform.position;
+        cinematicRootStart = player.transform.position;
+        hasCinematicRootStart = true;
+        cinematicRootPosition = cinematicRootStart;
+        pinCinematicRoot = true;
+        // Prefer the actual sphere center. Visual mounts may be offset or absent.
+        Vector3 ballStart = initialBallCenter;
+        Vector3 ballToRoot = cinematicRootStart - ballStart;
         Vector3 grab = ballStart + handGrabOffset;
         Vector3 hidden = surface - Vector3.up * handHiddenDepth;
         if (handPrefab != null && handPrefab.handVisual != null)
@@ -196,15 +218,14 @@ public class HadesRiverOfSouls : MonoBehaviour
         {
             float u = Ease(t / dragSeconds);
             Vector3 p = Vector3.Lerp(ballStart, ballEnd, u);
-            if (ballVisual != null) ballVisual.position = p;
+            SetCinematicPlayerPosition(p + ballToRoot);
             if (handInstance != null) handInstance.transform.position = p + handGrabOffset;
             yield return null;
         }
-        if (ballVisual != null) ballVisual.position = ballEnd;
-        else if (player != null)
-        {
-            foreach (Renderer r in player.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
-        }
+        SetCinematicPlayerPosition(ballEnd + ballToRoot);
+        if (handInstance != null) handInstance.transform.position = ballEnd + handGrabOffset;
+        // Show the final submerged pose for a rendered frame before reporting defeat.
+        yield return null;
         if (handInstance != null) Destroy(handInstance);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -215,6 +236,25 @@ public class HadesRiverOfSouls : MonoBehaviour
         else if (environmentDirector != null) environmentDirector.Lose(defeatReason);
         // Remain frozen until the normal results/retry/scene-loading flow takes over.
         if (logEvents) Debug.Log("[SOUL RIVER] " + defeatReason, this);
+    }
+
+    private void SetCinematicPlayerPosition(Vector3 position)
+    {
+        cinematicRootPosition = position;
+        if (player == null) return;
+        // Move the root, not just a visual child. MovePosition requires a physics step,
+        // which cannot run while timeScale is zero, so set the pose directly.
+        if (rb != null) rb.position = position;
+        player.transform.position = position;
+        Physics.SyncTransforms();
+    }
+
+    private void LateUpdate()
+    {
+        // Reassert the cinematic pose after ordinary movement/camera-related updates.
+        // Keep the ball submerged while the ending UI is shown.
+        if (pinCinematicRoot && player != null)
+            SetCinematicPlayerPosition(cinematicRootPosition);
     }
 
     private static float Ease(float t) { t = Mathf.Clamp01(t); return t * t * (3f - 2f * t); }
@@ -228,7 +268,15 @@ public class HadesRiverOfSouls : MonoBehaviour
         if (motor != null) motor.enabled = motorWasEnabled;
         if (combat != null) combat.enabled = combatWasEnabled;
         if (orbit != null) orbit.enabled = orbitWasEnabled;
-        if (rb != null) rb.isKinematic = oldKinematic;
+        pinCinematicRoot = false;
+        if (hasCinematicRootStart && player != null)
+            SetCinematicPlayerPosition(cinematicRootStart);
+        if (rb != null)
+        {
+            rb.isKinematic = oldKinematic;
+            rb.interpolation = oldInterpolation;
+            rb.detectCollisions = oldDetectCollisions;
+        }
         if (handInstance != null) Destroy(handInstance);
         trapped = false;
     }

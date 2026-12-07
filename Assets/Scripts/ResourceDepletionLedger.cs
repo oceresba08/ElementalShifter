@@ -11,6 +11,8 @@ public class ResourceDepletionLedger : MonoBehaviour
     [SerializeField] private int remainingSources;
     [SerializeField] private int waterUnits;
     [SerializeField] private int waterUnitsRemaining;
+    [SerializeField] private int weatherCloudUnits;
+    [SerializeField] private int weatherCloudUnitsRemaining;
     public int TotalSources => totalSources;
     public int RemainingSources => remainingSources;
     public int DepletedSources => Mathf.Max(0, totalSources - remainingSources);
@@ -19,6 +21,7 @@ public class ResourceDepletionLedger : MonoBehaviour
     private readonly Dictionary<ElementId, int> preferredRemaining = new Dictionary<ElementId, int>();
     private readonly List<ElementSource> land = new List<ElementSource>();
     private readonly List<UniversalWaterGameplay> water = new List<UniversalWaterGameplay>();
+    private readonly List<WeatherChanger> clouds = new List<WeatherChanger>();
     private float nextDiscovery;
     private int previousTotal = -1, previousRemaining = -1;
 
@@ -30,6 +33,7 @@ public class ResourceDepletionLedger : MonoBehaviour
             nextDiscovery = Time.unscaledTime + .5f;
         }
         totalSources = remainingSources = waterUnits = waterUnitsRemaining = 0;
+        weatherCloudUnits = weatherCloudUnitsRemaining = 0;
         preferredTotals.Clear(); preferredRemaining.Clear();
         foreach (ElementSource source in land)
         {
@@ -49,15 +53,33 @@ public class ResourceDepletionLedger : MonoBehaviour
             waterUnits += units; waterUnitsRemaining += remaining;
             if (item.countsForWrath) AddPreferred(ElementId.Water, units, remaining);
         }
+        foreach (WeatherChanger cloud in clouds)
+        {
+            if (cloud == null || !cloud.isActiveAndEnabled || !cloud.countAsResource) continue;
+            int remaining = cloud.IsDepleted ? 0 : 1;
+            totalSources++; remainingSources += remaining;
+            weatherCloudUnits++; weatherCloudUnitsRemaining += remaining;
+            if (cloud.countForPreferredWrath)
+            {
+                switch (cloud.newWeather)
+                {
+                    case WeatherType.Rain: AddPreferred(ElementId.Water, 1, remaining); break;
+                    case WeatherType.Snow: AddPreferred(ElementId.Ice, 1, remaining); break;
+                    case WeatherType.Storm: AddPreferred(ElementId.Lightning, 1, remaining); break;
+                }
+            }
+        }
         Ready = true;
         if (logChanges && (previousTotal != totalSources || previousRemaining != remainingSources))
-            Debug.Log($"[RESOURCES] {remainingSources}/{totalSources} remaining; {DepletedSources} depleted; water {waterUnitsRemaining}/{waterUnits} units.", this);
+            Debug.Log($"[RESOURCES] {remainingSources}/{totalSources} remaining; {DepletedSources} depleted; water {waterUnitsRemaining}/{waterUnits} units; clouds {weatherCloudUnitsRemaining}/{weatherCloudUnits}.", this);
         previousTotal = totalSources; previousRemaining = remainingSources;
     }
 
     private void Discover()
     {
-        land.Clear(); water.Clear();
+        land.Clear(); water.Clear(); clouds.Clear();
+        foreach (var item in FindObjectsByType<WeatherChanger>(FindObjectsSortMode.None))
+            if (item != null && item.gameObject.scene == gameObject.scene) clouds.Add(item);
         foreach (var item in FindObjectsByType<UniversalWaterGameplay>(FindObjectsSortMode.None))
             if (item != null && item.gameObject.scene == gameObject.scene) water.Add(item);
         foreach (var item in FindObjectsByType<ElementSource>(FindObjectsSortMode.None))
@@ -68,7 +90,9 @@ public class ResourceDepletionLedger : MonoBehaviour
     {
         return s != null && s.isActiveAndEnabled && !s.IsWaterProxy &&
             s.GetComponentInParent<UniversalWaterBody>() == null &&
-            s.GetComponent("DionysusFakeSource") == null;
+            s.GetComponent("DionysusFakeSource") == null &&
+            s.GetComponentInParent<WeatherChanger>() == null &&
+            s.GetComponentInChildren<WeatherChanger>(true) == null;
     }
 
     private void AddPreferred(ElementId id, int total, int remaining)
@@ -113,7 +137,7 @@ public class ResourceDepletionLedger : MonoBehaviour
     {
         if (!Application.isPlaying) return;
         RefreshCounts();
-        Debug.Log($"[RESOURCES] {remainingSources}/{totalSources} remaining; {DepletedSources} depleted; water {waterUnitsRemaining}/{waterUnits} units.", this);
+        Debug.Log($"[RESOURCES] {remainingSources}/{totalSources} remaining; {DepletedSources} depleted; water {waterUnitsRemaining}/{waterUnits} units; clouds {weatherCloudUnitsRemaining}/{weatherCloudUnits}.", this);
         foreach (var item in water)
             if (item != null && item.IsElementalResource)
                 Debug.Log($"[WATER RESOURCE] {item.name}: {item.ResourceChargesRemaining}/{item.StartingGrants} charges; {RemainingWaterUnits(item)}/{TotalWaterUnits(item)} units; frozen={item.IsFrozen}.", item);

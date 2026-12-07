@@ -13,6 +13,19 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
     public GameObject[] elementalPrefabs;
     public GameObject[] decorationPrefabs;
 
+    [Header("Shared Decor Profile (optional)")]
+    public UniversalDecorProfile decorProfile;
+    public bool useDecorProfile = false;
+    [Tooltip("Optional RandomLightningDecor on this scene; enable Use Athena Tiles there.")]
+    public RandomLightningDecor lightningDecor;
+    [Min(0)] public int minimumFloorElements = 3;
+    [Tooltip("Avoid tiles marked for spikes, if desired. Moving tiles are always supported.")]
+    public bool avoidSpikeEligibleTiles = false;
+    private readonly Dictionary<UniversalDecorGroup, int> placedGroups = new Dictionary<UniversalDecorGroup, int>();
+    private readonly List<Transform> lightningCandidates = new List<Transform>();
+    private bool generatedThisTrial;
+    private bool ProfileMode => useDecorProfile && decorProfile != null;
+
     [Header("Spawn Chance Per Tile")]
     [Range(0f, 100f)] public float floorSpawnChance = 15f;
     [Range(0f, 100f)] public float wallSpawnChance = 10f;
@@ -41,6 +54,7 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
 
     [Header("Runtime Results")]
     public int floorObjects;
+    public int floorElements;
     public int wallObjects;
     public int ceilingObjects;
     public int wallElements;
@@ -76,7 +90,8 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
 
         var all = FindObjectsByType<AthenaLabyrinthTile>(FindObjectsSortMode.None);
         foreach (var tile in all)
-            if (tile != null && tile.isActiveAndEnabled && tile.manager == tileManager)
+            if (tile != null && tile.isActiveAndEnabled && tile.manager == tileManager &&
+                (!avoidSpikeEligibleTiles || !tile.canBecomeSpiked))
                 result.Add(tile);
         return result;
     }
@@ -90,6 +105,11 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
             return;
         }
 
+        if (generatedThisTrial) { Debug.LogWarning("[ATHENA] Layout is fixed until the next trial to preserve charges.", this); return; }
+        if (FindTiles().Count == 0) return;
+        generatedThisTrial = true;
+        placedGroups.Clear(); lightningCandidates.Clear();
+        if (useDecorProfile && decorProfile == null) Debug.LogWarning("[ATHENA] Missing profile; using legacy prefab arrays.", this);
         var floors = new List<AthenaLabyrinthTile>();
         var walls = new List<AthenaLabyrinthTile>();
         var ceilings = new List<AthenaLabyrinthTile>();
@@ -106,41 +126,53 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
 
         Shuffle(floors); Shuffle(walls); Shuffle(ceilings);
         floorObjects = wallObjects = ceilingObjects = 0;
-        wallElements = ceilingElements = 0;
-        PlaceGroup(walls, wallSpawnChance, minimumWallElements, maxWallObjects,
-            AthenaLabyrinthTile.SurfaceType.Wall);
-        PlaceGroup(ceilings, ceilingSpawnChance, minimumCeilingElements, maxCeilingObjects,
-            AthenaLabyrinthTile.SurfaceType.Ceiling);
-        PlaceGroup(floors, floorSpawnChance, 0, maxFloorObjects,
-            AthenaLabyrinthTile.SurfaceType.Floor);
+        floorElements = wallElements = ceilingElements = 0;
+        // Reserve each surface's minimum before any surface spends the rest of the profile budget.
+        PlaceGuaranteed(floors, minimumFloorElements, maxFloorObjects, AthenaLabyrinthTile.SurfaceType.Floor);
+        PlaceGuaranteed(walls, minimumWallElements, maxWallObjects, AthenaLabyrinthTile.SurfaceType.Wall);
+        PlaceGuaranteed(ceilings, minimumCeilingElements, maxCeilingObjects, AthenaLabyrinthTile.SurfaceType.Ceiling);
+        PlaceGroup(floors, floorSpawnChance, floorObjects, maxFloorObjects, AthenaLabyrinthTile.SurfaceType.Floor);
+        PlaceGroup(walls, wallSpawnChance, wallObjects, maxWallObjects, AthenaLabyrinthTile.SurfaceType.Wall);
+        PlaceGroup(ceilings, ceilingSpawnChance, ceilingObjects, maxCeilingObjects, AthenaLabyrinthTile.SurfaceType.Ceiling);
 
+        if (lightningDecor == null)
+            foreach (var item in FindObjectsByType<RandomLightningDecor>(FindObjectsSortMode.None))
+                if (item.gameObject.scene == gameObject.scene && item.useAthenaTiles) { lightningDecor = item; break; }
+        if (lightningDecor != null && lightningDecor.useAthenaTiles) lightningDecor.PrepareAthenaSources(lightningCandidates);
+        if (ProfileMode && logResults)
+            foreach (var g in decorProfile.groups)
+                if (g != null && g.enabled && g.count > 0)
+                    Debug.Log($"[ATHENA] {g.groupName}: {(placedGroups.TryGetValue(g, out int n) ? n : 0)}/{g.count} requested (tile limits/chances apply).", this);
         if (logResults)
             Debug.Log($"[ATHENA SPAWNER] Eligible: floor={floors.Count}, wall={walls.Count}, ceiling={ceilings.Count}. " +
-                $"Spawned: floor={floorObjects}, wall={wallObjects} ({wallElements} elements), " +
+                $"Spawned: floor={floorObjects} ({floorElements} elements), wall={wallObjects} ({wallElements} elements), " +
                 $"ceiling={ceilingObjects} ({ceilingElements} elements).", this);
     }
 
-    void PlaceGroup(List<AthenaLabyrinthTile> tiles, float chance, int guaranteed,
-        int maximum, AthenaLabyrinthTile.SurfaceType type)
+    void PlaceGuaranteed(List<AthenaLabyrinthTile> tiles, int guaranteed, int maximum, AthenaLabyrinthTile.SurfaceType type)
     {
         int count = 0;
-        int elementCount = 0;
-        maximum = Mathf.Max(0, maximum);
-
         foreach (var tile in tiles)
         {
-            if (count >= maximum || elementCount >= guaranteed) break;
-            if (SpawnOnTile(tile, true, type)) { count++; elementCount++; }
+            if (count >= Mathf.Min(guaranteed, maximum)) break;
+            if (SpawnOnTile(tile, true, type)) count++;
         }
-
+        if (count < Mathf.Min(guaranteed, maximum)) Debug.LogWarning($"[ATHENA] {type}: only {count}/{guaranteed} minimum sources could be placed.", this);
+    }
+    void PlaceGroup(List<AthenaLabyrinthTile> tiles, float chance, int count, int maximum, AthenaLabyrinthTile.SurfaceType type)
+    {
+        maximum = Mathf.Max(0, maximum);
         foreach (var tile in tiles)
         {
             if (count >= maximum) break;
             if (Random.value * 100f >= chance) continue;
             bool element = Random.value * 100f < elementalChance;
-            if (element && !HasValid(elementalPrefabs)) element = false;
-            if (!element && !HasValid(decorationPrefabs)) element = true;
-            if (SpawnOnTile(tile, element, type)) count++;
+            if (!ProfileMode)
+            {
+                if (element && !HasValid(elementalPrefabs)) element = false;
+                if (!element && !HasValid(decorationPrefabs)) element = true;
+            }
+            if (SpawnOnTile(tile, element, type) || (ProfileMode && SpawnOnTile(tile, !element, type))) count++;
         }
     }
 
@@ -167,14 +199,18 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
         AthenaLabyrinthTile.SurfaceType type)
     {
         if (tile == null || tile.transform.Find(AnchorName) != null) return false;
-        GameObject prefab = Pick(element ? elementalPrefabs : decorationPrefabs);
+        UniversalDecorGroup group = null;
+        UniversalDecorPrefabOption option = null;
+        if (ProfileMode && !PickProfile(element, out group, out option)) return false;
+        GameObject prefab = ProfileMode ? option.prefab : Pick(element ? elementalPrefabs : decorationPrefabs);
         if (prefab == null) return false;
-        if (element && prefab.GetComponentInChildren<ElementSource>(true) == null)
+        if (element && !ProfileMode && prefab.GetComponentInChildren<ElementSource>(true) == null)
         {
             Debug.LogWarning($"[ATHENA] {prefab.name} needs ElementSource to be an element.", prefab);
             return false;
         }
 
+        if (!element && prefab.GetComponentInChildren<ElementSource>(true) != null) return false;
         BoxCollider box = tile.GetComponent<BoxCollider>();
         if (box == null) box = tile.GetComponentInChildren<BoxCollider>();
         if (box == null)
@@ -187,40 +223,46 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
         Vector3 facePoint = RandomPointOnFace(box, normal);
         Vector3 anchorPosition = facePoint + normal * Mathf.Max(0f, surfaceOffset);
         Quaternion facing = Quaternion.FromToRotation(Vector3.up, normal);
-        if (randomRotation)
+        if (randomRotation && (option == null || option.randomYaw))
             facing = Quaternion.AngleAxis(Random.Range(0f, 360f), normal) * facing;
 
         var anchor = new GameObject(AnchorName);
+        anchor.SetActive(false);
         anchor.transform.SetPositionAndRotation(anchorPosition, facing);
         anchor.transform.SetParent(tile.transform, true);
-        var obj = Instantiate(prefab, anchor.transform.position, anchor.transform.rotation, anchor.transform);
-        obj.name = prefab.name + "_Spawned";
-
-        // Instantiate preserves the source prefab's active state.
-        // Many ElementSource prefab roots were saved unchecked, so clones
-        // silently arrived disabled. Always activate actual spawned objects.
+        SetWorldScale(anchor.transform, 1f);
+        var obj = Instantiate(prefab, anchor.transform, false);
+        obj.name = group == null ? prefab.name + "_Spawned" : "Decor_" + group.groupName + "_" + prefab.name;
+        obj.transform.localPosition = Vector3.zero;
+        obj.transform.localRotation = prefab.transform.localRotation;
+        float multiplier = Mathf.Max(.1f, objectScaleMultiplier);
+        if (option != null) multiplier *= Mathf.Max(.05f, Random.Range(Mathf.Min(option.uniformScale.x, option.uniformScale.y), Mathf.Max(option.uniformScale.x, option.uniformScale.y)));
+        obj.transform.localScale = prefab.transform.localScale * multiplier;
         obj.SetActive(true);
-
-        // A source may itself live on a disabled child of the prefab root.
-        // Activate the ElementSource holder, but leave individual VFX children
-        // alone because ElementSource manages their active/visible states.
+        foreach (Rigidbody rb in obj.GetComponentsInChildren<Rigidbody>(true))
+        { rb.isKinematic = true; rb.useGravity = false; }
+        var existing = obj.GetComponentsInChildren<ElementSource>(true);
         if (element)
         {
-            foreach (ElementSource source in
-                obj.GetComponentsInChildren<ElementSource>(true))
+            foreach (ElementSource source in existing)
             {
-                if (source != null && !source.gameObject.activeSelf)
-                    source.gameObject.SetActive(true);
+                // Activate only the ancestry of actual source holders, before Awake.
+                for (Transform t = source.transform; t != null && t != anchor.transform; t = t.parent) t.gameObject.SetActive(true);
             }
+            if (existing.Length == 0 && group != null) CreateSource(anchor.transform, obj, group);
+            else if (existing.Length == 1 && (existing[0].persistentRenderers == null || existing[0].persistentRenderers.Length == 0))
+                existing[0].persistentRenderers = PhysicalMeshes(obj);
         }
-
-        obj.transform.localScale *= Mathf.Max(0.1f, objectScaleMultiplier);
-
-        if (autoFixBuriedVisuals)
-            StartCoroutine(BringVisibleToFront(anchor.transform, obj, facePoint, normal));
+        anchor.SetActive(true);
+        // Measure and fix the model, not the trigger or particles. Use the moving
+        // anchor's current face position, so a tile moving this frame is safe.
+        if (autoFixBuriedVisuals && (group == null || group.snapBottomToGround)) SnapModel(obj, anchor.transform);
+        if (option != null) obj.transform.position += anchor.transform.up * option.verticalOffset;
+        if (!element && obj.GetComponentInChildren<WeatherChanger>(true) == null) lightningCandidates.Add(obj.transform);
+        if (group != null) placedGroups[group] = (placedGroups.TryGetValue(group, out int done) ? done : 0) + 1;
         if (showDebugMarkers) AddDebugMarker(anchor.transform);
 
-        if (type == AthenaLabyrinthTile.SurfaceType.Floor) floorObjects++;
+        if (type == AthenaLabyrinthTile.SurfaceType.Floor) { floorObjects++; if (element) floorElements++; }
         else if (type == AthenaLabyrinthTile.SurfaceType.Wall)
         {
             wallObjects++; if (element) wallElements++;
@@ -232,43 +274,89 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
         return true;
     }
 
-    IEnumerator BringVisibleToFront(Transform anchor, GameObject obj,
-        Vector3 originalFacePoint, Vector3 worldNormal)
+    private bool PickProfile(bool element, out UniversalDecorGroup group, out UniversalDecorPrefabOption option)
     {
-        // ElementSource.Start() spawns its aura. Wait until those renderers exist.
-        yield return null;
-        if (anchor == null || obj == null) yield break;
-
-        var renderers = obj.GetComponentsInChildren<Renderer>(true);
-        bool hasOpaque = false;
-        foreach (var r in renderers)
-            if (r != null && r.enabled && r.gameObject.activeInHierarchy &&
-                !(r is ParticleSystemRenderer)) hasOpaque = true;
-
-        bool found = false;
-        float minimumProjection = float.PositiveInfinity;
-        foreach (var r in renderers)
+        group = null; option = null;
+        var candidates = new List<UniversalDecorGroup>();
+        var weights = new List<int>();
+        int total = 0;
+        if (decorProfile.groups == null) return false;
+        foreach (var g in decorProfile.groups)
         {
-            if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
-            if (hasOpaque && r is ParticleSystemRenderer) continue;
+            if (g == null || !g.enabled || g.IsSource != element || g.prefabs == null) continue;
+            int left = g.count - (placedGroups.TryGetValue(g, out int n) ? n : 0);
+            if (left <= 0 || !g.prefabs.Exists(o => ValidOption(o, g))) continue;
+            candidates.Add(g); weights.Add(left); total += left;
+        }
+        if (total <= 0) return false;
+        int roll = Random.Range(0, total);
+        for (int i = 0; i < candidates.Count; i++) { roll -= weights[i]; if (roll < 0) { group = candidates[i]; break; } }
+        int prefabWeight = 0;
+        foreach (var o in group.prefabs) if (ValidOption(o, group)) prefabWeight += o.weight;
+        roll = Random.Range(0, prefabWeight);
+        foreach (var o in group.prefabs) if (ValidOption(o, group)) { roll -= o.weight; if (roll < 0) { option = o; return true; } }
+        return false;
+    }
+    private static bool ValidOption(UniversalDecorPrefabOption o, UniversalDecorGroup g)
+    {
+        if (o == null || o.prefab == null || o.weight <= 0) return false;
+        bool hasSource = o.prefab.GetComponentInChildren<ElementSource>(true) != null;
+        return g.IsSource ? hasSource || g.touchElement != null : !hasSource;
+    }
+    private static Renderer[] PhysicalMeshes(GameObject model)
+    {
+        var list = new List<Renderer>();
+        foreach (var r in model.GetComponentsInChildren<Renderer>(true))
+            if ((r is MeshRenderer || r is SkinnedMeshRenderer) && r.enabled) list.Add(r);
+        return list.ToArray();
+    }
+    private static void SetWorldScale(Transform t, float size)
+    {
+        Vector3 p = t.parent != null ? t.parent.lossyScale : Vector3.one;
+        t.localScale = new Vector3(size / Mathf.Max(.0001f, Mathf.Abs(p.x)), size / Mathf.Max(.0001f, Mathf.Abs(p.y)), size / Mathf.Max(.0001f, Mathf.Abs(p.z)));
+    }
+    private void SnapModel(GameObject obj, Transform anchor)
+    {
+        Vector3 normal = anchor.up;
+        float minimum = float.PositiveInfinity;
+        foreach (var r in PhysicalMeshes(obj))
+        {
+            if (!r.gameObject.activeInHierarchy) continue;
             Bounds b = r.bounds;
-            float extent = Mathf.Abs(worldNormal.x) * b.extents.x +
-                Mathf.Abs(worldNormal.y) * b.extents.y +
-                Mathf.Abs(worldNormal.z) * b.extents.z;
-            minimumProjection = Mathf.Min(minimumProjection,
-                Vector3.Dot(worldNormal, b.center) - extent);
-            found = true;
+            float extent = Mathf.Abs(normal.x) * b.extents.x + Mathf.Abs(normal.y) * b.extents.y + Mathf.Abs(normal.z) * b.extents.z;
+            minimum = Mathf.Min(minimum, Vector3.Dot(normal, b.center) - extent);
         }
-        if (!found)
+        if (!float.IsInfinity(minimum))
+            obj.transform.position += normal * Mathf.Clamp(Vector3.Dot(normal, anchor.position) - minimum, -maxExtraOutwardPush, maxExtraOutwardPush);
+    }
+    private static void CreateSource(Transform anchor, GameObject model, UniversalDecorGroup g)
+    {
+        // Parent is inactive, so all ElementSource settings exist before Awake.
+        if (g.disableEmbeddedSourceEffects)
         {
-            Debug.LogWarning($"[ATHENA] {obj.name} has no active renderers. Check its visual prefab/aura.", obj);
-            yield break;
+            foreach (var ps in model.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main; main.playOnAwake = false;
+                var em = ps.emission; em.enabled = false;
+                var r = ps.GetComponent<ParticleSystemRenderer>(); if (r != null) r.enabled = false;
+            }
+            foreach (var light in model.GetComponentsInChildren<Light>(true)) light.enabled = false;
         }
-        float targetProjection = Vector3.Dot(worldNormal, originalFacePoint) +
-            Mathf.Max(0f, surfaceOffset);
-        float correction = targetProjection - minimumProjection;
-        if (correction > 0f)
-            anchor.position += worldNormal * Mathf.Min(correction, Mathf.Max(0f, maxExtraOutwardPush));
+        if (g.sourcePassThrough) foreach (var c in model.GetComponentsInChildren<Collider>(true)) c.enabled = false;
+        var trigger = new GameObject("Source_" + g.touchElement.name);
+        trigger.transform.SetParent(anchor, false); trigger.transform.localPosition = Vector3.up * g.touchHeight; SetWorldScale(trigger.transform, 1f);
+        var c2 = trigger.AddComponent<SphereCollider>(); c2.isTrigger = true; c2.radius = Mathf.Max(.1f, g.touchRadius);
+        var fx = new GameObject("SourceEffectsAnchor"); fx.transform.SetParent(anchor, false); fx.transform.localPosition = Vector3.up * g.elementalParticleHeight; SetWorldScale(fx.transform, Mathf.Max(.1f, g.elementalParticleScale));
+        var source = trigger.AddComponent<ElementSource>();
+        source.grantsElement = g.touchElement; source.startingCharges = Mathf.Max(1, g.touchMaxGrants);
+        source.absorbCooldown = g.touchReuseSeconds; source.countsForWrath = g.sourceCountsForWrath;
+        source.requiresWeather = g.sourceRequiresWeather; source.onlyDuring = g.sourceRequiredWeather;
+        source.extinguishedByRainOrSnow = g.extinguishDuringWetWeather || g.touchElement.id == ElementId.Fire;
+        source.effectsAnchor = fx.transform; source.defaultAuraPrefab = g.elementalParticlePrefab; source.unavailableEffectPrefab = g.unavailableEffectPrefab;
+        source.forceHierarchyParticleScaling = true; source.persistentRenderers = PhysicalMeshes(model);
+        source.tintWhenDepleted = true; source.tintAllPersistentRenderersOnDepletion = true; source.depletedColor = Color.black;
+        if (!g.disableEmbeddedSourceEffects)
+        { source.embeddedFireParticles = model.GetComponentsInChildren<ParticleSystem>(true); source.embeddedFireLights = model.GetComponentsInChildren<Light>(true); }
     }
 
     Vector3 InwardFaceNormal(AthenaLabyrinthTile tile)

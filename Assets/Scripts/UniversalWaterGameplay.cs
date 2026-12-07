@@ -91,6 +91,7 @@ public class UniversalWaterGameplay : MonoBehaviour
     public int StartingGrants => Mathf.Max(1, startingGrants);
     public bool PlayerInside => playerInside;
 
+    public static event Action<UniversalWaterGameplay, PlayerElements, ElementData> PlayerAbsorbedWater;
     public event Action<UniversalWaterGameplay> Depleted;
     public event Action<UniversalWaterGameplay, bool> FrozenChanged;
 
@@ -343,6 +344,7 @@ public class UniversalWaterGameplay : MonoBehaviour
         // Absorb() already checks ShiftingEnabled, the player's current form,
         // fusion and elemental charge. Never consume our grant on a rejected absorption.
         if (!player.Absorb(form)) return;
+        PlayerAbsorbedWater?.Invoke(this, player, form);
         grantedDuringEntry = true;
         nextGrantTime = Time.time + (rules != null ? rules.touchCooldownSeconds : 1f);
         if (finiteElementEnergy)

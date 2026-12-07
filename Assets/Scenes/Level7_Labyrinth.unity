@@ -287266,6 +287266,7 @@ GameObject:
   - component: {fileID: 1151626049}
   - component: {fileID: 1151626050}
   - component: {fileID: 1151626051}
+  - component: {fileID: 1151626052}
   m_Layer: 0
   m_Name: AthenaLabyrinthSystem
   m_TagString: Untagged
@@ -287467,6 +287468,11 @@ MonoBehaviour:
   - {fileID: 1711088403}
   - {fileID: 596816019}
   decorationPrefabs: []
+  decorProfile: {fileID: 11400000, guid: 0b25b59fa9e7ba64292b70b4e855b868, type: 2}
+  useDecorProfile: 1
+  lightningDecor: {fileID: 1151626052}
+  minimumFloorElements: 3
+  avoidSpikeEligibleTiles: 0
   floorSpawnChance: 30
   wallSpawnChance: 35.7
   ceilingSpawnChance: 90.9
@@ -287484,6 +287490,7 @@ MonoBehaviour:
   randomRotation: 1
   showDebugMarkers: 0
   floorObjects: 0
+  floorElements: 0
   wallObjects: 0
   ceilingObjects: 0
   wallElements: 0
@@ -287528,6 +287535,39 @@ MonoBehaviour:
   targetSpikeCount: 0
   currentSpikes: 0
   logProgress: 0
+--- !u!114 &1151626052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151626045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a5d99a24535b844db17e3e21ebe6279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomLightningDecor
+  decorGenerator: {fileID: 0}
+  useAthenaTiles: 1
+  lightningElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
+  yellowLightningParticles: {fileID: 3119905368383410075, guid: 36969a665ae1e9349b4805c62b33fd31, type: 3}
+  eligibleGroupNames:
+  - LogsAndRocks
+  - BushesFerns
+  lightningSourceCount: 6
+  chargesPerSource: 3
+  countsForWrath: 1
+  makeSourcesPassThrough: 0
+  collectionRadius: 1.2
+  collectionHeight: 0.6
+  absorbCooldown: 0.8
+  particleScale: 2.5
+  particleHeight: 1.2
+  addYellowLight: 1
+  glowColor: {r: 1, g: 0.83, b: 0.12, a: 1}
+  lightIntensity: 2
+  lightRange: 4
+  actualLightningSources: 0
 --- !u!1 &1152062928
 GameObject:
   m_ObjectHideFlags: 0
