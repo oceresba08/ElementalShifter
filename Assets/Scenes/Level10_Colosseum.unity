@@ -1510,6 +1510,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomLightningDecor
   decorGenerator: {fileID: 99580281}
+  useAthenaTiles: 0
   lightningElement: {fileID: 11400000, guid: e552d9148abf5cc4eb0216bfd062ed51, type: 2}
   yellowLightningParticles: {fileID: 3119905368383410075, guid: 36969a665ae1e9349b4805c62b33fd31, type: 3}
   eligibleGroupNames:
@@ -21309,6 +21310,14 @@ MonoBehaviour:
   newWeather: 3
   lastsSeconds: 45
   pickupCooldown: 2
+  startingCharges: 3
+  countAsResource: 1
+  countForPreferredWrath: 0
+  persistentRenderers: []
+  effectObjects: []
+  depletedColor: {r: 0, g: 0, b: 0, a: 1}
+  logCharges: 1
+  remainingCharges: 0
 --- !u!135 &877679884
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -23001,6 +23010,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1064338191}
   m_CullTransparentMesh: 1
+--- !u!1001 &1074382732
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7345906252521118958, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_Name
+      value: BuildTest_E
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 22.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 22.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 22.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8718012681216582277, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0f29cf178eed40243aae6f827eae6236, type: 3}
 --- !u!1001 &1080071926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31171,6 +31253,14 @@ MonoBehaviour:
   newWeather: 1
   lastsSeconds: 45
   pickupCooldown: 2
+  startingCharges: 3
+  countAsResource: 1
+  countForPreferredWrath: 0
+  persistentRenderers: []
+  effectObjects: []
+  depletedColor: {r: 0, g: 0, b: 0, a: 1}
+  logCharges: 1
+  remainingCharges: 0
 --- !u!135 &1480494204
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -31285,7 +31375,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1515047790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37004,6 +37094,14 @@ MonoBehaviour:
   newWeather: 2
   lastsSeconds: 45
   pickupCooldown: 2
+  startingCharges: 3
+  countAsResource: 1
+  countForPreferredWrath: 0
+  persistentRenderers: []
+  effectObjects: []
+  depletedColor: {r: 0, g: 0, b: 0, a: 1}
+  logCharges: 1
+  remainingCharges: 0
 --- !u!135 &1896845859
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -42578,3 +42676,4 @@ SceneRoots:
   - {fileID: 1683594230}
   - {fileID: 1943706477}
   - {fileID: 112905690}
+  - {fileID: 1074382732}
