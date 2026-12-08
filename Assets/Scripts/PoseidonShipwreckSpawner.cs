@@ -28,6 +28,13 @@ public class PoseidonShipwreckSpawner : MonoBehaviour
     public bool generateOnStart = true;
     public bool logGeneratedObjects = false;
 
+    [Header("Wreckage Physics Safety")]
+    [Min(0f)] public float groundSpawnClearance = 0.08f;
+    [Min(0f)] public float minimumDryHeight = 0.05f;
+    public bool floatWashedUpDebrisInOcean = true;
+    public bool recoverFallenDebris = true;
+    public bool logColliderRepairs = false;
+
     private const string GeneratedName = "_RandomShipwreck_Runtime";
     private Transform generatedRoot;
     private int generation;
@@ -60,12 +67,19 @@ public class PoseidonShipwreckSpawner : MonoBehaviour
             return;
         }
         if (generatedRoot == null) generatedRoot = transform.Find(GeneratedName);
-        if (generatedRoot != null) Destroy(generatedRoot.gameObject);
+        if (generatedRoot != null) { generatedRoot.gameObject.SetActive(false); Destroy(generatedRoot.gameObject); }
         GameObject generated = new GameObject(GeneratedName);
         generated.transform.SetParent(transform, false);
         generatedRoot = generated.transform;
 
         seaY = ocean.transform.position.y + ocean.surfaceHeightOffset;
+        if (islandTerrain == null) islandTerrain = Terrain.activeTerrain;
+        if (islandTerrain != null)
+        {
+            TerrainCollider terrainCollider = islandTerrain.GetComponent<TerrainCollider>();
+            if (terrainCollider == null || !terrainCollider.enabled)
+                Debug.LogWarning("[POSEIDON] Island Terrain needs an enabled TerrainCollider for solid debris physics.", islandTerrain);
+        }
         int seed = profile.newSeedEachPlay
             ? unchecked(Environment.TickCount ^ profile.fixedSeed ^ (++generation * 17011))
             : profile.fixedSeed;
@@ -128,7 +142,7 @@ public class PoseidonShipwreckSpawner : MonoBehaviour
                     float above = groundY - seaY;
                     float minH = Mathf.Min(profile.shoreHeightAboveWater.x, profile.shoreHeightAboveWater.y);
                     float maxH = Mathf.Max(profile.shoreHeightAboveWater.x, profile.shoreHeightAboveWater.y);
-                    if (above < minH || above > maxH) continue;
+                    if (above < Mathf.Max(minH, minimumDryHeight) || above > maxH) continue;
                     sample.y = groundY;
                 }
                 else
@@ -139,20 +153,44 @@ public class PoseidonShipwreckSpawner : MonoBehaviour
                     sample.y = seaY + floatingWaterOffset;
                 }
 
-                if (!WithinOceanBounds(sample, radius) || !IsSafe(sample, radius)) continue;
                 float scale = Mathf.Lerp(Mathf.Min(chosen.uniformScaleRange.x, chosen.uniformScaleRange.y),
                     Mathf.Max(chosen.uniformScaleRange.x, chosen.uniformScaleRange.y), (float)random.NextDouble());
+                scale = Mathf.Max(0.01f, scale);
+                float scaledRadius = radius * scale;
+                if (!WithinOceanBounds(sample, radius) || !IsSafe(sample, radius)) continue;
                 Quaternion rotation = chosen.randomYaw
                     ? Quaternion.Euler(0f, (float)random.NextDouble() * 360f, 0f) : Quaternion.identity;
                 GameObject obj = Instantiate(chosen.prefab,
                     sample + Vector3.up * chosen.verticalOffset, rotation, categoryObject.transform);
                 obj.name = category + "_" + chosen.prefab.name + "_" + (i + 1).ToString("00");
                 obj.transform.localScale *= scale;
-                Collider collider = obj.GetComponentInChildren<Collider>();
+                // Raw FBX assets often have no collider. Fit one before enabling physics.
+                Collider collider = PoseidonWaveDebris.EnsureSolidCollider(obj, mode != 0);
+                if (collider == null)
+                {
+                    Debug.LogWarning("[POSEIDON] Skipping " + obj.name + ": no solid collider or mesh bounds available.", obj);
+                    obj.SetActive(false);
+                    Destroy(obj);
+                    continue;
+                }
+                if (logColliderRepairs) Debug.Log("[POSEIDON] Solid collider ready: " + obj.name, obj);
+                Physics.SyncTransforms();
+                if (PoseidonWaveDebris.TrySolidBounds(obj, out Bounds spawnBounds))
+                {
+                    // Align the hull/debris bottom, not the arbitrary FBX pivot.
+                    float desiredBottom = sample.y + chosen.verticalOffset + (onLand ? groundSpawnClearance : 0f);
+                    obj.transform.position += Vector3.up * (desiredBottom - spawnBounds.min.y);
+                    // A Rigidbody in a supplied prefab may already have been initialized.
+                    Rigidbody existingBody = obj.GetComponent<Rigidbody>();
+                    if (existingBody != null) existingBody.position = obj.transform.position;
+                    Physics.SyncTransforms();
+                }
                 if (mode == 0)
                 {
+                    PoseidonWaveDebris oldDebris = obj.GetComponent<PoseidonWaveDebris>();
+                    if (oldDebris != null) oldDebris.enabled = false;
                     Rigidbody coverRB = obj.GetComponent<Rigidbody>();
-                    if (coverRB != null) { coverRB.isKinematic = true; coverRB.useGravity = false; }
+                    if (coverRB != null) { coverRB.collisionDetectionMode = CollisionDetectionMode.Discrete; coverRB.isKinematic = true; coverRB.useGravity = false; }
                     if (profile.addWaveCoverToLargePieces && obj.GetComponent<PoseidonWaveCover>() == null)
                         obj.AddComponent<PoseidonWaveCover>();
                     if (profile.addCarvingNavMeshObstacles && collider != null)
@@ -172,21 +210,28 @@ public class PoseidonShipwreckSpawner : MonoBehaviour
                 }
                 else
                 {
+                    foreach (PoseidonWaveCover looseCover in obj.GetComponentsInChildren<PoseidonWaveCover>(true))
+                        looseCover.enabled = false;
+                    foreach (NavMeshObstacle looseObstacle in obj.GetComponentsInChildren<NavMeshObstacle>(true))
+                        looseObstacle.enabled = false;
                     Rigidbody rb = obj.GetComponent<Rigidbody>();
                     if (rb == null) rb = obj.AddComponent<Rigidbody>();
+                    rb.isKinematic = false;
                     rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
                     PoseidonWaveDebris behavior = obj.GetComponent<PoseidonWaveDebris>();
                     if (behavior == null) behavior = obj.AddComponent<PoseidonWaveDebris>();
-                    behavior.Configure(ocean, mode == 2);
+                    behavior.floatWashedUpDebrisInOcean = floatWashedUpDebrisInOcean;
+                    behavior.recoverFallenDebris = recoverFallenDebris;
+                    behavior.Configure(ocean, mode == 2, islandTerrain);
                 }
-                if (collider == null)
-                    Debug.LogWarning("[POSEIDON] " + obj.name + " needs a real Collider (not Trigger only) for wave impact / physical cover.", obj);
-                placed.Add(sample); radii.Add(radius * scale);
+                placed.Add(sample); radii.Add(scaledRadius);
                 created++;
                 if (logGeneratedObjects) Debug.Log("[POSEIDON] Created " + obj.name, obj);
                 break;
             }
         }
+        if (profile.printSummary && created < requested)
+            Debug.LogWarning("[POSEIDON] " + category + " placed " + created + "/" + requested + ". Check shore height, footprint, placement area and attempts.", this);
         return created;
     }
 

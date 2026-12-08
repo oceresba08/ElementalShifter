@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 8081481593808338865}
   - component: {fileID: 5543484467221565439}
   - component: {fileID: 6865745477141011277}
+  - component: {fileID: 8478902225657266459}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -252,7 +253,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4d7c095237c5570429766c4aecfc8d21, type: 2}
+  - {fileID: 2100000, guid: 42407ec0ce1f4639bd521cf67026438d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -454,6 +455,7 @@ MonoBehaviour:
   elements: {fileID: 472826041521113995}
   maxHealth: 100
   invulnerabilitySeconds: 0.8
+  logElementalDamage: 0
 --- !u!114 &2785614759613245530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -653,6 +655,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0459c2503367db940b15dab321c016b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathCauseTracker
+--- !u!114 &8478902225657266459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 702e468be0b4ffe48abb16afabf56829, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirrorBallReflectionProbe
+  ballRenderer: {fileID: 4177258443261190138}
+  captureLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  influenceSize: 50
+  captureDistance: 120
+  minimumNearClip: 0.2
+  refreshSeconds: 1.5
+  onlyWhenMirrorEquipped: 1
+  resolution: 128
+  logCaptures: 1
+  timeSlicing: 0
+  captureStatus: Not running
+  capturedScene: {fileID: 0}
+  completedCaptures: 0
 --- !u!1 &8401308303408462056
 GameObject:
   m_ObjectHideFlags: 0
