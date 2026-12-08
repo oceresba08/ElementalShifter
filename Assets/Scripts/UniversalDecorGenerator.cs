@@ -39,6 +39,14 @@ public class UniversalDecorGenerator : MonoBehaviour
     [Min(1)] public int maxPlacementAttemptsPerObject = 55;
     [Min(1)] public int safetyMaximumObjects = 2000;
 
+    [Header("Ocean / Island Protection")]
+    [Tooltip("Reject land decor on terrain below a UniversalWaterBody ocean surface, even if the shared coordinator ignores ocean rectangles.")]
+    public bool preventSubmergedOceanDecor = true;
+    [Tooltip("Minimum vertical clearance above the still ocean surface, in world units.")]
+    [Min(0f)] public float oceanMinimumDryHeight = .35f;
+    [Tooltip("Check eight points around each decor footprint on Terrain, in addition to its center.")]
+    public bool checkOceanFootprintEdges = true;
+
     [Header("Permanent Landmarks")]
     [Tooltip("Collect all PermanentGodStatueClearing components in the current scene. No statue prefab will ever be generated or deleted.")]
     public bool protectPermanentStatues = true;
@@ -73,6 +81,7 @@ public class UniversalDecorGenerator : MonoBehaviour
     [Tooltip("Assign WorldPlacementCoordinator from Systems/WorldPlacement. Auto-find if empty.")]
     public WorldPlacementCoordinator placementCoordinator;
 
+    private readonly List<UniversalWaterBody> placementOceans = new List<UniversalWaterBody>();
     private System.Random rng;
 
     private struct Placed
@@ -220,6 +229,21 @@ public class UniversalDecorGenerator : MonoBehaviour
         }
         Physics.SyncTransforms();
         if (placementCoordinator != null) placementCoordinator.RefreshCache();
+        placementOceans.Clear();
+        if (preventSubmergedOceanDecor)
+        {
+            foreach (UniversalWaterBody water in FindObjectsByType<UniversalWaterBody>(FindObjectsSortMode.None))
+            {
+                if (water != null && water.gameObject.scene == gameObject.scene &&
+                    water.isActiveAndEnabled && water.shape == UniversalWaterBody.WaterShape.Ocean)
+                    placementOceans.Add(water);
+            }
+            if (printPlacementSummary && placementOceans.Count > 0)
+            {
+                foreach (UniversalWaterBody ocean in placementOceans)
+                    Debug.Log($"[DECOR] Ocean guard: {ocean.name}, surface Y={ocean.transform.TransformPoint(Vector3.up * ocean.surfaceHeightOffset).y:F2}, minimum dry height={oceanMinimumDryHeight:F2}.", this);
+            }
+        }
         foreach (UniversalDecorZone zone in FindObjectsByType<UniversalDecorZone>(FindObjectsSortMode.None))
             if (zone != null && zone.gameObject.scene == gameObject.scene) zones.Add(zone);
         foreach (ElementSource source in FindObjectsByType<ElementSource>(FindObjectsSortMode.None))
@@ -316,7 +340,7 @@ public class UniversalDecorGenerator : MonoBehaviour
             int completed = 0;
             int requested = Mathf.Max(0, group.count);
             int wanted = Mathf.Min(requested, Mathf.Max(0, safetyMaximumObjects - total));
-            int surfaceRejected = 0, slopeRejected = 0, spacingRejected = 0, waterRejected = 0;
+            int surfaceRejected = 0, slopeRejected = 0, spacingRejected = 0, waterRejected = 0, oceanRejected = 0;
             int attempts = Mathf.Max(1, maxPlacementAttemptsPerObject);
             for (int i = 0; i < wanted; i++)
             {
@@ -335,6 +359,7 @@ public class UniversalDecorGenerator : MonoBehaviour
                         * Quaternion.Euler(0f, yaw, 0f) * chosen.prefab.transform.rotation;
                     float footprint = CalculateFootprint(chosen, group, rotation, scale);
                     float reserved = footprint + Mathf.Max(0f, group.extraSpacing);
+                    if (!IsDryAboveOcean(groundPoint, footprint, group, chosen.verticalOffset)) { oceanRejected++; continue; }
                     if (IsBlocked(groundPoint, reserved)) { spacingRejected++; continue; }
                     if (placementCoordinator != null &&
                         !placementCoordinator.CanPlaceDecor(groundPoint, reserved,
@@ -352,12 +377,52 @@ public class UniversalDecorGenerator : MonoBehaviour
             if (completed < requested)
                 Debug.LogWarning($"[DECOR] {group.groupName}: placed {completed}/{requested} requested. " +
                     $"Safety-cap allowance={wanted}; rejected attempts: ground/zone={surfaceRejected}, slope={slopeRejected}, " +
-                    $"spacing/obstacles/clearings={spacingRejected}, water={waterRejected}. " +
+                    $"spacing/obstacles/clearings={spacingRejected}, water={waterRejected}, ocean/submerged={oceanRejected}. " +
                     "Try more attempts, fewer objects, wider zones, or smaller accurate footprints; raise the safety cap only if needed.", this);
             else if (printPlacementSummary)
-                Debug.Log($"[DECOR] {group.groupName}: placed {completed}/{requested} requested ({mode}).", this);
+                Debug.Log($"[DECOR] {group.groupName}: placed {completed}/{requested} requested ({mode}); ocean/submerged rejected={oceanRejected}.", this);
         }
         return total;
+    }
+
+    // The ocean is a visual plane, not a terrain hole or collider. Use the
+    // same local rectangle and world-space water level as UniversalWaterBody.
+    // This deliberately does NOT change the shared pond/river placement rules.
+    private bool IsDryAboveOcean(Vector3 groundPoint, float footprint,
+                                 UniversalDecorGroup group, float verticalOffset)
+    {
+        if (!preventSubmergedOceanDecor || placementOceans.Count == 0) return true;
+        float sink = Mathf.Min(0f, verticalOffset);
+        if (IsOceanSubmerged(groundPoint + Vector3.up * sink)) return false;
+        if (!checkOceanFootprintEdges || surfaceMode != SurfaceMode.UnityTerrain) return true;
+
+        float radius = Mathf.Max(.1f, footprint);
+        if (group.waterPlacement == UniversalDecorWaterPlacement.AvoidWater)
+            radius += Mathf.Max(0f, group.extraWaterClearance);
+        // Sample actual terrain heights, not the center height, to catch
+        // shoreline slopes. The footprint may be intentionally reduced for trees.
+        for (int i = 0; i < 8; i++)
+        {
+            float angle = i * Mathf.PI / 4f;
+            Vector3 sample = groundPoint + new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
+            if (!TrySurface(sample, out Vector3 edgeGround, out _)) return false;
+            if (IsOceanSubmerged(edgeGround + Vector3.up * sink)) return false;
+        }
+        return true;
+    }
+
+    private bool IsOceanSubmerged(Vector3 groundPoint)
+    {
+        foreach (UniversalWaterBody ocean in placementOceans)
+        {
+            if (ocean == null) continue;
+            Vector3 local = ocean.transform.InverseTransformPoint(groundPoint);
+            if (Mathf.Abs(local.x) > Mathf.Max(1f, ocean.oceanSize.x) * .5f ||
+                Mathf.Abs(local.z) > Mathf.Max(1f, ocean.oceanSize.y) * .5f) continue;
+            float surfaceY = ocean.transform.TransformPoint(new Vector3(local.x, ocean.surfaceHeightOffset, local.z)).y;
+            if (groundPoint.y <= surfaceY + Mathf.Max(0f, oceanMinimumDryHeight)) return true;
+        }
+        return false;
     }
 
     // Measure the corners of real renderer bounds once per prefab option.

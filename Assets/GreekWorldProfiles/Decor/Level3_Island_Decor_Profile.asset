@@ -14,22 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorProfile
   groups:
   - groupName: CoastalOliveAndCypress
-    enabled: 0
+    enabled: 1
     kind: 0
     placementMode: 0
-    count: 46
+    count: 88
     allowedZoneId: 
-    useClusters: 1
+    useClusters: 0
     clusterCount: 7
     clusterRadius: 18
-    maximumSlopeDegrees: 30
+    maximumSlopeDegrees: 45.6
     extraSpacing: 0.25
     waterPlacement: 0
-    extraWaterClearance: 1.5
+    extraWaterClearance: 3.39
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
     automaticFootprint: 1
-    footprintMultiplier: 1
+    footprintMultiplier: 0.36
     snapBottomToGround: 1
     touchElement: {fileID: 0}
     touchMaxGrants: 1
@@ -53,15 +53,43 @@ MonoBehaviour:
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 109766, guid: 38291ecd3571d294ead9e9d15c345a6d, type: 3}
       weight: 1
-      footprintRadius: 3.5
-      uniformScale: {x: 0.9, y: 1.1}
+      footprintRadius: 0.22
+      uniformScale: {x: 2.03, y: 2.33}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 130684, guid: b9a200fc20bd2b54392b467e9411a431, type: 3}
+      weight: 1
+      footprintRadius: 0.35
+      uniformScale: {x: 2.34, y: 2.05}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 151538, guid: b22d7dcea44833b4ab41d64beb6e42c8, type: 3}
+      weight: 1
+      footprintRadius: 0.5
+      uniformScale: {x: 4.35, y: 3.23}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 151538, guid: b22d7dcea44833b4ab41d64beb6e42c8, type: 3}
+      weight: 1
+      footprintRadius: 0.55
+      uniformScale: {x: 2.55, y: 3.48}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 151538, guid: b22d7dcea44833b4ab41d64beb6e42c8, type: 3}
+      weight: 1
+      footprintRadius: 0.45
+      uniformScale: {x: 5.03, y: 4.48}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
   - groupName: CoastalCliffsAndSeaRocks
-    enabled: 0
+    enabled: 1
     kind: 0
     placementMode: 0
     count: 64
@@ -100,10 +128,24 @@ MonoBehaviour:
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 919132149155446097, guid: d05dce33464d5e84f9fd8c4498240929, type: 3}
       weight: 1
       footprintRadius: 3.3
-      uniformScale: {x: 0.9, y: 1.1}
+      uniformScale: {x: 3.17, y: 2.63}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 8394424145546492890, guid: e50124c9152a7c844a3a1d83ded10153, type: 3}
+      weight: 1
+      footprintRadius: 3.3
+      uniformScale: {x: 2.5, y: 2.47}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 919132149155446097, guid: 1226e2bdce8a1554e9d65ce08b641d3d, type: 3}
+      weight: 1
+      footprintRadius: 3.3
+      uniformScale: {x: 3.11, y: 2.22}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
