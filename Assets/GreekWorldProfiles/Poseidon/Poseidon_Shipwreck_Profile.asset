@@ -13,11 +13,53 @@ MonoBehaviour:
   m_Name: Poseidon_Shipwreck_Profile
   m_EditorClassIdentifier: Assembly-CSharp::PoseidonShipwreckProfile
   coverCount: 5
-  coverPrefabs: []
+  coverPrefabs:
+  - prefab: {fileID: 1445328543886000134, guid: 674fac2a0311e4a49830353d3ed3609b, type: 3}
+    weight: 25
+    footprintRadius: 5.29
+    uniformScaleRange: {x: 4.38, y: 2.65}
+    verticalOffset: 0
+    randomYaw: 1
+  - prefab: {fileID: 919132149155446097, guid: d807786b31d553645a039251ec7d3665, type: 3}
+    weight: 21
+    footprintRadius: 0.54
+    uniformScaleRange: {x: 2.72, y: 1.58}
+    verticalOffset: 0
+    randomYaw: 1
   washedUpCount: 12
-  washedUpPrefabs: []
+  washedUpPrefabs:
+  - prefab: {fileID: 919132149155446097, guid: 92a4c5fb02c825343bc432189cf871dc, type: 3}
+    weight: 10
+    footprintRadius: 0.79
+    uniformScaleRange: {x: 1.22, y: 1.03}
+    verticalOffset: 0
+    randomYaw: 0
+  - prefab: {fileID: 919132149155446097, guid: de52ff1e5b277a0448ea6ad402c0e034, type: 3}
+    weight: 8
+    footprintRadius: 0.38
+    uniformScaleRange: {x: 1.19, y: 0.72}
+    verticalOffset: 0
+    randomYaw: 0
+  - prefab: {fileID: 919132149155446097, guid: 708be1722bd337e489c7258ddd4ebe43, type: 3}
+    weight: 21
+    footprintRadius: 0
+    uniformScaleRange: {x: 2.33, y: 0.88}
+    verticalOffset: 0
+    randomYaw: 0
   floatingCount: 14
-  floatingPrefabs: []
+  floatingPrefabs:
+  - prefab: {fileID: 919132149155446097, guid: 90133b8f40a2f834f967e52bb5d1e13e, type: 3}
+    weight: 0
+    footprintRadius: 1.23
+    uniformScaleRange: {x: 2.95, y: 2.08}
+    verticalOffset: 0
+    randomYaw: 0
+  - prefab: {fileID: 919132149155446097, guid: 10d0fe4a323dcad46af13bca91ccc160, type: 3}
+    weight: 0
+    footprintRadius: 0
+    uniformScaleRange: {x: 2.82, y: 1.69}
+    verticalOffset: 0
+    randomYaw: 0
   spawnSeparation: 2
   attemptsPerObject: 80
   shoreHeightAboveWater: {x: 0.1, y: 4}
