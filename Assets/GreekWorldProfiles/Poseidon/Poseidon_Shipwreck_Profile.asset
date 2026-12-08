@@ -20,7 +20,7 @@ MonoBehaviour:
     uniformScaleRange: {x: 4.38, y: 2.65}
     verticalOffset: 0
     randomYaw: 1
-  - prefab: {fileID: 919132149155446097, guid: d807786b31d553645a039251ec7d3665, type: 3}
+  - prefab: {fileID: 1445328543886000134, guid: c46add4b30734aa4da4b4b7a4d63e923, type: 3}
     weight: 21
     footprintRadius: 0.54
     uniformScaleRange: {x: 2.72, y: 1.58}

@@ -15,22 +15,29 @@ Material:
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_DoubleSidedGI: 1
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _MirrorSceneCube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Smoothness: 0.96
-    - _ReflectionStrength: 1.15
-    - _VisibilityFloor: 0.07
-    - _RimStrength: 0.65
-    - _RimPower: 4
+    - _MirrorCaptureReady: 0
+    - _ReflectionStrength: 2
+    - _RimPower: 7.87
+    - _RimStrength: 0
+    - _Smoothness: 1
+    - _VisibilityFloor: 0
     m_Colors:
     - _BaseColor: {r: 0.84, g: 0.92, b: 1, a: 1}
+    - _MirrorSceneHDR: {r: 1, g: 1, b: 0, a: 0}
     - _RimColor: {r: 0.38, g: 0.72, b: 1, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

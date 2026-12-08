@@ -670,7 +670,7 @@ MonoBehaviour:
   ballRenderer: {fileID: 4177258443261190138}
   captureLayers:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 4294967295
   influenceSize: 50
   captureDistance: 120
   minimumNearClip: 0.2

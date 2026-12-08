@@ -29,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4257606424525719424}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.65, y: 0.095, z: 0.65}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!33 &6158154317053665104
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -156,7 +156,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MythicObolPickup
   value: 2
-  pickupVFX: {fileID: 0}
-  animate: 1
-  spinDegreesPerSecond: 100
-  hoverHeight: 0.13
+  pickupRadius: 0.8
+  disablePhysicalColliders: 1
+  spinSpeed: 90
+  bobHeight: 0.15
+  bobSpeed: 2
+  pickupEffect: {fileID: 0}
+  pickupSound: {fileID: 0}
+  pickupVolume: 0.7
+  logCollection: 1
