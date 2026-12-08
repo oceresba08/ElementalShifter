@@ -4764,7 +4764,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2761973446957399824
 Transform:
   m_ObjectHideFlags: 0
@@ -4780,5 +4780,80 @@ Transform:
   m_Children:
   - {fileID: 8126911432497032085}
   - {fileID: 4368750525183958433}
+  - {fileID: 7227213491661868736}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &3132991304235525331
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2761973446957399824}
+    m_Modifications:
+    - target: {fileID: 4072803836327205626, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_Name
+      value: Fire FX
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: VelocityModule.x.scalar
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: VelocityModule.y.scalar
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: VelocityModule.x.maxCurve.m_Curve.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+--- !u!4 &7227213491661868736 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5707932770898160147, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+  m_PrefabInstance: {fileID: 3132991304235525331}
+  m_PrefabAsset: {fileID: 0}
