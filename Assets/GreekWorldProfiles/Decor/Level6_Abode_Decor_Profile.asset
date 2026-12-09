@@ -14,77 +14,143 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniversalDecorProfile
   groups:
   - groupName: LaurelTreesAndOliveGardens
-    enabled: 0
+    enabled: 1
     kind: 0
     placementMode: 0
-    count: 45
+    count: 17
     allowedZoneId: 
     useClusters: 1
     clusterCount: 7
     clusterRadius: 18
-    maximumSlopeDegrees: 30
+    maximumSlopeDegrees: 45.6
     extraSpacing: 0.25
     waterPlacement: 0
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 5285719589807395773, guid: 0673ba5a238e3334683a587613c9be69, type: 3}
       weight: 1
-      footprintRadius: 2.8
-      uniformScale: {x: 0.9, y: 1.1}
+      footprintRadius: 0.48
+      uniformScale: {x: 4.13, y: 3.81}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 5697530418329500327, guid: e54e765e395c6c143894fb946bd6455b, type: 3}
+      weight: 1
+      footprintRadius: 0.41
+      uniformScale: {x: 1.86, y: 4.8}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
   - groupName: GoldenSunTemplesAndDoricColumns
-    enabled: 0
+    enabled: 1
     kind: 0
     placementMode: 0
-    count: 25
+    count: 6
     allowedZoneId: 
     useClusters: 0
     clusterCount: 1
     clusterRadius: 8
-    maximumSlopeDegrees: 30
+    maximumSlopeDegrees: 45
     extraSpacing: 0.25
     waterPlacement: 0
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 0.32
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 3942986540203554722, guid: a5ab67094cfae2d44b515324023b810c, type: 3}
+      weight: 10
+      footprintRadius: 0.25
+      uniformScale: {x: 6.08, y: 7.15}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 2963787439974075789, guid: 2f3fb7a043df1634dbcf5835cfabe449, type: 3}
+      weight: 15
+      footprintRadius: 0.13
+      uniformScale: {x: 4.12, y: 5.59}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 377886961552541758, guid: 9301e8bfd8d26c741bb6a28a8446f2cc, type: 3}
+      weight: 18
+      footprintRadius: 0.1
+      uniformScale: {x: 7.47, y: 4.78}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 7285540114113796427, guid: fb408cdff8669204f8758e134a683ee7, type: 3}
       weight: 1
-      footprintRadius: 4.3
-      uniformScale: {x: 0.9, y: 1.1}
+      footprintRadius: 0.53
+      uniformScale: {x: 3.67, y: 3.3}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 8882240747095882872, guid: 76731bb7517ce114487876bacfa8c466, type: 3}
+      weight: 1
+      footprintRadius: 0.92
+      uniformScale: {x: 2.96, y: 2.93}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 5287721557117953984, guid: d801dc7344d240440becd1cc476e408c, type: 3}
+      weight: 1
+      footprintRadius: 0.85
+      uniformScale: {x: 2.53, y: 5.33}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
   - groupName: OracleTripodsAndOfferingBowls
-    enabled: 0
+    enabled: 1
     kind: 0
     placementMode: 0
     count: 20
@@ -98,23 +164,84 @@ MonoBehaviour:
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 2610047805907668317, guid: dc961591b5f93e34a9e1805cca0bec55, type: 3}
       weight: 1
       footprintRadius: 1.5
-      uniformScale: {x: 0.9, y: 1.1}
+      uniformScale: {x: 1.76, y: 2.42}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 6570403538192769368, guid: c8c8e8c108d37a54ebb85cbd2c118ceb, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 2.08, y: 2.04}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 1789207678412788, guid: 47555e4f5572b0d4c94e95b1b8d25596, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 1.83, y: 1.61}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 1350152387528398, guid: c8b87b63bab77404d951cbaa39e740bd, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 1.88, y: 1.93}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 1370194968668302, guid: c3c14281210af7e498caf061a2a10afe, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 1.74, y: 1.72}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 1680469851958486, guid: 0cd6ff090b1f6b94eb7296a8ccde7df0, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 1.98, y: 1.98}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 100000, guid: 568c8be8e61e26343a5217ab2fa1ad66, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 2.77, y: 1.98}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 100000, guid: 568c8be8e61e26343a5217ab2fa1ad66, type: 3}
+      weight: 1
+      footprintRadius: 1.5
+      uniformScale: {x: 2.77, y: 1.98}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
@@ -133,16 +260,28 @@ MonoBehaviour:
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
@@ -168,16 +307,28 @@ MonoBehaviour:
     extraWaterClearance: 4
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
@@ -203,16 +354,28 @@ MonoBehaviour:
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
@@ -225,7 +388,7 @@ MonoBehaviour:
       alignToSlope: 0
   - groupName: SunRayOrbsAndGoldenDust
     enabled: 0
-    kind: 1
+    kind: 0
     placementMode: 1
     count: 28
     allowedZoneId: 
@@ -238,16 +401,28 @@ MonoBehaviour:
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 0
-    elementalTouchChance: 0.2
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 0
+    elementalTouchChance: 0.2
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
@@ -260,7 +435,7 @@ MonoBehaviour:
       alignToSlope: 0
   - groupName: LaurelBloomAndHealingVines
     enabled: 0
-    kind: 1
+    kind: 0
     placementMode: 1
     count: 25
     allowedZoneId: 
@@ -273,16 +448,28 @@ MonoBehaviour:
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0.28
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0.28
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
@@ -308,16 +495,28 @@ MonoBehaviour:
     extraWaterClearance: 1.5
     shorelineMinDistance: 0
     shorelineMaxDistance: 12
-    ambientElement: 2
-    elementalTouchChance: 0
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
     touchElement: {fileID: 0}
-    elementalParticlePrefab: {fileID: 0}
+    touchMaxGrants: 1
     touchRadius: 1.8
     touchHeight: 0.8
     touchReuseSeconds: 8
-    touchMaxGrants: 1
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 0}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
     depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
@@ -325,6 +524,222 @@ MonoBehaviour:
       weight: 1
       footprintRadius: 1
       uniformScale: {x: 0.9, y: 1.1}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: NatureSource
+    enabled: 1
+    kind: 2
+    placementMode: 0
+    count: 13
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
+    touchElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    touchMaxGrants: 1
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 4065387530247541668, guid: 5bfe9e4a4c4ce904884f46eefda0e1af, type: 3}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 1400938507355842, guid: e6dfc33500f045d48a278519738f5d42, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 2.68, y: 2.56}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 1763083464843644, guid: f9a96b9a70de8214f9184755b87f1fd1, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 1.83, y: 2.19}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 1312324439043214, guid: 63deb6a331a2ea1439cf4a847f5df912, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 2.19, y: 3.73}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: FireSource
+    enabled: 1
+    kind: 2
+    placementMode: 0
+    count: 13
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
+    touchElement: {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
+    touchMaxGrants: 1
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 9174021880318085337, guid: 6315d4eaa1a58714f86105fcbdcd75c1, type: 3}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 6766417498806549379, guid: 3ae10fb5b692ef0408109c9583e3325a, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 1.44, y: 2.17}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: EarthSource
+    enabled: 1
+    kind: 2
+    placementMode: 0
+    count: 13
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
+    touchElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
+    touchMaxGrants: 1
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 8814562242714176905, guid: 40d7393bb844853479b17ee71cb6f088, type: 3}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 1478878066499514, guid: 0331db742c9d04043b9ba01afcccf73f, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 2.52, y: 1.75}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 9118856707863188650, guid: 82154803c90499c4383720917769cd67, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 2.79, y: 1.76}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+    - prefab: {fileID: 5575816291849235213, guid: 730c73e892d4b364babe630d0c46ffd2, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 2.67, y: 1.51}
+      verticalOffset: 0
+      randomYaw: 1
+      alignToSlope: 0
+  - groupName: WindSource
+    enabled: 1
+    kind: 2
+    placementMode: 0
+    count: 13
+    allowedZoneId: 
+    useClusters: 0
+    clusterCount: 1
+    clusterRadius: 8
+    maximumSlopeDegrees: 30
+    extraSpacing: 0.25
+    waterPlacement: 0
+    extraWaterClearance: 1.5
+    shorelineMinDistance: 0
+    shorelineMaxDistance: 12
+    automaticFootprint: 1
+    footprintMultiplier: 1
+    snapBottomToGround: 1
+    touchElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
+    touchMaxGrants: 1
+    touchRadius: 1.8
+    touchHeight: 0.8
+    touchReuseSeconds: 8
+    sourceCountsForWrath: 1
+    sourceRequiresWeather: 0
+    sourceRequiredWeather: 3
+    extinguishDuringWetWeather: 0
+    elementalParticlePrefab: {fileID: 2867071190292479446, guid: 1b6d0c2203f21ed4d9f74db377327d3a, type: 3}
+    elementalParticleScale: 2.5
+    elementalParticleHeight: 0.8
+    unavailableEffectPrefab: {fileID: 0}
+    turnBlackWhenDepleted: 1
+    depletedColor: {r: 0, g: 0, b: 0, a: 1}
+    disableEmbeddedSourceEffects: 1
+    sourcePassThrough: 1
+    ambientElement: 2
+    elementalTouchChance: 0
+    stopParticlesWhenDepleted: 1
+    disableLightsWhenDepleted: 1
+    prefabs:
+    - prefab: {fileID: 4356902329121389605, guid: 9f8cbcda92858834fb8793fc8aa24a61, type: 3}
+      weight: 1
+      footprintRadius: 1
+      uniformScale: {x: 1.12, y: 0.86}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
