@@ -46,7 +46,7 @@ MonoBehaviour:
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
-    - prefab: {fileID: 919132149155446097, guid: 2ff944e62000d1c46acd7a87ac5baeca, type: 3}
+    - prefab: {fileID: 1650199890616408, guid: 15eeb30f457f3da4e9514031c235f7ac, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
@@ -100,6 +100,11 @@ MonoBehaviour:
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
     - prefab: {fileID: 919132149155446097, guid: f19fc073423496947a4c03c410d9040d, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 1928753549183166, guid: 9fc36df6c286ca14d8f14a5310be6c78, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
@@ -313,6 +318,11 @@ MonoBehaviour:
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
     - prefab: {fileID: 2518132312620273559, guid: 5a26ef1d77f332e4d8688f5bbb71a177, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: 2671da63f59d33d448e6d8ed04467377, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
