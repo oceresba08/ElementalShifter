@@ -639,6 +639,13 @@ MonoBehaviour:
   expandSeconds: 0.75
   remainOpen: 1
   openLifetime: 30
-  damage: 15
-  damageInterval: 1
-  hitHeight: 1.6
+  centerTriggerRadius: 0.98
+  hitHeight: 1.11
+  sinkDuration: 1.2
+  sinkDepth: 2.5
+  fatalDamage: 100000
+  cameraFollowController: {fileID: 0}
+  playerMovementScripts: []
+  deathPresentation: {fileID: 0}
+  isOpen: 0
+  playerTrapped: 0
