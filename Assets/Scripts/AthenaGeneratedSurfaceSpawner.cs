@@ -4,6 +4,7 @@ using UnityEngine;
 
 // Athena's wall/ceiling blocks are created by AthenaTileManager rather than
 // instantiated from the floor prefab. Scan its generated tiles directly.
+[DefaultExecutionOrder(-100)]
 public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
 {
     [Header("Generator")]
@@ -16,6 +17,8 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
     [Header("Shared Decor Profile (optional)")]
     public UniversalDecorProfile decorProfile;
     public bool useDecorProfile = false;
+    [Tooltip("Disable the older per-anchor randomizer on this room's tiles when using the profile.")]
+    public bool disableLegacyAnchorSpawners = true;
     [Tooltip("Optional RandomLightningDecor on this scene; enable Use Athena Tiles there.")]
     public RandomLightningDecor lightningDecor;
     [Min(0)] public int minimumFloorElements = 3;
@@ -64,6 +67,51 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
     private const string AnchorName = "AthenaGeneratedObjectAnchor";
     private Material markerMaterial;
 
+    private void Awake()
+    {
+        if (ProfileMode && disableLegacyAnchorSpawners)
+            DisableLegacySpawners(false);
+    }
+
+    [ContextMenu("ATHENA: Disable Old Tile Object Spawners")]
+    public void DisableOldTileObjectSpawners()
+    {
+        DisableLegacySpawners(true);
+    }
+
+    private void DisableLegacySpawners(bool report)
+    {
+        if (tileManager == null)
+        {
+            foreach (var manager in FindObjectsByType<AthenaTileManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (manager.gameObject.scene == gameObject.scene) { tileManager = manager; break; }
+        }
+        if (tileManager == null) { if (report) Debug.LogWarning("[ATHENA] Assign Tile Manager first.", this); return; }
+        int disabled = 0;
+        foreach (var tile in FindObjectsByType<AthenaLabyrinthTile>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (tile.manager != tileManager || tile.gameObject.scene != gameObject.scene) continue;
+            foreach (var old in tile.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (old == null || !old.enabled || old.GetType().Name != "AthenaRandomObjectSpawner") continue;
+#if UNITY_EDITOR
+                if (!Application.isPlaying) UnityEditor.Undo.RecordObject(old, "Disable old Athena tile spawner");
+#endif
+                old.enabled = false;
+#if UNITY_EDITOR
+                if (!Application.isPlaying)
+                {
+                    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(old);
+                    UnityEditor.EditorUtility.SetDirty(old);
+                    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(old.gameObject.scene);
+                }
+#endif
+                disabled++;
+            }
+        }
+        if (report || (disabled > 0 && logResults)) Debug.Log($"[ATHENA] Disabled {disabled} old anchor spawners. Tile anchors and movement retained.", this);
+    }
+
     IEnumerator Start()
     {
         // Generated room may initialize a frame after this component.
@@ -71,6 +119,7 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
         {
             if (FindTiles().Count > 0)
             {
+                if (ProfileMode && disableLegacyAnchorSpawners) DisableLegacySpawners(false);
                 yield return null;
                 SpawnAll();
                 yield break;
@@ -108,6 +157,7 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
         if (generatedThisTrial) { Debug.LogWarning("[ATHENA] Layout is fixed until the next trial to preserve charges.", this); return; }
         if (FindTiles().Count == 0) return;
         generatedThisTrial = true;
+        if (ProfileMode && disableLegacyAnchorSpawners) DisableLegacySpawners(false);
         placedGroups.Clear(); lightningCandidates.Clear();
         if (useDecorProfile && decorProfile == null) Debug.LogWarning("[ATHENA] Missing profile; using legacy prefab arrays.", this);
         var floors = new List<AthenaLabyrinthTile>();
@@ -127,13 +177,58 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
         Shuffle(floors); Shuffle(walls); Shuffle(ceilings);
         floorObjects = wallObjects = ceilingObjects = 0;
         floorElements = wallElements = ceilingElements = 0;
-        // Reserve each surface's minimum before any surface spends the rest of the profile budget.
-        PlaceGuaranteed(floors, minimumFloorElements, maxFloorObjects, AthenaLabyrinthTile.SurfaceType.Floor);
-        PlaceGuaranteed(walls, minimumWallElements, maxWallObjects, AthenaLabyrinthTile.SurfaceType.Wall);
-        PlaceGuaranteed(ceilings, minimumCeilingElements, maxCeilingObjects, AthenaLabyrinthTile.SurfaceType.Ceiling);
-        PlaceGroup(floors, floorSpawnChance, floorObjects, maxFloorObjects, AthenaLabyrinthTile.SurfaceType.Floor);
-        PlaceGroup(walls, wallSpawnChance, wallObjects, maxWallObjects, AthenaLabyrinthTile.SurfaceType.Wall);
-        PlaceGroup(ceilings, ceilingSpawnChance, ceilingObjects, maxCeilingObjects, AthenaLabyrinthTile.SurfaceType.Ceiling);
+        // Share the profile quota among all surfaces. Reserve ceiling first,
+        // then wall and floor, one source each per pass until minima are met.
+        var surfaces = new[] { ceilings, walls, floors };
+        var types = new[] { AthenaLabyrinthTile.SurfaceType.Ceiling,
+            AthenaLabyrinthTile.SurfaceType.Wall, AthenaLabyrinthTile.SurfaceType.Floor };
+        var minima = new[] { minimumCeilingElements, minimumWallElements, minimumFloorElements };
+        var maxima = new[] { maxCeilingObjects, maxWallObjects, maxFloorObjects };
+        var chances = new[] { ceilingSpawnChance, wallSpawnChance, floorSpawnChance };
+        var cursor = new int[3];
+        bool progress;
+        do
+        {
+            progress = false;
+            for (int i = 0; i < 3; i++)
+            {
+                if (ElementCount(types[i]) >= Mathf.Max(0, Mathf.Min(minima[i], maxima[i]))) continue;
+                while (cursor[i] < surfaces[i].Count)
+                {
+                    var tile = surfaces[i][cursor[i]++];
+                    if (SpawnOnTile(tile, true, types[i])) { progress = true; break; }
+                }
+            }
+        } while (progress);
+        for (int i = 0; i < 3; i++)
+            if (ElementCount(types[i]) < Mathf.Max(0, Mathf.Min(minima[i], maxima[i])))
+                Debug.LogWarning($"[ATHENA] {types[i]}: only {ElementCount(types[i])}/{minima[i]} minimum sources; check profile source quota, valid prefabs and eligible tiles.", this);
+
+        // Interleave optional placements instead of exhausting the shared quota
+        // on floors/walls. Each unoccupied tile gets one chance roll.
+        cursor = new int[3];
+        do
+        {
+            progress = false;
+            for (int i = 0; i < 3; i++)
+            {
+                if (ObjectCount(types[i]) >= Mathf.Max(0, maxima[i])) continue;
+                while (cursor[i] < surfaces[i].Count)
+                {
+                    var tile = surfaces[i][cursor[i]++];
+                    if (tile == null || tile.transform.Find(AnchorName) != null) continue;
+                    if (Random.value * 100f >= chances[i]) continue;
+                    bool element = Random.value * 100f < elementalChance;
+                    if (!ProfileMode)
+                    {
+                        if (element && !HasValid(elementalPrefabs)) element = false;
+                        if (!element && !HasValid(decorationPrefabs)) element = true;
+                    }
+                    if (SpawnOnTile(tile, element, types[i]) || (ProfileMode && SpawnOnTile(tile, !element, types[i])))
+                    { progress = true; break; }
+                }
+            }
+        } while (progress);
 
         if (lightningDecor == null)
             foreach (var item in FindObjectsByType<RandomLightningDecor>(FindObjectsSortMode.None))
@@ -149,31 +244,16 @@ public class AthenaGeneratedSurfaceSpawner : MonoBehaviour
                 $"ceiling={ceilingObjects} ({ceilingElements} elements).", this);
     }
 
-    void PlaceGuaranteed(List<AthenaLabyrinthTile> tiles, int guaranteed, int maximum, AthenaLabyrinthTile.SurfaceType type)
+    private int ObjectCount(AthenaLabyrinthTile.SurfaceType type)
     {
-        int count = 0;
-        foreach (var tile in tiles)
-        {
-            if (count >= Mathf.Min(guaranteed, maximum)) break;
-            if (SpawnOnTile(tile, true, type)) count++;
-        }
-        if (count < Mathf.Min(guaranteed, maximum)) Debug.LogWarning($"[ATHENA] {type}: only {count}/{guaranteed} minimum sources could be placed.", this);
+        return type == AthenaLabyrinthTile.SurfaceType.Ceiling ? ceilingObjects :
+            type == AthenaLabyrinthTile.SurfaceType.Wall ? wallObjects : floorObjects;
     }
-    void PlaceGroup(List<AthenaLabyrinthTile> tiles, float chance, int count, int maximum, AthenaLabyrinthTile.SurfaceType type)
+
+    private int ElementCount(AthenaLabyrinthTile.SurfaceType type)
     {
-        maximum = Mathf.Max(0, maximum);
-        foreach (var tile in tiles)
-        {
-            if (count >= maximum) break;
-            if (Random.value * 100f >= chance) continue;
-            bool element = Random.value * 100f < elementalChance;
-            if (!ProfileMode)
-            {
-                if (element && !HasValid(elementalPrefabs)) element = false;
-                if (!element && !HasValid(decorationPrefabs)) element = true;
-            }
-            if (SpawnOnTile(tile, element, type) || (ProfileMode && SpawnOnTile(tile, !element, type))) count++;
-        }
+        return type == AthenaLabyrinthTile.SurfaceType.Ceiling ? ceilingElements :
+            type == AthenaLabyrinthTile.SurfaceType.Wall ? wallElements : floorElements;
     }
 
     bool HasValid(GameObject[] array)

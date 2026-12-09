@@ -17927,7 +17927,7 @@ MonoBehaviour:
   resourceLedger: {fileID: 0}
   godWrath: {fileID: 1891282665}
   timerText: {fileID: 895586115}
-  sourcesText: {fileID: 1224135078}
+  sourcesText: {fileID: 0}
   voidsText: {fileID: 94017420}
   resultText: {fileID: 0}
   voidDeathPanel: {fileID: 603284520}
@@ -26899,7 +26899,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 10, y: 16}
-  m_SizeDelta: {x: 200, y: 65}
+  m_SizeDelta: {x: 288.3, y: 65}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &895586115
 MonoBehaviour:

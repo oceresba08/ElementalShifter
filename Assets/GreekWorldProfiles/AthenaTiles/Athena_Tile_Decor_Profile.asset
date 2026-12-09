@@ -14,185 +14,305 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AthenaTileDecorProfile
   groups:
   - groupName: FloorMosaicInlays
-    enabled: 0
+    enabled: 1
     face: 0
-    chancePerTile: 0.16
+    chancePerTile: 0.569
     maxObjects: 16
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 0
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 0.253
+    touchElement: {fileID: 11400000, guid: 36505a14e64aae04b9b021c0400cfe53, type: 2}
+    particlesPrefab: {fileID: 1915628993188665759, guid: a288481335209e6499e378a0cc8ddec7, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 919132149155446097, guid: 90133b8f40a2f834f967e52bb5d1e13e, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 4525755570931979057, guid: acd869af0054ac5428604d987246f2fd, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: 708be1722bd337e489c7258ddd4ebe43, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: 2ff944e62000d1c46acd7a87ac5baeca, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 1026632431581012, guid: 5ac678349b739ee499b8867af8acbf2c, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: 0216e4a9f3c8f144c9c7ce11b3c51efc, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: FloorAmphoraeAndOfferingBowls
-    enabled: 0
-    face: 0
-    chancePerTile: 0.12
+    enabled: 1
+    face: 1
+    chancePerTile: 0.428
     maxObjects: 10
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 1
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 0.251
+    touchElement: {fileID: 11400000, guid: 9a30e8de6427e3a4d9e6fe871d4d2ce8, type: 2}
+    particlesPrefab: {fileID: 6695027298847020031, guid: 34e58a103a32f964f99251ce84b13fb4, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 4304629763807383716, guid: 91a03862627bf1040b5fb39f0eaeff5a, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 1350709370205172, guid: e813196d4af634c4abd9059ae3446f07, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 1102710312700288, guid: 59dbe1ffa44fb2b419b71ba1f408f7de, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 7535208994751828664, guid: 3b23be1ee91e2da47ae4bdef77445fba, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: f19fc073423496947a4c03c410d9040d, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: FloorOliveSprigsAndPapyri
-    enabled: 0
-    face: 0
-    chancePerTile: 0.18
-    maxObjects: 14
+    enabled: 1
+    face: 2
+    chancePerTile: 1
+    maxObjects: 42
     edgeMargin: 0.5
-    surfaceOffset: 0.08
+    surfaceOffset: 0.5
     randomRotationAroundNormal: 1
     disableSolidColliders: 1
-    avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    avoidTilesWithElementSources: 0
+    elementalChance: 1
+    touchElement: {fileID: 11400000, guid: af4277037fc210c46b077669c244ae83, type: 2}
+    particlesPrefab: {fileID: 9174021880318085337, guid: 6315d4eaa1a58714f86105fcbdcd75c1, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 6766417498806549379, guid: 3ae10fb5b692ef0408109c9583e3325a, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: WallDoricFriezesAndMeanders
-    enabled: 0
+    enabled: 1
     face: 1
-    chancePerTile: 0.2
+    chancePerTile: 0.663
     maxObjects: 20
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 0
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 0.533
+    touchElement: {fileID: 11400000, guid: 06e451374bc771d44bd9c574745b1127, type: 2}
+    particlesPrefab: {fileID: 8814562242714176905, guid: 40d7393bb844853479b17ee71cb6f088, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 919132149155446097, guid: 5c55f316076c376478b010870ad5f671, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 100000, guid: 568c8be8e61e26343a5217ab2fa1ad66, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 6605056418240911479, guid: ce16faab14dfccf48937a19eb06108fa, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: ac35c251532737840af0b67b12112852, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 2518132312620273559, guid: b89154a030b9dc44fa4cf95a7809ac80, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: WallOwlReliefsAndAegisShields
-    enabled: 0
-    face: 1
-    chancePerTile: 0.13
+    enabled: 1
+    face: 0
+    chancePerTile: 0.434
     maxObjects: 12
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 0
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 0.544
+    touchElement: {fileID: 11400000, guid: 1a11fe7d5edef2f43b5359bc78a82ae2, type: 2}
+    particlesPrefab: {fileID: 4065387530247541668, guid: 5bfe9e4a4c4ce904884f46eefda0e1af, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 4833746151076167571, guid: 0960d3d9f725fe24f82ae7dc2e0e8067, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 1102710312700288, guid: 59dbe1ffa44fb2b419b71ba1f408f7de, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 1680469851958486, guid: 0cd6ff090b1f6b94eb7296a8ccde7df0, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: d3d4014ca08ff0e47a9a78ff8192f408, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: e8a7c8ecb65f83a4c96f0a16e300e9e3, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: WallBronzeSconcesAndLanterns
-    enabled: 0
-    face: 1
-    chancePerTile: 0.1
+    enabled: 1
+    face: 2
+    chancePerTile: 0.555
     maxObjects: 10
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 0
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 0.699
+    touchElement: {fileID: 11400000, guid: d9866fafb0334fc4cbd9a0e436ce92a1, type: 2}
+    particlesPrefab: {fileID: 2867071190292479446, guid: 1b6d0c2203f21ed4d9f74db377327d3a, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 4356902329121389605, guid: 9f8cbcda92858834fb8793fc8aa24a61, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: CeilingHangingOilLamps
-    enabled: 0
-    face: 2
-    chancePerTile: 0.1
+    enabled: 1
+    face: 1
+    chancePerTile: 0.436
     maxObjects: 8
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 0
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 1
+    touchElement: {fileID: 11400000, guid: de1a5f1929d7d2540a1d5433cc73106e, type: 2}
+    particlesPrefab: {fileID: 5639811934698462302, guid: 934489ffb2a0e7b46a7886f614cf9aae, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 919132149155446097, guid: 92a4c5fb02c825343bc432189cf871dc, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: a466cfde2648fd9458857a285a8dc12b, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: b132d8f33686eb44aba7875411dcf497, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 4308898472460551513, guid: df1a62491df7dfa46a3f5c12dfada00a, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 6495210991748178283, guid: f4709e01cae3dc6479f88d4825fa722a, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
   - groupName: CeilingGlowingWisdomGlyphs
-    enabled: 0
-    face: 2
-    chancePerTile: 0.12
+    enabled: 1
+    face: 0
+    chancePerTile: 0.309
     maxObjects: 10
     edgeMargin: 0.5
     surfaceOffset: 0.08
     randomRotationAroundNormal: 0
     disableSolidColliders: 1
     avoidTilesWithElementSources: 1
-    elementalChance: 0
-    touchElement: {fileID: 0}
-    particlesPrefab: {fileID: 0}
+    elementalChance: 0.503
+    touchElement: {fileID: 11400000, guid: f0173f90dad52a84bbf9c0967e7e72a2, type: 2}
+    particlesPrefab: {fileID: 1711266260059967955, guid: def30101a8ee54448948b5abe656a1e5, type: 3}
     elementalGrants: 1
     touchRadius: 1.3
     touchHeight: 0.3
     touchCooldown: 2
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 480008139688972237, guid: 815bc5bf1dade7741bfba78cf54594bc, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: 49ca6ad07673efc43bbcde683d9c7f6c, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 919132149155446097, guid: e97aec8553338894c8ef2c7c553617b9, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 2518132312620273559, guid: 5a26ef1d77f332e4d8688f5bbb71a177, type: 3}
       weight: 1
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
