@@ -4800,7 +4800,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 0.02
+      value: 0.11
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key0.b

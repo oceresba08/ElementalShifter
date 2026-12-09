@@ -4804,11 +4804,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 0.42
+      value: 1.15
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
       value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.3679244
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.40675756
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key0.b
