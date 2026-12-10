@@ -4710,7 +4710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 0.62
+      value: 0.87
       objectReference: {fileID: 0}
     - target: {fileID: 6180986111116758161, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key0.b
@@ -4787,7 +4787,7 @@ PrefabInstance:
     - target: {fileID: 7922599931761931695, guid: 53899d5c8da009d488ae0168402a34e4, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -2432090755550338912, guid: 16c11be6d7bb00741a167b330bf390a7, type: 3}
+      objectReference: {fileID: -5116120378975819861, guid: d9a8d93cc45b1134687712be9cf81170, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -42,6 +42,15 @@ public class PlayerCombat : MonoBehaviour
     public float spinTurnSpeed = 24f;
     public float spinHitRadius = 1.65f;
     public TrailRenderer spinTrail;
+    [Tooltip("Maximum horizontal speed of the curved attack. No position teleporting.")]
+    [Min(1f)] public float spinMaxSpeed = 24f;
+    [Tooltip("Maximum horizontal speed retained when the spin finishes.")]
+    [Min(0f)] public float spinEndSpeed = 8f;
+    [Tooltip("Temporarily uses sweep-based continuous collision detection during spin.")]
+    public bool spinContinuousCollision = true;
+    private bool spinActive;
+    private CollisionDetectionMode spinOldCollisionMode;
+    private Vector3 spinOldAngularVelocity;
     [Header("elemental skills")]
     public ElementProjectile windProjectilePrefab;
     public float projectileSpeed = 18f;
@@ -66,7 +75,7 @@ public class PlayerCombat : MonoBehaviour
     bool busy;
     float previousFixedStep;
     bool ownsSlowMotion;
-    void OnDisable() { RestoreTime(); combatCamera?.EndSlamFollow(); if (spinTrail != null) spinTrail.emitting = false; }
+    void OnDisable() { EndSpin(); RestoreTime(); combatCamera?.EndSlamFollow(); if (spinTrail != null) spinTrail.emitting = false; }
     void SetSlowMotion(float scale)
     {
         if (!ownsSlowMotion) { previousFixedStep = Time.fixedDeltaTime; ownsSlowMotion = true; }
@@ -224,15 +233,17 @@ public class PlayerCombat : MonoBehaviour
         AttackFeedback?.Invoke("SMASH!");
         busy = false;
     }
-    // One smooth C-shaped attack with the enemy at the midpoint. Camera yaw is unchanged.
+    // C-shaped attack using horizontal velocity only. The physics solver owns
+    // position and vertical motion, including slopes and floor collisions.
     IEnumerator CurvedSpin()
     {
+        if (rb == null || rb.isKinematic) yield break;
         busy = true;
+        spinActive = true;
         EnemyLayers enemy = NearestEnemy(spinRange);
         Vector3 start = rb.position;
         Vector3 forward = FlatForward();
         Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
-        // Start on one side, curve around, land the hit at the bend, then exit on the other side.
         Vector3 aim = enemy != null ? enemy.transform.position : start + forward * 4f;
         aim.y = start.y;
         Vector3 impact = aim - forward * 0.95f;
@@ -240,31 +251,59 @@ public class PlayerCombat : MonoBehaviour
         Vector3 exit = aim + forward * spinExitDistance + right * 1.2f;
         Vector3 controlOut = Vector3.Lerp(impact, exit, .5f) + right * spinSideOffset;
         bool struck = false;
-        Vector3 oldAngularVelocity = rb.angularVelocity;
+        spinOldAngularVelocity = rb.angularVelocity;
+        spinOldCollisionMode = rb.collisionDetectionMode;
+        if (spinContinuousCollision) rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         if (spinTrail != null) { spinTrail.Clear(); spinTrail.emitting = true; }
         AttackFeedback?.Invoke("CURVE SPIN!");
         combatCamera?.AttackBeat(.35f);
+        float duration = Mathf.Max(.1f, spinDuration);
         float elapsed = 0f;
-        while (elapsed < spinDuration)
+        try
         {
-            yield return new WaitForFixedUpdate();
-            elapsed += Time.fixedDeltaTime;
-            float t = Mathf.Clamp01(elapsed / Mathf.Max(.1f, spinDuration));
-            float u = t < .5f ? t * 2f : (t - .5f) * 2f;
-            Vector3 point = t < .5f ? Bezier(start, controlIn, impact, u) : Bezier(impact, controlOut, exit, u);
-            // Preserve vertical physics: spin follows the floor and doesn't teleport vertically.
-            point.y = rb.position.y;
-            rb.MovePosition(point);
-            rb.angularVelocity = Vector3.up * spinTurnSpeed;
-            if (!struck && t >= .46f)
+            while (elapsed < duration && spinActive && rb != null && !rb.isKinematic)
             {
-                struck = true;
-                if (Strike(impact + forward * .95f, spinHitRadius, spinDamage, false, forward, spinStaggerSeconds))
-                    combatCamera?.Shake(.07f, .09f);
+                float dt = Mathf.Max(.001f, Time.fixedDeltaTime);
+                float t = Mathf.Clamp01((elapsed + dt) / duration);
+                float u = t < .5f ? t * 2f : (t - .5f) * 2f;
+                Vector3 point = t < .5f ? Bezier(start, controlIn, impact, u) : Bezier(impact, controlOut, exit, u);
+                Vector3 displacement = point - rb.position;
+                displacement.y = 0f;
+                Vector3 horizontal = Vector3.ClampMagnitude(displacement / dt, Mathf.Max(1f, spinMaxSpeed));
+                Vector3 velocity = rb.linearVelocity;
+                rb.linearVelocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
+                rb.angularVelocity = Vector3.up * spinTurnSpeed;
+                yield return new WaitForFixedUpdate();
+                if (!spinActive || rb == null || rb.isKinematic) break;
+                elapsed += dt;
+                // Strike near the actual ball, not an unreachable planned point.
+                if (!struck && elapsed / duration >= .35f)
+                {
+                    Vector3 hitCenter = rb.position + forward * .65f;
+                    if (Strike(hitCenter, spinHitRadius, spinDamage, false, forward, spinStaggerSeconds))
+                    {
+                        struck = true;
+                        combatCamera?.Shake(.07f, .09f);
+                    }
+                }
             }
         }
+        finally { EndSpin(); }
+    }
+
+    private void EndSpin()
+    {
+        if (!spinActive) return;
+        spinActive = false;
         if (spinTrail != null) spinTrail.emitting = false;
-        rb.angularVelocity = oldAngularVelocity;
+        if (rb != null && !rb.isKinematic)
+        {
+            Vector3 v = rb.linearVelocity;
+            Vector3 planar = Vector3.ClampMagnitude(new Vector3(v.x, 0f, v.z), Mathf.Max(0f, spinEndSpeed));
+            rb.linearVelocity = new Vector3(planar.x, v.y, planar.z);
+            rb.angularVelocity = spinOldAngularVelocity;
+            if (spinContinuousCollision) rb.collisionDetectionMode = spinOldCollisionMode;
+        }
         busy = false;
     }
     static Vector3 Bezier(Vector3 a, Vector3 b, Vector3 c, float t)
