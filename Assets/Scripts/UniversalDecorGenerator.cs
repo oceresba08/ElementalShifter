@@ -299,6 +299,20 @@ public class UniversalDecorGenerator : MonoBehaviour
                     WarnOnce(group.groupName, "Normal scenery cannot contain ElementSource: " + option.prefab.name);
                     continue;
                 }
+                if (group.IsCounterfeit)
+                {
+                    if (sources.Length > 1)
+                    {
+                        WarnOnce(group.groupName, "Counterfeit groups need a plain model or a single-source prefab: " + option.prefab.name);
+                        continue;
+                    }
+                    bool alreadyFake = sources.Length == 1 && sources[0].GetComponent<DionysusFakeSource>() != null;
+                    if (!alreadyFake && !HasValidCounterfeitTemplate())
+                    {
+                        WarnOnce(group.groupName, "Assign one configured Counterfeit Template prefab component on the profile before generating counterfeits.");
+                        continue;
+                    }
+                }
                 if (group.IsSource && sources.Length == 0)
                 {
                     if (group.touchElement == null)
@@ -513,7 +527,8 @@ public class UniversalDecorGenerator : MonoBehaviour
 
         DecorGeneratedFootprint footprint = placement.AddComponent<DecorGeneratedFootprint>();
         footprint.radius = reservedRadius;
-        footprint.kind = group.IsSource ? UniversalDecorKind.FunctionalElementSource : UniversalDecorKind.NormalScenery;
+        footprint.kind = group.IsCounterfeit ? UniversalDecorKind.CounterfeitSource :
+            group.IsSource ? UniversalDecorKind.FunctionalElementSource : UniversalDecorKind.NormalScenery;
         // Remove duplicate marker components inherited from a template, on this copy only.
         foreach (DecorGeneratedFootprint old in obj.GetComponentsInChildren<DecorGeneratedFootprint>(true))
         {
@@ -527,8 +542,163 @@ public class UniversalDecorGenerator : MonoBehaviour
             else if (existing.Length == 1)
                 BindSourceModelVisuals(existing[0], obj);
             else WarnOnce(group.groupName, "Multi-source prefab needs separate Persistent Renderers and embedded effect assignments for each source: " + option.prefab.name);
+            if (group.IsCounterfeit)
+            {
+                var generatedSource = placement.GetComponentInChildren<ElementSource>(true);
+                if (!ConfigureCounterfeit(generatedSource, group))
+                {
+                    // Never leave an ordinary collectible behind when a counterfeit fails setup.
+                    if (Application.isPlaying) Destroy(placement); else DestroyImmediate(placement);
+                    return null;
+                }
+            }
         }
         return placement;
+    }
+
+    // Inspect the baked layout without changing placement, source settings or the profile.
+    [ContextMenu("DEBUG: Audit and Fix Counterfeit Labels")]
+    public void AuditAndFixCounterfeitLabels()
+    {
+        Transform root = FindRoot(EditorRootName);
+        if (root == null)
+        {
+            Debug.LogWarning("[COUNTERFEIT AUDIT] No generated editor layout found.", this);
+            return;
+        }
+        int real = 0, fakeCount = 0, fixedLabels = 0, issues = 0;
+        foreach (var marker in root.GetComponentsInChildren<DecorGeneratedFootprint>(true))
+        {
+            if (marker == null) continue;
+            var sources = marker.GetComponentsInChildren<ElementSource>(true);
+            int marked = 0;
+            foreach (var source in sources)
+            {
+                if (source == null) continue;
+                var fake = source.GetComponent<DionysusFakeSource>();
+                if (fake == null) { real++; continue; }
+                marked++;
+                fakeCount++;
+                if (!fake.enabled || !source.enabled || !source.gameObject.activeInHierarchy ||
+                    source.countsForWrath || source.startingCharges != 1)
+                {
+                    issues++;
+                    Debug.LogWarning("[COUNTERFEIT AUDIT] Check enabled state, one charge and Counts For Wrath OFF: " + marker.name, source);
+                }
+            }
+            // Only correct labels on objects whose actual fake component proves their identity.
+            if (sources.Length == 1 && marked == 1 && marker.kind != UniversalDecorKind.CounterfeitSource)
+            {
+                if (!Application.isPlaying)
+                {
+#if UNITY_EDITOR
+                    UnityEditor.Undo.RecordObject(marker, "Correct counterfeit label");
+                    marker.kind = UniversalDecorKind.CounterfeitSource;
+                    UnityEditor.EditorUtility.SetDirty(marker);
+                    UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(marker);
+                    fixedLabels++;
+#endif
+                }
+                else Debug.Log("[COUNTERFEIT AUDIT] Fake behavior present; old label on " + marker.name, marker);
+            }
+            // Match exact generated names using the current profile, not a guessed Fake prefix.
+            bool expectedFake = false, expectedOther = false;
+            if (profile != null && profile.groups != null)
+                foreach (var group in profile.groups)
+                {
+                    if (group == null || !group.enabled || group.prefabs == null) continue;
+                    foreach (var option in group.prefabs)
+                    {
+                        if (option == null || option.prefab == null) continue;
+                        if (marker.name != "Decor_" + group.groupName + "_" + option.prefab.name) continue;
+                        if (group.IsCounterfeit) expectedFake = true; else expectedOther = true;
+                    }
+                }
+            if ((marker.kind == UniversalDecorKind.CounterfeitSource || (expectedFake && !expectedOther)) &&
+                (sources.Length != 1 || marked != 1))
+            {
+                issues++;
+                Debug.LogWarning("[COUNTERFEIT AUDIT] Expected one source with DionysusFakeSource, found " +
+                    sources.Length + " source(s) and " + marked + " fake marker(s): " + marker.name +
+                    ". Check the profile template and regenerate if needed.", marker);
+            }
+        }
+#if UNITY_EDITOR
+        if (!Application.isPlaying && fixedLabels > 0)
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+        Debug.Log("[COUNTERFEIT AUDIT] Real source components=" + real + ", fake source components=" + fakeCount +
+            ", labels corrected=" + fixedLabels + ", issues=" + issues +
+            ". Existing locations, effects and charges were not changed.", this);
+    }
+
+    private bool HasValidCounterfeitTemplate()
+    {
+#if UNITY_EDITOR
+        return profile != null && profile.counterfeitTemplate != null &&
+            UnityEditor.EditorUtility.IsPersistent(profile.counterfeitTemplate);
+#else
+        return false; // source groups are editor-generated, never runtime cosmetics
+#endif
+    }
+
+    private bool ConfigureCounterfeit(ElementSource source, UniversalDecorGroup group)
+    {
+        if (source == null) return false;
+#if UNITY_EDITOR
+        if (Application.isPlaying) return false;
+        var fake = source.GetComponent<DionysusFakeSource>();
+        if (fake == null)
+        {
+            if (!HasValidCounterfeitTemplate()) return false;
+            fake = source.gameObject.AddComponent<DionysusFakeSource>();
+        }
+        if (HasValidCounterfeitTemplate())
+        {
+            var template = profile.counterfeitTemplate;
+            // Copy only Unity-serialized managed fields, not the template object's identity.
+            UnityEditor.EditorUtility.CopySerializedManagedFieldsOnly(template, fake);
+            // A serialized source reference must point at this new source, not the template.
+            // Other asset references (effect data, prefabs, audio) stay intact.
+            var serialized = new UnityEditor.SerializedObject(fake);
+            var property = serialized.GetIterator();
+            var templateSource = template.GetComponent<ElementSource>();
+            while (property.Next(true))
+            {
+                if (property.propertyType != UnityEditor.SerializedPropertyType.ObjectReference ||
+                    property.propertyPath.StartsWith("m_", StringComparison.Ordinal)) continue;
+                UnityEngine.Object value = property.objectReferenceValue;
+                if (value == null) continue;
+                if (value == template) property.objectReferenceValue = fake;
+                else if (templateSource != null && value == templateSource) property.objectReferenceValue = source;
+                else if (value == template.gameObject) property.objectReferenceValue = source.gameObject;
+                else if (value == template.transform) property.objectReferenceValue = source.transform;
+                else if (value is Component component && component.transform.root == template.transform.root)
+                {
+                    // Do not copy references to a template's visual hierarchy.
+                    property.objectReferenceValue = null;
+                    WarnOnce(group.groupName, "Counterfeit template contains a local component reference (" + property.propertyPath + "). Use a self-contained penalty template.");
+                }
+                else if (value is GameObject go && go.transform.root == template.transform.root)
+                {
+                    property.objectReferenceValue = null;
+                    WarnOnce(group.groupName, "Counterfeit template contains a local object reference (" + property.propertyPath + "). Use a self-contained penalty template.");
+                }
+            }
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+        fake.enabled = true;
+        // One use means a spent counterfeit never becomes a harmless multi-charge pickup.
+        source.startingCharges = 1;
+        source.countsForWrath = false;
+        UnityEditor.EditorUtility.SetDirty(fake);
+        UnityEditor.EditorUtility.SetDirty(source);
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(fake);
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(source);
+        return true;
+#else
+        return false;
+#endif
     }
 
     private static void SetWorldScale(Transform transform, float size)
@@ -673,7 +843,7 @@ public class UniversalDecorGenerator : MonoBehaviour
             Debug.Log("[DECOR CHECK] " + group.groupName + ": Count=" + group.count +
                 ", Placement=" + (generateAllDecorInEditor || group.IsSource ? UniversalDecorPlacementMode.EditorStatic : group.placementMode) +
                 ", ValidPrefabOptions=" + valid +
-                ", Kind=" + (group.IsSource ? "Elemental Source" : "Normal Scenery") +
+                ", Kind=" + (group.IsCounterfeit ? "Counterfeit Source" : group.IsSource ? "Elemental Source" : "Normal Scenery") +
                 ", WaterPlacement=" + group.waterPlacement, this);
         }
     }

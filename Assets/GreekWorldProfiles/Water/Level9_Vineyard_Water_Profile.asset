@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniversalWaterProfile
   waterRules: {fileID: 11400000, guid: f771568818af42e47aca21e98f679946, type: 2}
   pondMaterial: {fileID: 2100000, guid: 7d53f22039b5eba47b74dccdc78bc951, type: 2}
-  pondCount: 2
-  radiusRange: {x: 2.5, y: 5}
+  pondCount: 18
+  radiusRange: {x: 2.22, y: 3.44}
   surfaceOffset: 0.08
   maximumHeightDifferenceAcrossPond: 0.45
   minimumPondSeparation: 7

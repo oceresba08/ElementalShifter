@@ -11,7 +11,8 @@ public enum UniversalDecorKind
     // Compatibility only: old assets and scripts may still contain value 1.
     // The profile inspector and generator never create this type.
     AmbientElemental = 1,
-    FunctionalElementSource = 2
+    FunctionalElementSource = 2,
+    CounterfeitSource = 3
 }
 
 public enum UniversalDecorPlacementMode { EditorStatic, RuntimeCosmetic }
@@ -85,7 +86,8 @@ public class UniversalDecorGroup
     [HideInInspector] public bool disableLightsWhenDepleted = true;
     public List<UniversalDecorPrefabOption> prefabs = new List<UniversalDecorPrefabOption>();
 
-    public bool IsSource => kind == UniversalDecorKind.FunctionalElementSource;
+    public bool IsCounterfeit => kind == UniversalDecorKind.CounterfeitSource;
+    public bool IsSource => kind == UniversalDecorKind.FunctionalElementSource || IsCounterfeit;
 }
 
 [CreateAssetMenu(fileName = "DecorProfile_NewLevel", menuName = "Elemental Shifter/Universal Decor Profile")]
@@ -93,6 +95,10 @@ public class UniversalDecorProfile : ScriptableObject
 {
     [Tooltip("Groups are applied in order. Put large objects first, sources before tiny details.")]
     public List<UniversalDecorGroup> groups = new List<UniversalDecorGroup>();
+
+    [Header("Counterfeit Sources (Dionysus Only)")]
+    [Tooltip("Assign one existing configured DionysusFakeSource component from a prefab asset. All counterfeit groups reuse its penalty settings; its model and element are NOT copied.")]
+    public DionysusFakeSource counterfeitTemplate;
 
     // Do not silently convert a whole former 25% touch group into real resources.
     // Old ambient groups stay scenery until explicitly switched to Elemental Source.
@@ -157,7 +163,7 @@ public class UniversalDecorProfile : ScriptableObject
 }
 
 #if UNITY_EDITOR
-// Two choices, contextual source settings, no obsolete touch fields in the Inspector.
+// Three choices, contextual source settings; legacy enum values remain unchanged.
 [CustomPropertyDrawer(typeof(UniversalDecorGroup))]
 public class UniversalDecorGroupV6Drawer : PropertyDrawer
 {
@@ -169,7 +175,9 @@ public class UniversalDecorGroupV6Drawer : PropertyDrawer
 
     private static List<Field> Fields(SerializedProperty p)
     {
-        bool source = p.FindPropertyRelative("kind").intValue == 2;
+        int kind = p.FindPropertyRelative("kind").intValue;
+        bool counterfeit = kind == 3;
+        bool source = kind == 2 || counterfeit;
         var fields = new List<Field> {
             new Field("groupName"), new Field("enabled"), new Field("kind"),
             new Field("placementMode"), new Field("count"), new Field("allowedZoneId"),
@@ -187,6 +195,10 @@ public class UniversalDecorGroupV6Drawer : PropertyDrawer
                 new Field("touchRadius", "Collection Radius (World)"), new Field("touchHeight", "Collection Height (World)"),
                 new Field("touchReuseSeconds", "Absorb Cooldown"), new Field("sourceCountsForWrath", "Counts For Wrath"),
                 new Field("sourceRequiresWeather", "Requires Weather") });
+            if (counterfeit)
+            {
+                fields.RemoveAll(f => f.name == "touchMaxGrants" || f.name == "sourceCountsForWrath");
+            }
             if (p.FindPropertyRelative("sourceRequiresWeather").boolValue) fields.Add(new Field("sourceRequiredWeather", "Required Weather"));
             fields.AddRange(new [] { new Field("extinguishDuringWetWeather", "Extinguish In Wet Weather"),
                 new Field("elementalParticlePrefab", "Particle Prefab"), new Field("elementalParticleScale", "Particle Scale"),
@@ -225,12 +237,12 @@ public class UniversalDecorGroupV6Drawer : PropertyDrawer
                 r.height = EditorGUI.GetPropertyHeight(child, true);
                 if (field.name == "kind")
                 {
-                    int selected = child.intValue == 2 ? 1 : 0;
+                    int selected = child.intValue == 3 ? 2 : child.intValue == 2 ? 1 : 0;
                     EditorGUI.BeginChangeCheck();
-                    int choice = EditorGUI.Popup(r, "Kind", selected, new[] { "Normal Scenery", "Elemental Source" });
-                    if (EditorGUI.EndChangeCheck()) child.intValue = choice == 1 ? 2 : 0;
+                    int choice = EditorGUI.Popup(r, "Kind", selected, new[] { "Normal Scenery", "Elemental Source", "Counterfeit Source" });
+                    if (EditorGUI.EndChangeCheck()) child.intValue = choice == 2 ? 3 : choice == 1 ? 2 : 0;
                 }
-                else if (field.name == "placementMode" && property.FindPropertyRelative("kind").intValue == 2)
+                else if (field.name == "placementMode" && property.FindPropertyRelative("kind").intValue >= 2)
                 {
                     child.intValue = 0;
                     using (new EditorGUI.DisabledScope(true)) EditorGUI.PropertyField(r, child, true);
