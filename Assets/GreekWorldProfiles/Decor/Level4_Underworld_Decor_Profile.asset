@@ -399,7 +399,7 @@ MonoBehaviour:
       randomYaw: 1
       alignToSlope: 0
   - groupName: RiverMistAndShadowWisps
-    enabled: 0
+    enabled: 1
     kind: 2
     placementMode: 0
     count: 7
@@ -538,7 +538,7 @@ MonoBehaviour:
     enabled: 1
     kind: 2
     placementMode: 0
-    count: 46
+    count: 25
     allowedZoneId: 
     useClusters: 0
     clusterCount: 1
@@ -562,7 +562,7 @@ MonoBehaviour:
     sourceRequiredWeather: 3
     extinguishDuringWetWeather: 1
     elementalParticlePrefab: {fileID: 4072803836327205626, guid: 611dcd9e1c3a2044eb9c56151b68a6eb, type: 3}
-    elementalParticleScale: 2.44
+    elementalParticleScale: 8.99
     elementalParticleHeight: 0.73
     unavailableEffectPrefab: {fileID: 0}
     turnBlackWhenDepleted: 1
@@ -574,10 +574,11 @@ MonoBehaviour:
     stopParticlesWhenDepleted: 1
     disableLightsWhenDepleted: 1
     prefabs:
-    - prefab: {fileID: 0}
+    - prefab: {fileID: 6766417498806549379, guid: 8d6204543520f9c45965c43e39ba25bf, type: 3}
       weight: 1
       footprintRadius: 0.1
-      uniformScale: {x: 6.79, y: 5.35}
+      uniformScale: {x: 2.04, y: 2.08}
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
+  counterfeitTemplate: {fileID: 0}

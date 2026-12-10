@@ -222,7 +222,7 @@ MonoBehaviour:
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
-    - prefab: {fileID: 919132149155446097, guid: f6480f924076abf44a2ff3d4b03f7fa5, type: 3}
+    - prefab: {fileID: 2950452315276191366, guid: 54834703553ce7d4bac65ce54b3b2aa4, type: 3}
       weight: 1
       footprintRadius: 2.7
       uniformScale: {x: 0.9, y: 1.1}
@@ -652,3 +652,4 @@ MonoBehaviour:
       verticalOffset: 0
       randomYaw: 1
       alignToSlope: 0
+  counterfeitTemplate: {fileID: 0}

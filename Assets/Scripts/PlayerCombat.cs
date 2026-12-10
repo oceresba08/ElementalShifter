@@ -116,12 +116,20 @@ public class PlayerCombat : MonoBehaviour
         { nextSlam = Time.time + slamCooldown; StartCoroutine(Slam()); }
         if (Keyboard.current.qKey.wasPressedThisFrame && !busy && elements != null && elements.Current != null)
         {
-            if (elementalAbilities != null) elementalAbilities.TryUseSkill();
+            if (elementalAbilities != null)
+            {
+                if (elementalAbilities.TryUseSkill())
+                    MythicAudioDirector.SkillSound();
+            }
             else if (Time.time >= nextSkill) { nextSkill = Time.time + skillCooldown; UseSkill(); }
         }
         if (Keyboard.current.rKey.wasPressedThisFrame && !busy && elements != null && elements.Current != null)
         {
-            if (elementalAbilities != null) elementalAbilities.TryUseUltimate();
+            if (elementalAbilities != null)
+            {
+                if (elementalAbilities.TryUseUltimate())
+                    MythicAudioDirector.UltimateSound();
+            }
             else if (UltimateCharge >= 100f) { UltimateCharge = 0f; StartCoroutine(UseUltimate()); }
         }
     }

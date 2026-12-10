@@ -185,6 +185,18 @@ public class BallMotor : MonoBehaviour
             Debug.Log($"[BALL] Jump {JumpsUsed}/{maxJumps}, Y velocity {strength:F1}, horizontal speed {horizontalSpeed:F1}", this);
     }
 
+    // The ferry has already applied the first jump's velocity. Consume exactly
+    // one jump, clear stale buffered input, and allow the usual midair jump.
+    public void RegisterFerryTakeoff()
+    {
+        JumpsUsed = 1;
+        IsGrounded = false;
+        lastGroundTime = -999f;
+        lastJumpPressed = -999f;
+        ignoreGroundUntil = Time.time + Mathf.Max(.23f, takeoffGroundIgnoreSeconds);
+        nextJumpAllowed = Time.time;
+    }
+
     private void OnDisable()
     {
         input = Vector2.zero;

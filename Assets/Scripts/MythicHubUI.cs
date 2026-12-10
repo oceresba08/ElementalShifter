@@ -331,9 +331,9 @@ public partial class MythicHubUI : MonoBehaviour
             TycheShopItem capture = item;
             bool owned = MythicHubSave.Owns(item.id);
             bool equipped = MythicHubSave.Equipped(item.slot) == item.id;
-            string state = equipped ? "EQUIPPED" : owned ? "EQUIP" : item.priceObols + " OBOLS";
+            string state = equipped ? "EQUIPPED / UNEQUIP" : owned ? "EQUIP" : item.priceObols + " OBOLS";
             MakeListButton(shopList, item.displayName + "   •   " + state + "\n" + item.description, () => {
-                if (MythicHubSave.Owns(capture.id)) MythicHubSave.Equip(capture);
+                if (MythicHubSave.Owns(capture.id)) MythicHubSave.ToggleCosmetic(capture);
                 else MythicHubSave.Purchase(capture);
                 RefreshShopBalance(); RefreshCosmeticShop();
             }, true);

@@ -327,6 +327,44 @@ MonoBehaviour:
       scaleRange: {x: 0.85, y: 1.15}
       additionalEulerRotation: {x: 0, y: 0, z: 0}
       extraFaceOffset: 0
+  - groupName: Weather
+    enabled: 1
+    face: 0
+    chancePerTile: 0.309
+    maxObjects: 10
+    edgeMargin: 0.5
+    surfaceOffset: 0.08
+    randomRotationAroundNormal: 0
+    disableSolidColliders: 1
+    avoidTilesWithElementSources: 1
+    elementalChance: 0.503
+    touchElement: {fileID: 0}
+    particlesPrefab: {fileID: 0}
+    elementalGrants: 1
+    touchRadius: 1.3
+    touchHeight: 0.3
+    touchCooldown: 2
+    prefabs:
+    - prefab: {fileID: 6436895564591004670, guid: 5d56b88db22a9e14bbd0457c781fe921, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 2202422691053805656, guid: ce445182005a4074489c8d3246018c45, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 5280972452924978473, guid: aee458fec3e54d3438765df7e1e66da9, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
+    - prefab: {fileID: 8765460040139171233, guid: 7f66acff0b2e20743840ba1420a17a2f, type: 3}
+      weight: 1
+      scaleRange: {x: 0.85, y: 1.15}
+      additionalEulerRotation: {x: 0, y: 0, z: 0}
+      extraFaceOffset: 0
   newSeedEachPlay: 1
   fixedSeed: 7107
   onlyOneDecorPerTile: 1

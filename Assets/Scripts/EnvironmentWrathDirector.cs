@@ -104,7 +104,11 @@ public class EnvironmentWrathDirector : MonoBehaviour
             0f,
             SecondsRemaining - Time.deltaTime
         );
-
+        SecondsRemaining = WrathFinalMinute.Limit(
+    SecondsRemaining,
+    WrathActive,
+    this
+);
         if (SecondsRemaining <= 0f)
         {
             string god =

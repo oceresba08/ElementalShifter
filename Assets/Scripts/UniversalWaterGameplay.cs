@@ -38,6 +38,11 @@ public class UniversalWaterGameplay : MonoBehaviour
     [Tooltip("Optional accessible shore positions. If empty, sample the baked NavMesh near the water surface.")]
     public Transform[] voidAccessPoints;
     [Range(1, 24)] public int maximumVoidAccessPoints = 8;
+    [Tooltip("Retry automatically when water initializes before the navigation mesh.")]
+    public bool retryMissingVoidAccess = true;
+    [Min(1f)] public float voidAccessRetrySeconds = 5f;
+    [SerializeField] private int generatedVoidAccessCount;
+    private float nextVoidAccessRetry;
     [Min(.5f)] public float shoreSampleDistance = 4f;
     [Min(.1f)] public float maximumShoreHeightDifference = 3f;
     private readonly List<ElementSource> voidProxies = new List<ElementSource>();
@@ -286,6 +291,11 @@ public class UniversalWaterGameplay : MonoBehaviour
     {
         if (!Application.isPlaying || IsSoulRiver) return;
         if (!initialized) InitializeRuntimeState();
+        if (retryMissingVoidAccess && CanVoidDrain && voidProxies.Count == 0 && Time.time >= nextVoidAccessRetry)
+        {
+            nextVoidAccessRetry = Time.time + Mathf.Max(1f, voidAccessRetrySeconds);
+            BuildVoidAccessPoints();
+        }
         SubscribeWeather();
         if (respondToWeather && subscribedWeather != null && rules != null)
         {
@@ -391,6 +401,8 @@ public class UniversalWaterGameplay : MonoBehaviour
         foreach (var proxy in voidProxies)
             if (proxy != null) { proxy.gameObject.SetActive(false); Destroy(proxy.gameObject); }
         voidProxies.Clear();
+        generatedVoidAccessCount = 0;
+        nextVoidAccessRetry = Time.time + Mathf.Max(1f, voidAccessRetrySeconds);
         if (!IsElementalResource || !allowVoidAbsorption || body == null) return;
         var candidates = new List<Vector3>();
         if (voidAccessPoints != null && voidAccessPoints.Length > 0)
@@ -409,38 +421,43 @@ public class UniversalWaterGameplay : MonoBehaviour
                     if (points[i] == null || points[i + 1] == null) continue;
                     Vector3 a = points[i].position, b = points[i + 1].position;
                     Vector3 tangent = b - a; tangent.y = 0;
-                    Vector3 side = Vector3.Cross(Vector3.up, tangent.normalized) * body.riverWidth * .45f;
-                    int steps = Mathf.Clamp(Mathf.CeilToInt(tangent.magnitude / 8f), 1, 48);
+                    Vector3 side = Vector3.Cross(Vector3.up, tangent.normalized) * body.riverWidth * .48f;
+                    int steps = Mathf.Clamp(Mathf.CeilToInt(tangent.magnitude / 4f), 1, 48);
                     for (int j = 0; j <= steps; j++)
                     {
                         Vector3 p = Vector3.Lerp(a, b, (float)j / steps);
                         TryAddShore(candidates, p + side); TryAddShore(candidates, p - side);
+                        TryAddShore(candidates, p + side * .75f); TryAddShore(candidates, p - side * .75f);
                     }
                 }
             }
             else if (!IsOcean)
             {
-                for (int i = 0; i < 32; i++)
+                for (int i = 0; i < 64; i++)
                 {
-                    float angle = i * Mathf.PI * 2f / 32f;
+                    float angle = i * Mathf.PI * 2f / 64f;
                     Vector3 local = new Vector3(Mathf.Cos(angle) * body.pondRadii.x * .95f, body.surfaceHeightOffset, Mathf.Sin(angle) * body.pondRadii.y * .95f);
                     TryAddShore(candidates, body.transform.TransformPoint(local));
                 }
             }
             else
             {
-                // Oceans can surround islands; walkable geometry is a better candidate than the outer ocean border.
+                // Sample NavMesh polygon edges, not the ocean object's center or distant border.
+                // Intermediate edge points catch broad island polygons and long beaches.
                 NavMeshTriangulation mesh = NavMesh.CalculateTriangulation();
                 var verts = mesh.vertices;
                 int stride = Mathf.Max(1, Mathf.CeilToInt(verts.Length / 8000f));
-                for (int i = 0; i < verts.Length; i += stride)
+                for (int i = 0; i < verts.Length && candidates.Count < 1200; i += stride)
+                    TryAddShore(candidates, verts[i]);
+                int triangleStride = Mathf.Max(1, Mathf.CeilToInt(mesh.indices.Length / 3f / 3500f)) * 3;
+                for (int i = 0; i + 2 < mesh.indices.Length && candidates.Count < 1200; i += triangleStride)
                 {
-                    if (!TryGetSurface(verts[i], out float y, out _) || Mathf.Abs(verts[i].y - y) > maximumShoreHeightDifference) continue;
-                    AddDistinct(candidates, verts[i], 3f);
+                    Vector3 a = verts[mesh.indices[i]], b = verts[mesh.indices[i + 1]], c = verts[mesh.indices[i + 2]];
+                    TryAddOceanEdge(candidates, a, b); TryAddOceanEdge(candidates, b, c); TryAddOceanEdge(candidates, c, a);
+                    TryAddShore(candidates, (a + b + c) / 3f);
                 }
-                // Sparse grid backup for broad NavMesh polygons.
-                for (int x = 0; x <= 16; x++) for (int z = 0; z <= 16; z++)
-                    TryAddShore(candidates, body.transform.TransformPoint(new Vector3((x / 16f - .5f) * body.oceanSize.x, body.surfaceHeightOffset, (z / 16f - .5f) * body.oceanSize.y)));
+                for (int x = 0; x <= 20 && candidates.Count < 1200; x++) for (int z = 0; z <= 20 && candidates.Count < 1200; z++)
+                    TryAddShore(candidates, body.transform.TransformPoint(new Vector3((x / 20f - .5f) * body.oceanSize.x, body.surfaceHeightOffset, (z / 20f - .5f) * body.oceanSize.y)));
             }
         }
         // Spread access points apart instead of crowding one corner. They all share a single pool.
@@ -463,18 +480,31 @@ public class UniversalWaterGameplay : MonoBehaviour
             proxy.ConfigureWaterProxy(this, selected.Count == 1);
             voidProxies.Add(proxy); go.SetActive(true);
         }
+        generatedVoidAccessCount = voidProxies.Count;
         if (voidProxies.Count == 0 && !warnedNoAccess)
         {
             warnedNoAccess = true;
-            Debug.LogWarning("[WATER] No accessible shore for Voids: " + name + ". Assign Void Access Points at reachable shore positions. Water is still collectible by player and counted.", this);
+            Debug.LogWarning("[WATER] No accessible shore for Voids: " + name + ". Check the baked NavMesh near the water; automatic search will retry. Water is still collectible by player and counted.", this);
         }
         else if (voidProxies.Count > 0) Debug.Log($"[WATER] {name}: {voidProxies.Count} Void access points, one shared pool.", this);
+    }
+    private void TryAddOceanEdge(List<Vector3> points, Vector3 a, Vector3 b)
+    {
+        int steps = Mathf.Clamp(Mathf.CeilToInt(Vector3.Distance(a, b) / 5f), 1, 12);
+        for (int i = 0; i <= steps && points.Count < 1200; i++) TryAddShore(points, Vector3.Lerp(a, b, (float)i / steps));
     }
     private void TryAddShore(List<Vector3> points, Vector3 candidate)
     {
         if (!TryGetSurface(candidate, out float y, out _)) return;
-        candidate.y = y;
-        if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, Mathf.Max(.5f, shoreSampleDistance), NavMesh.AllAreas)) return;
+        if (points.Count >= 1200) return;
+        // Try the actual navmesh candidate height first (important for sloped coastlines).
+        NavMeshHit hit;
+        bool nearSurface = Mathf.Abs(candidate.y - y) <= maximumShoreHeightDifference;
+        if (!nearSurface || !NavMesh.SamplePosition(candidate, out hit, .35f, NavMesh.AllAreas))
+        {
+            candidate.y = y;
+            if (!NavMesh.SamplePosition(candidate, out hit, Mathf.Max(.5f, shoreSampleDistance), NavMesh.AllAreas)) return;
+        }
         if (Mathf.Abs(hit.position.y - y) > maximumShoreHeightDifference) return;
         AddDistinct(points, hit.position, 2f);
     }

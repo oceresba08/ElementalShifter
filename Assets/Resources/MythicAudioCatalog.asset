@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f0ebb578d993c04093df4bc3030235f, type: 3}
+  m_Name: MythicAudioCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::MythicAudioCatalog
+  mainMenu:
+    music: {fileID: 8300000, guid: 3f30bda3292dc674caa4c28b8b784e44, type: 3}
+    ambience: {fileID: 0}
+    wrathMusic: {fileID: 0}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  demeter:
+    music: {fileID: 8300000, guid: 1e321966f80a97c4b859251ebdfaf7ff, type: 3}
+    ambience: {fileID: 8300000, guid: cb966bf420b294a49bc023e3a36ab148, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 3319783f3ad93764b97c420580f6b42b, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  zeus:
+    music: {fileID: 8300000, guid: eaa05a1e22d9f044bbbb280bab812b0b, type: 3}
+    ambience: {fileID: 8300000, guid: 8dffad0d901a2254c91a1211e808a21c, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 1faab43612dfb424a9619b1280ed2a0b, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  poseidon:
+    music: {fileID: 8300000, guid: 74174555ac84b144383e35894afa6bb9, type: 3}
+    ambience: {fileID: 8300000, guid: 8427340381e51a94e9e29dd5e6eff5d7, type: 3}
+    wrathMusic: {fileID: 8300000, guid: abf00110253fa1f4485a3a42a0a4f9a1, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  hades:
+    music: {fileID: 8300000, guid: fc235d43031792f47ae831714dd095ec, type: 3}
+    ambience: {fileID: 8300000, guid: 6331e7d8f8f7a5640b60bc83e31f255b, type: 3}
+    wrathMusic: {fileID: 8300000, guid: a2deb273ca25f20479e0d2d5cad4e33a, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  artemis:
+    music: {fileID: 8300000, guid: 5de59567639eed9419f9b372ed640b82, type: 3}
+    ambience: {fileID: 8300000, guid: a56af3d31487a5f4f8a2219c0daf5087, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 60d5e3645f754a448a6cf258dbdf33c6, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  apollo:
+    music: {fileID: 8300000, guid: 216bdfa65d9324a4788184105f8d2f66, type: 3}
+    ambience: {fileID: 8300000, guid: db3158489e35d684fa1717d3afbf2e9d, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 5a76dca4c9717be48911f3d01fe0ed84, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  athena:
+    music: {fileID: 8300000, guid: c309c5990bc8b274c954db8dd14e73f9, type: 3}
+    ambience: {fileID: 8300000, guid: 6331e7d8f8f7a5640b60bc83e31f255b, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 9a5289b240d4a9f4faf99fc849c22787, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  nyx:
+    music: {fileID: 8300000, guid: 61efa711af629644f918b2ed0eb7fbb2, type: 3}
+    ambience: {fileID: 8300000, guid: 3e2a41e8000c83545aa2a99818ebbc89, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 844ccb567b7224842a402b3165bf1799, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  dionysus:
+    music: {fileID: 8300000, guid: a3373993f7da9c8419c3444240d1ed3f, type: 3}
+    ambience: {fileID: 8300000, guid: e99c728da4e66a3459ab286c1f785539, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 3c7d0f34bd12ea24b9d8d32f130f2170, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  eris:
+    music: {fileID: 8300000, guid: 97e16828c33e27c4885e6e869f6e1466, type: 3}
+    ambience: {fileID: 8300000, guid: 8dffad0d901a2254c91a1211e808a21c, type: 3}
+    wrathMusic: {fileID: 8300000, guid: 0b81c314b0aad11488aa04a07678fae8, type: 3}
+    musicVolume: 0.65
+    ambienceVolume: 0.35
+  charge:
+  - {fileID: 8300000, guid: 2de246ca8b669bf45992d8de281f64f7, type: 3}
+  spin:
+  - {fileID: 8300000, guid: 64bea535db1cf39489b292cd9fff56d5, type: 3}
+  slamLaunch:
+  - {fileID: 8300000, guid: cb67bd5a8c480904f8893ff810202f55, type: 3}
+  slamImpact:
+  - {fileID: 8300000, guid: 0ed18fecc604d5642965691f13349347, type: 3}
+  obol:
+  - {fileID: 8300000, guid: 7ea0d0957d71d9746a19d73f5013298d, type: 3}
+  - {fileID: 8300000, guid: 11e24f5c2e8facb40b4a7443295cefac, type: 3}
+  - {fileID: 8300000, guid: 9705ff5562cab784f8b09ede5b36c62b, type: 3}
+  transformElement:
+  - {fileID: 8300000, guid: bafbe9b364f658a4ea5e0ae19dbf5a13, type: 3}
+  skill:
+  - {fileID: 8300000, guid: cc3da0216bd5c8b4d8d71d86cb40b6e8, type: 3}
+  ultimate:
+  - {fileID: 8300000, guid: 4c4259305abe8984296e4c856b7a07cf, type: 3}
+  wrathStinger:
+  - {fileID: 8300000, guid: 60432cdf7f1e40a41bbb6246b79bbcbc, type: 3}
+  victory:
+  - {fileID: 8300000, guid: 656bcae70eee84e468dc9b17fb5433af, type: 3}
+  defeat:
+  - {fileID: 8300000, guid: eb18462670910f54a98408dd051f42d7, type: 3}
+  uiClick:
+  - {fileID: 8300000, guid: 34ac517f2c20479449b710b0bb277549, type: 3}
+  effectsVolume: 0.738
+  obolVolume: 0.65
+  attackVolume: 0.8
+  musicFadeSeconds: 1
+  logEvents: 0

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2169375449029243238
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3257542155930569405}
+  - component: {fileID: 2494340669299340523}
+  m_Layer: 0
+  m_Name: WrathAtmosphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3257542155930569405
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2169375449029243238}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.3772, y: 0.16094, z: 4.61984}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2494340669299340523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2169375449029243238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f4752455819f340a9ef75a6bdef5a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelWrathAtmosphere
+  theme: 0
+  levelDirector: {fileID: 0}
+  godWrath: {fileID: 0}
+  dionysus: {fileID: 0}
+  erisRegistry: {fileID: 0}
+  autoFindReferences: 1
+  autoDetectWrath: 1
+  testWrathOnStart: 0
+  useLevelPreset: 1
+  intensity: 1
+  fadeInSeconds: 2
+  fadeOutSeconds: 1.5
+  volumePriority: 150
+  volumeLayer: 0
+  enableCameraPostProcessing: 1
+  addVolumeLayerToCamera: 1
+  colorFilter: {r: 0.75, g: 0.48, b: 0.53, a: 1}
+  exposure: -0.65
+  contrast: 30
+  saturation: -30
+  vignetteIntensity: 0.36
+  vignetteSmoothness: 0.55
+  vignetteColor: {r: 0.08, g: 0.015, b: 0.035, a: 1}
+  bloomIntensity: 0.28
+  bloomThreshold: 1.2
+  filmGrainIntensity: 0.12
+  changeSkybox: 0
+  wrathSkybox: {fileID: 0}
+  allowProceduralFallback: 0
+  proceduralFallbackTemplate: {fileID: 0}
+  skyTint: {r: 0.4, g: 0.2, b: 0.27, a: 1}
+  skyExposureMultiplier: 0.55
+  refreshEnvironmentLighting: 0
+  logEvents: 1
+  resolvedTheme: 0
+  active: 0
+  currentWeight: 0

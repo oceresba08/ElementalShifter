@@ -934,28 +934,70 @@ MonoBehaviour:
   shopItems:
   - id: bronze-ball
     displayName: Bronze Sphere
-    description: A polished ancient bronze ball finish (visual asset to assign later).
+    description: Polished ancient bronze with subtle weathering.
     icon: {fileID: 0}
     slot: 0
     priceObols: 35
   - id: marble-ball
     displayName: Marble Sphere
-    description: A marble-pattern finish inspired by Greek sanctuaries.
+    description: Ivory temple marble with delicate mineral veins.
     icon: {fileID: 0}
     slot: 0
     priceObols: 55
-  - id: laurel-trail
-    displayName: Laurel Trail
-    description: A trail of laurel leaves (effect asset to assign later).
+  - id: solar-relic
+    displayName: Solar Relic
+    description: Apollo's radiant gold and amber sunbursts.
     icon: {fileID: 0}
-    slot: 2
-    priceObols: 45
-  - id: aegis-hands
-    displayName: Aegis Gloves
-    description: Bronze and blue hand cosmetics (mesh/material asset to assign later).
+    slot: 0
+    priceObols: 85
+  - id: abyssal-pearl
+    displayName: Abyssal Pearl
+    description: Poseidon's deep ocean pearl with turquoise currents.
     icon: {fileID: 0}
-    slot: 1
-    priceObols: 60
+    slot: 0
+    priceObols: 80
+  - id: soul-obsidian
+    displayName: Soul Obsidian
+    description: Hades's black volcanic glass with spectral green fissures.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 90
+  - id: midnight-opal
+    displayName: Midnight Opal
+    description: Nyx's indigo night sky with scattered stars and opal clouds.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 100
+  - id: wine-crystal
+    displayName: Wine Crystal
+    description: Dionysus's rich wine-colored crystal with rose inclusions.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 75
+  - id: discord-orb
+    displayName: Discord Orb
+    description: Eris's violet relic with fractured, chaotic seams.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 120
+  - id: verdant-jade
+    displayName: Verdant Jade
+    description: Demeter's moss-green jade with pale mineral ribbons.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 70
+  - id: thunder-gold
+    displayName: Thunder Gold
+    description: Zeus's storm-blue alloy crossed by bright golden lightning.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 95
+  - id: moonstone
+    displayName: Moonstone
+    description: Artemis's milky silver stone with blue lunar sheen.
+    icon: {fileID: 0}
+    slot: 0
+    priceObols: 85
   artifactSpinCost: 30
   artifactDirectPrice: 115
   marketOfferCount: 4

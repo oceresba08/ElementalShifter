@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 [RequireComponent(typeof(EnemyLayers))]
 public class ElementalVoidSiphon : MonoBehaviour
@@ -28,6 +29,12 @@ public class ElementalVoidSiphon : MonoBehaviour
     [Tooltip("Prevent this enemy from revisiting counterfeit sources it already discovered.")]
     public bool rememberDiscoveredFakes = true;
     public bool logFakeDiscoveries = true;
+
+    [Header("Water Navigation")]
+    public bool requireReachableWaterAccess = true;
+    [Min(.1f)] public float waterAccessSnapDistance = 1.5f;
+    private NavMeshAgent navAgent;
+    private NavMeshPath waterPath;
 
     [Header("Optional Status")]
     public TMPro.TMP_Text statusText;
@@ -66,6 +73,8 @@ public class ElementalVoidSiphon : MonoBehaviour
     private void Awake()
     {
         layers = GetComponent<EnemyLayers>();
+        navAgent = GetComponent<NavMeshAgent>();
+        waterPath = new NavMeshPath();
     }
 
     private void Start()
@@ -140,7 +149,7 @@ public class ElementalVoidSiphon : MonoBehaviour
             return;
         }
 
-        if (target != null && !IsSourceUsable(target))
+        if (target != null && (!IsSourceUsable(target) || (pendingElement != null && target.grantsElement != pendingElement)))
         {
             target = null;
             ClearInspection();
@@ -314,6 +323,7 @@ public class ElementalVoidSiphon : MonoBehaviour
         {
             if (!IsSourceUsable(source)) continue;
             if (desired != null && source.grantsElement != desired) continue;
+            if (source.IsWaterProxy && requireReachableWaterAccess && !ReachableWater(source)) continue;
             float distance = (source.transform.position - transform.position).sqrMagnitude;
             if (distance < bestDistance)
             {
@@ -322,6 +332,16 @@ public class ElementalVoidSiphon : MonoBehaviour
             }
         }
         return bestSource;
+    }
+
+    private bool ReachableWater(ElementSource source)
+    {
+        // Athena uses physics navigation; do not impose a NavMesh on it.
+        if (navAgent == null || !navAgent.enabled) return true;
+        if (!navAgent.isOnNavMesh) return false;
+        var filter = new NavMeshQueryFilter { agentTypeID = navAgent.agentTypeID, areaMask = navAgent.areaMask };
+        if (!NavMesh.SamplePosition(source.transform.position, out NavMeshHit hit, waterAccessSnapDistance, filter)) return false;
+        return navAgent.CalculatePath(hit.position, waterPath) && waterPath.status == NavMeshPathStatus.PathComplete;
     }
 
     private void TryCompleteLayer()

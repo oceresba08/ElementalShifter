@@ -195,6 +195,8 @@ GameObject:
   - component: {fileID: 5543484467221565439}
   - component: {fileID: 6865745477141011277}
   - component: {fileID: 8478902225657266459}
+  - component: {fileID: 5347838296942456329}
+  - component: {fileID: 2210995072061129438}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -425,6 +427,9 @@ MonoBehaviour:
   spinTurnSpeed: 24
   spinHitRadius: 1.65
   spinTrail: {fileID: 8799576163242259420}
+  spinMaxSpeed: 24
+  spinEndSpeed: 8
+  spinContinuousCollision: 1
   windProjectilePrefab: {fileID: 3986335386052775401, guid: d3d094a46a9677e4b988715cf28db232, type: 3}
   projectileSpeed: 18
   earthWindupSeconds: 0.4
@@ -682,6 +687,50 @@ MonoBehaviour:
   captureStatus: Not running
   capturedScene: {fileID: 0}
   completedCaptures: 0
+--- !u!114 &5347838296942456329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 008083aac7babe04798b45dc24f2a631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TycheBallCosmeticApplier
+  ballRenderer: {fileID: 4177258443261190138}
+  materialSlot: 0
+  defaultMaterial: {fileID: 2100000, guid: 42407ec0ce1f4639bd521cf67026438d, type: 2}
+  logEvents: 0
+--- !u!114 &2210995072061129438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2746eeacda54a94c8ac66737727a69a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRightClickDash
+  dashEnabled: 1
+  dashSpeed: 23
+  dashDuration: 0.2
+  dashCooldown: 0.85
+  allowAirDash: 1
+  respectReversedControls: 1
+  ignoreWhenOverUI: 1
+  cameraTransform: {fileID: 0}
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  castRadiusFraction: 0.65
+  wallClearance: 0.06
+  dashBurst: {fileID: 0}
+  dashSound: {fileID: 0}
+  logEvents: 0
 --- !u!1 &8401308303408462056
 GameObject:
   m_ObjectHideFlags: 0

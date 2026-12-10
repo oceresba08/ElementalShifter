@@ -99,6 +99,11 @@ public class HadesRiverOfSouls : MonoBehaviour
             (environmentDirector != null && environmentDirector.Finished))
         { hasPrevious = false; return; }
 
+        // Paid ferry passengers are safe only while attached to this river's boat.
+        // Clear swept-contact history so jumping off starts a fresh water check.
+        if (HadesBoatGuide.IsProtectedPassenger(player, river))
+        { hasPrevious = false; return; }
+
         Vector3 center = player.transform.position;
         float horizontalRadius = fallbackBallRadius, verticalRadius = fallbackBallRadius;
         if (playerBodyCollider != null && playerBodyCollider.enabled && playerBodyCollider.gameObject.activeInHierarchy)
@@ -118,6 +123,51 @@ public class HadesRiverOfSouls : MonoBehaviour
             { trapped = true; StartCoroutine(DeathSequence(surface)); return; }
         }
     }
+
+    // Called only for a confirmed unpaid landing on this river's ferry.
+    // Do not wait for physical water contact: the solid ferry deck would block it.
+    public bool TrySinkUnpaidPassenger(PlayerDurability candidate, Vector3 surface)
+    {
+        if (!isActiveAndEnabled || trapped || candidate == null || candidate != player ||
+            river == null || Time.timeScale <= 0f ||
+            HadesBoatGuide.IsProtectedPassenger(candidate, river) ||
+            (runTracker != null && runTracker.RunFinished) ||
+            (environmentDirector != null && environmentDirector.Finished)) return false;
+        // Place the destination at the nearest point on the actual river route,
+        // even when a custom ferry path goes over a bank.
+        var points = river.riverPoints;
+        float best = float.PositiveInfinity;
+        Transform prior = null;
+        Vector3 nearestSurface = surface;
+        if (points != null)
+        {
+            Vector2 p = new Vector2(surface.x, surface.z);
+            foreach (Transform next in points)
+            {
+                if (next == null) continue;
+                if (prior == null) { prior = next; continue; }
+                Vector3 a = prior.position, b = next.position;
+                prior = next;
+                Vector2 av = new Vector2(a.x, a.z), bv = new Vector2(b.x, b.z);
+                Vector2 ab = bv - av;
+                if (ab.sqrMagnitude < .0001f) continue;
+                float t = Mathf.Clamp01(Vector2.Dot(p - av, ab) / ab.sqrMagnitude);
+                Vector2 center = av + ab * t;
+                float d = (p - center).sqrMagnitude;
+                if (d >= best) continue;
+                best = d;
+                Vector2 waterXZ = center + Vector2.ClampMagnitude(p - center, Mathf.Max(0f, river.riverWidth * .5f - .1f));
+                nearestSurface = new Vector3(waterXZ.x, Mathf.Lerp(a.y, b.y, t) +
+                    river.transform.TransformVector(Vector3.up * river.surfaceHeightOffset).y, waterXZ.y);
+            }
+        }
+        trapped = true;
+        hasPrevious = false;
+        StartCoroutine(DeathSequence(nearestSurface));
+        return true;
+    }
+
+    public void ResetFerryContactHistory() { hasPrevious = false; }
 
     private bool TouchesRiver(Vector3 center, float radiusXZ, float radiusY, out Vector3 surface)
     {

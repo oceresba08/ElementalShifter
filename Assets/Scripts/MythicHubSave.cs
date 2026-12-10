@@ -195,6 +195,25 @@ public static class MythicHubSave
         Data.equippedItems.RemoveAll(x => x.StartsWith(slot, StringComparison.Ordinal));
         Data.equippedItems.Add(slot + item.id); Save();
     }
+    // Shop clicks toggle an owned cosmetic without changing its ownership.
+    // Keep Equip() idempotent for other callers in the project.
+    public static void ToggleCosmetic(TycheShopItem item)
+    {
+        if (item == null || !Owns(item.id)) return;
+        if (Equipped(item.slot) == item.id)
+            UnequipCosmetic(item.slot);
+        else
+            Equip(item);
+    }
+
+    public static void UnequipCosmetic(MythicCosmeticSlot slot)
+    {
+        string prefix = slot + ":";
+        if (Data.equippedItems.RemoveAll(x => x != null &&
+            x.StartsWith(prefix, StringComparison.Ordinal)) > 0)
+            Save();
+    }
+
     public static string Equipped(MythicCosmeticSlot slot)
     {
         string prefix = slot + ":";
