@@ -197,6 +197,7 @@ GameObject:
   - component: {fileID: 8478902225657266459}
   - component: {fileID: 5347838296942456329}
   - component: {fileID: 2210995072061129438}
+  - component: {fileID: 8819729906445167124}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -731,6 +732,24 @@ MonoBehaviour:
   dashBurst: {fileID: 0}
   dashSound: {fileID: 0}
   logEvents: 0
+--- !u!114 &8819729906445167124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3798925057931836833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12a1335779596be49af0815083cb5749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SecretWrathKey
+  enableShortcut: 1
+  wrathKey: 29
+  godWrath: {fileID: 0}
+  levelDirector: {fileID: 0}
+  forestDirector: {fileID: 0}
+  eris: {fileID: 0}
 --- !u!1 &8401308303408462056
 GameObject:
   m_ObjectHideFlags: 0

@@ -602,6 +602,48 @@ MonoBehaviour:
   detectionDistance: 30.73
   returnDistance: 11
   patrolArrivalDistance: 1
+  randomExploration: 1
+  explorationRadius: 0
+  minimumRoamDistance: 5
+  randomDestinationAttempts: 24
+  roamSampleDistance: 2
+  retryRoamSeconds: 0.75
+  stuckTimeout: 4
+  exploreWhileSearching: 1
+  logExploration: 0
+  explorationStatus: 
+  currentRoamDestination: {x: 0, y: 0, z: 0}
+  randomDestinationsChosen: 0
+  randomizeSpawn: 1
+  randomizeInErisArena: 0
+  spawnPlayerClearance: 12
+  spawnEnemyClearance: 5
+  spawnAttempts: 90
+  initialSpawnDelay: 0.25
+  spawnMeshWait: 6
+  movementBounds: {fileID: 0}
+  recoverWhenStuck: 1
+  recoveryStuckSeconds: 3
+  recoveryJumpDistance: 14
+  recoveryMinDistance: 2.5
+  recoveryJumpHeight: 7
+  recoveryJumpDuration: 0.95
+  recoveryCooldown: 2.5
+  recoveryMaxVerticalDifference: 9
+  recoveryPlayerClearance: 3.5
+  recoveryEnemyClearance: 1.5
+  recoveryBodyRadius: 0.4
+  recoveryObstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  teleportToResourcesAsFallback: 1
+  failedHopsBeforeTeleport: 2
+  resourceLandingRadius: 3
+  maxTeleportDistance: 0
+  logRecovery: 0
+  recoveryStatus: Waiting
+  recoveryJumps: 0
+  recoveryTeleports: 0
   seekResources: 1
   sourceStopDistance: 1.5
   patrolSeconds: 10.24
@@ -648,7 +690,7 @@ MonoBehaviour:
   secondsPerCharge: 5
   rescanInterval: 1
   chargesToEvolve: 3
-  maximumLayers: 3
+  maximumLayers: 12
   evolutionCooldown: 12
   onlyStealWhenPlayerFar: 0
   playerSafeDistance: 5
@@ -658,6 +700,8 @@ MonoBehaviour:
   fakeInspectionSeconds: 1.5
   rememberDiscoveredFakes: 1
   logFakeDiscoveries: 1
+  requireReachableWaterAccess: 1
+  waterAccessSnapDistance: 1.5
   statusText: {fileID: 0}
 --- !u!114 &8679053270909304563
 MonoBehaviour:
